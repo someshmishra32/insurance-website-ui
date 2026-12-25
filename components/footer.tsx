@@ -19,7 +19,12 @@ export function Footer() {
             <p className="text-xs text-slate-400">
               Associated with <strong className="text-slate-200">{SITE_CONFIG.partnerAffiliation}</strong>
               {SITE_CONFIG.bajajCapitalAgentCode ? ` • Agent Code: ${SITE_CONFIG.bajajCapitalAgentCode}` : ""}
+              {SITE_CONFIG.amfiArn ? ` • ARN: ${SITE_CONFIG.amfiArn}` : ""}
+              {SITE_CONFIG.irdaiPosCode ? ` • POSP/IRDAI: ${SITE_CONFIG.irdaiPosCode}` : ""}
             </p>
+            {SITE_CONFIG.officeAddress && (
+              <p className="text-xs text-slate-400">{SITE_CONFIG.officeAddress}</p>
+            )}
             <div className="flex items-center gap-3 pt-1">
               <a
                 href={SITE_CONFIG.instagramUrl}
@@ -138,6 +143,20 @@ export function Footer() {
               </li>
             </ul>
             <div className="space-y-2 text-sm text-slate-400 pt-2 border-t border-slate-800">
+              <Link href="/book" className="block hover:text-white transition-colors font-medium text-[#FFB347]">
+                Book Appointment
+              </Link>
+              <a
+                href={getWhatsAppUrl("Hi! I need assistance with a policy renewal or insurance claim.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:text-white transition-colors"
+              >
+                Renew / Claim Assistance
+              </a>
+              <Link href="/links" className="block hover:text-white transition-colors">
+                Quick Bio Links
+              </Link>
               <Link href="/calculator" className="block hover:text-white transition-colors">
                 Calculators
               </Link>
@@ -145,15 +164,29 @@ export function Footer() {
                 Learning Blog
               </Link>
               <Link href="/about" className="block hover:text-white transition-colors">
-                About & Advisors
+                About &amp; Advisors
               </Link>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-800 text-center text-xs text-slate-400 space-y-2.5">
+        <div className="pt-8 border-t border-slate-800 text-center text-xs text-slate-400 space-y-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300">
+            <Link href="/privacy-policy" className="hover:text-[#FFB347] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-[#FFB347] transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/disclaimer" className="hover:text-[#FFB347] transition-colors">
+              Regulatory Disclaimer
+            </Link>
+            <Link href="/transparency" className="hover:text-[#FFB347] transition-colors">
+              Trust &amp; Transparency
+            </Link>
+          </div>
           <p className="leading-relaxed max-w-4xl mx-auto">
-            <strong className="text-slate-300">Disclaimer:</strong> Associated with {SITE_CONFIG.partnerAffiliation}. Insurance is the subject matter of solicitation and subject to terms & conditions. Mutual Fund investments and market-linked products (PMS, Bonds, SWP strategies) are subject to market risks; please read all scheme-related documents carefully before investing. Content on this website is for educational purposes only.
+            <strong className="text-slate-300">Disclaimer:</strong> Associated with {SITE_CONFIG.partnerAffiliation}. Insurance is the subject matter of solicitation and subject to terms &amp; conditions. Mutual Fund investments and market-linked products (PMS, Bonds, SWP strategies) are subject to market risks; please read all scheme-related documents carefully before investing. Content on this website is for educational purposes only.
           </p>
           <p>© {new Date().getFullYear()} lifecovernow.in. All rights reserved.</p>
         </div>

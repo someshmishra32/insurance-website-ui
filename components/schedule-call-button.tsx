@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { LeadCaptureForm } from "@/components/lead-capture-form"
 import { Calendar } from "lucide-react"
 
@@ -33,16 +33,16 @@ export function ScheduleCallButton({
       </Button>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="text-2xl">Book Your Free Consultation</DialogTitle>
-            <DialogDescription className="text-base">
-              Pick a preferred date & time for a 1-on-1 call on Insurance or Wealth Management. No obligation, honest guidance.
-            </DialogDescription>
-          </DialogHeader>
+        <DialogContent className="max-w-2xl max-h-[92vh] overflow-y-auto p-0 border-0 bg-transparent shadow-none sm:rounded-2xl [&>button]:top-3.5 [&>button]:right-3.5 [&>button]:z-20 [&>button]:text-white [&>button]:opacity-90 [&>button]:hover:opacity-100 [&>button]:hover:bg-white/15 [&>button]:rounded-full [&>button]:p-1.5 [&>button]:transition-colors">
+          <DialogTitle className="sr-only">Book Your Free Consultation</DialogTitle>
+          <DialogDescription className="sr-only">
+            Pick a preferred date and time for a 1-on-1 call on Insurance or Wealth Management.
+          </DialogDescription>
           <LeadCaptureForm
             defaultInterest={defaultInterest}
             prefillNote={prefillNote}
+            compact
+            inModal
             onSuccess={() => setIsOpen(false)}
           />
         </DialogContent>

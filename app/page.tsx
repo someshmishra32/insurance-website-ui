@@ -12,7 +12,11 @@ import { HomeToolsHub } from "@/components/home-tools-hub"
 import { SolutionsShowcase } from "@/components/solutions-showcase"
 import { AppointmentCtaBanner } from "@/components/appointment-cta-banner"
 import { SocialConnectStrip } from "@/components/social-connect-strip"
-import { SITE_CONFIG } from "@/lib/site-config"
+import { PartnerLogoWall } from "@/components/partner-logo-wall"
+import { CaseStudiesSection } from "@/components/case-studies-section"
+import { LeadMagnetSection } from "@/components/lead-magnet-section"
+import { InstagramReelsStrip } from "@/components/instagram-reels-strip"
+import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/site-config"
 import {
   ArrowRight,
   Building,
@@ -120,6 +124,19 @@ export default function HomePage() {
                     />
                   </div>
 
+                  {/* Quick Renew / Claim Assistance pill */}
+                  <div className="mb-6">
+                    <a
+                      href={getWhatsAppUrl("Hi! I need assistance with a policy renewal or insurance claim.")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#FFB347]/60 bg-[#FFF7EC] px-3.5 py-1.5 text-xs font-semibold text-[#B85700] hover:bg-[#FFEED6] transition-colors"
+                    >
+                      <span className="h-2 w-2 rounded-full bg-[#F57C00]" />
+                      Need Policy Renewal or Claim Assistance? Tap here →
+                    </a>
+                  </div>
+
                   {/* Compact Trust Bar */}
                   <div className="grid grid-cols-3 gap-4 max-w-lg pt-5 border-t border-slate-200/80">
                     <div>
@@ -149,11 +166,20 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Verifiable Credentials & Partner Logo Wall */}
+        <PartnerLogoWall />
+
         {/* Interactive Tools Hub — Premium Calculator, Policy Health Check & SIP/SWP */}
         <HomeToolsHub />
 
         {/* Complete Insurance & Wealth Solutions Showcase */}
         <SolutionsShowcase />
+
+        {/* Anonymized Client Case Studies */}
+        <CaseStudiesSection />
+
+        {/* Free Downloadable Checklists / Lead Magnets */}
+        <LeadMagnetSection />
 
         {/* High-Converting Appointment Booking Banner */}
         <AppointmentCtaBanner />
@@ -308,6 +334,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* Instagram Reels Educational Strip */}
+        <InstagramReelsStrip />
 
         {/* Instagram & WhatsApp Business Showcase */}
         <SocialConnectStrip />

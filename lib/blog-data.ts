@@ -235,6 +235,70 @@ export const blogPosts: BlogPost[] = [
         slug: "mission-2047-insurance-for-all",
         image: "/images/mission2047insurance-20forall.png",
     },
+    {
+        title: "SIP vs FD: Where Should You Invest for Long-Term Goals?",
+        excerpt:
+            "Compare Systematic Investment Plans (SIP) in mutual funds vs Fixed Deposits across inflation, taxation, liquidity, and compounding power so your savings actually grow.",
+        category: "Wealth & SIP",
+        readTime: "6 min read",
+        date: "Dec 20, 2026",
+        audience: "Salaried professionals & families",
+        takeaways: [
+            "FDs protect capital for short-term goals (1–3 yrs) and emergency funds",
+            "Equity SIPs beat inflation over 7–15+ year horizons via compounding",
+            "Pairing both with risk-based allocation avoids panic selling",
+        ],
+        slug: "sip-vs-fd-where-to-invest",
+        image: "/images/life_insurance_calculator.png",
+    },
+    {
+        title: "SWP for Monthly Retirement Income: Smarter Than FD Interest?",
+        excerpt:
+            "Learn how a Systematic Withdrawal Plan (SWP) lets retirees draw a predictable monthly paycheck while keeping their remaining corpus invested to fight inflation.",
+        category: "SWP & Retirement",
+        readTime: "6 min read",
+        date: "Dec 18, 2026",
+        audience: "Retirees & financial freedom planners",
+        takeaways: [
+            "SWP payouts draw only a slice of units while remaining corpus keeps earning",
+            "Can be more tax-efficient than FD interest taxed at full slab rate",
+            "Keep withdrawal rate sustainable (typically 5–7% annually) with a bond buffer",
+        ],
+        slug: "swp-for-monthly-retirement-income",
+        image: "/images/personalized-advice-illustration.png",
+    },
+    {
+        title: "PMS in India (₹50 Lakh+): Eligibility, Fees & How It Works",
+        excerpt:
+            "A plain-English guide to Portfolio Management Services (PMS) for HNIs and founders — how it differs from mutual funds, SEBI rules, direct stock ownership, and risk checks.",
+        category: "PMS & HNI Wealth",
+        readTime: "7 min read",
+        date: "Dec 15, 2026",
+        audience: "HNIs & high-income investors (₹50L+)",
+        takeaways: [
+            "SEBI minimum investment threshold for PMS in India is ₹50 Lakh",
+            "Stocks are held directly in your own demat account for full transparency",
+            "Evaluate strategy fit, drawdowns, and fee structure (fixed vs performance) carefully",
+        ],
+        slug: "pms-eligibility-and-guide-india",
+        image: "/images/comparison_hero.png",
+    },
+    {
+        title: "Motor Insurance Zero-Dep, Engine Protect & NCB Mistakes Explained",
+        excerpt:
+            "Don't buy the cheapest renewal quote blindly. Learn how Zero-Depreciation, Return to Invoice, EV Battery Cover, IDV, and No Claim Bonus actually work at claim time.",
+        category: "Motor Insurance",
+        readTime: "5 min read",
+        date: "Dec 12, 2026",
+        audience: "Car, EV & two-wheeler owners",
+        takeaways: [
+            "Zero-Dep avoids depreciation cuts on plastic, glass, and fiber parts",
+            "Engine Protect is critical during monsoon flooding in Indian cities",
+            "Never let your policy lapse beyond 90 days or you lose your NCB discount",
+        ],
+        slug: "motor-insurance-zero-dep-addons-guide",
+        image: "/images/claims_process_flow.png",
+    },
 ]
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

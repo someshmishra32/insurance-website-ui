@@ -1,15 +1,24 @@
-import { createClient } from "@/lib/supabase/server"
+import { createClient, getSupabasePublicKey } from "@/lib/supabase/server"
 import { type NextRequest, NextResponse } from "next/server"
 
 export async function POST(request: NextRequest) {
   try {
-    const supabase = await createClient()
-    const body = await request.json()
+    // Skip silently when Supabase isn't configured
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !getSupabasePublicKey()) {
+      return NextResponse.json({ success: true, skipped: true })
+    }
 
+    const body = await request.json()
     const { type, data } = body
 
+    if (type !== "page_view" && type !== "conversion_event") {
+      return NextResponse.json({ error: "Invalid tracking type" }, { status: 400 })
+    }
+
+    const supabase = await createClient()
+
     if (type === "page_view") {
-      const { error } = await supabase.from("page_views").insert({
+      await supabase.from("page_views").insert({
         page_path: data.pagePath,
         page_title: data.pageTitle,
         referrer: data.referrer,
@@ -23,13 +32,8 @@ export async function POST(request: NextRequest) {
         device_type: data.deviceType,
         browser: data.browser,
       })
-
-      if (error) {
-        // Log silently without cluttering console
-        return NextResponse.json({ success: true })
-      }
-    } else if (type === "conversion_event") {
-      const { error } = await supabase.from("conversion_events").insert({
+    } else {
+      await supabase.from("conversion_events").insert({
         event_type: data.eventType,
         event_label: data.eventLabel || null,
         event_value: data.eventValue || null,
@@ -38,18 +42,11 @@ export async function POST(request: NextRequest) {
         lead_id: data.leadId || null,
         metadata: data.metadata || null,
       })
-
-      if (error) {
-        // Log silently without cluttering console
-        return NextResponse.json({ success: true })
-      }
-    } else {
-      return NextResponse.json({ error: "Invalid tracking type" }, { status: 400 })
     }
 
     return NextResponse.json({ success: true })
-  } catch (error) {
-    // Analytics failures should be silent and non-blocking
+  } catch {
+    // Analytics failures should always be silent and non-blocking
     return NextResponse.json({ success: true })
   }
 }

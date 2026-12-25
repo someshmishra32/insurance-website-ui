@@ -38,6 +38,13 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* Life Cover Now Brand Tokens (extracted from logo) */
+  --brand-sky: #4FA9D9;
+  --brand-blue: #1E5FAF;
+  --brand-navy: #123E78;
+  --brand-amber: #FFB347;
+  --brand-orange: #F57C00;
+  --brand-orange-dark: #E06D00;
 }
 
 .dark {
@@ -111,6 +118,12 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-dark: var(--brand-orange-dark);
 }
 
 @layer base {

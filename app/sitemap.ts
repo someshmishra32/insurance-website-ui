@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     "",
     "/about",
+    "/book",
     "/compare",
     "/investments",
     "/motor-insurance",
@@ -19,6 +20,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/testimonials",
     "/transparency",
     "/whatsapp-us",
+    "/links",
+    "/privacy-policy",
+    "/terms",
+    "/disclaimer",
   ]
 
   const blogArticles = [
@@ -37,6 +42,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/top-5-things-to-check-before-buying-health-insurance",
     "/blog/top-7-reasons-why-insurance-claims-get-rejected",
     "/blog/understanding-co-payment-and-deductibles-in-health-insurance",
+    "/blog/sip-vs-fd-where-to-invest",
+    "/blog/swp-for-monthly-retirement-income",
+    "/blog/pms-eligibility-and-guide-india",
+    "/blog/motor-insurance-zero-dep-addons-guide",
   ]
 
   const staticRoutes = staticPages.map((route) => ({
