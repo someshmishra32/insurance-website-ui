@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import {
@@ -153,6 +153,15 @@ export function LeadCaptureForm({
   const workingDays = useMemo(() => getUpcomingWorkingDays(6), [])
   const [selectedDay, setSelectedDay] = useState<string>(() => workingDays[0]?.dateStr || "")
   const [selectedTime, setSelectedTime] = useState<string>("")
+
+  // Pre-select service from ?topic= query param (e.g. /book?topic=bonds)
+  useEffect(() => {
+    if (defaultInterest || typeof window === "undefined") return
+    const topic = new URLSearchParams(window.location.search).get("topic")
+    if (topic && LEAD_INTEREST_OPTIONS.some((o) => o.value === topic)) {
+      setSelectedServices([topic])
+    }
+  }, [defaultInterest])
 
   const availableSlots = useMemo(() => {
     const dayInfo = workingDays.find((d) => d.dateStr === selectedDay)

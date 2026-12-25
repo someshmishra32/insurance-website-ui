@@ -54,78 +54,76 @@ export default function HomePage() {
   return (
     <div className="min-h-screen">
       <main id="main-content">
-        {/* Slim GST Relief Announcement Strip */}
-        <div className="bg-gradient-to-r from-emerald-50 via-green-50 to-teal-50 border-b border-emerald-200/80">
-          <div className="container mx-auto px-4 py-2.5">
-            <div className="flex flex-wrap items-center justify-center md:justify-between gap-2 text-xs md:text-sm">
-              <div className="flex items-center gap-2 text-emerald-900">
-                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white shrink-0">
-                  <IndianRupee className="w-3.5 h-3.5" />
+        {/* Slim Branded GST Relief Announcement Strip */}
+        <div className="bg-gradient-to-r from-[#123E78] via-[#1E5FAF] to-[#123E78] text-white">
+          <div className="container mx-auto px-4 py-2">
+            <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-center md:justify-between gap-2 text-xs md:text-sm">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#FFB347] text-[#123E78] shrink-0">
+                  <IndianRupee className="w-3 h-3" />
                 </span>
                 <span>
-                  <strong>GST Relief Update:</strong> 0% GST on eligible individual Term Life, Health Insurance & Critical Illness Riders
+                  <strong className="text-[#FFB347]">GST Relief Update:</strong> 0% GST on eligible individual Term Life, Health &amp; Critical Illness Riders
                 </span>
               </div>
               <Link
                 href="/blog/gst-relief-insurance-2025"
-                className="font-semibold text-emerald-800 hover:underline inline-flex items-center gap-1"
+                className="font-semibold text-[#FFB347] hover:text-white transition-colors inline-flex items-center gap-1"
               >
-                Read details <ArrowRight className="w-3.5 h-3.5" />
+                Learn more <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Modern Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/60 to-emerald-50/40 pt-10 pb-14 md:pt-16 md:pb-20 border-b">
-          <div className="pointer-events-none absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-primary/5 blur-3xl" />
-          <div className="pointer-events-none absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-3xl" />
+        {/* Modern Balanced Hero Section */}
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#F0F8FC] via-white to-[#FFF7EC]/70 pt-10 pb-12 md:pt-14 md:pb-16 border-b border-slate-200/80">
+          <div className="pointer-events-none absolute top-0 right-0 w-[460px] h-[460px] rounded-full bg-[#4FA9D9]/10 blur-3xl" />
+          <div className="pointer-events-none absolute bottom-0 left-0 w-[380px] h-[380px] rounded-full bg-[#FFB347]/10 blur-3xl" />
 
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-6xl mx-auto">
-              <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                 {/* Left: Messaging */}
-                <div className="lg:col-span-7">
-                  <div className="inline-flex flex-wrap items-center gap-2 bg-white/90 border border-primary/15 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-800 shadow-xs mb-5">
-                    <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                    Associated with {SITE_CONFIG.partnerAffiliation} • Honest, Unbiased Advisory
+                <div className="lg:col-span-6 lg:pt-4">
+                  <div className="inline-flex flex-wrap items-center gap-2 bg-white border border-[#4FA9D9]/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#123E78] shadow-xs mb-5">
+                    <span className="w-2 h-2 bg-[#F57C00] rounded-full animate-pulse" />
+                    Associated with {SITE_CONFIG.partnerAffiliation} • Unbiased Advisory
                   </div>
 
-                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-5 text-balance">
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#123E78] leading-[1.12] mb-5 text-balance">
                     Protect Your Family.{" "}
-                    <span className="text-primary">Grow Your Wealth.</span>{" "}
+                    <span className="text-[#F57C00]">Grow Your Wealth.</span>{" "}
                     With Clarity.
                   </h1>
 
-                  <p className="text-base md:text-lg text-muted-foreground mb-6 leading-relaxed max-w-2xl">
-                    Compare <strong>Life, Term, Health & Motor Insurance</strong> alongside{" "}
-                    <strong>SIP, Mutual Funds, PMS, SWP & Bonds</strong>. Check your premium and policy health instantly — then book a free 1-on-1 appointment.
+                  <p className="text-base md:text-lg text-slate-600 mb-6 leading-relaxed">
+                    Compare <strong>Life, Term, Health &amp; Motor Insurance</strong> alongside{" "}
+                    <strong>SIP, Mutual Funds, PMS, SWP &amp; Bonds</strong>. Run instant calculators, audit policy health, and book a free 1-on-1 call.
                   </p>
 
-                  {/* Primary Action Buttons */}
-                  <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-7">
-                    <Button size="lg" className="min-h-[50px] px-6 text-base shadow-lg" asChild>
+                  {/* Primary Action Buttons (Clean 2-button row) */}
+                  <div className="flex flex-col sm:flex-row gap-3 mb-5">
+                    <Button
+                      size="lg"
+                      className="min-h-[50px] px-6 text-base font-bold bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white shadow-[0_10px_24px_-8px_rgba(245,124,0,0.55)]"
+                      asChild
+                    >
                       <a href="#tools-hub">
                         <Calculator className="w-4 h-4 mr-2" />
                         Try Free Calculators
                       </a>
                     </Button>
-                    <ScheduleCallButton
-                      size="lg"
-                      variant="outline"
-                      className="min-h-[50px] px-6 text-base bg-white border-primary/30 text-primary hover:bg-primary/5"
-                      label="Book Free Appointment"
-                    />
                     <WhatsAppButton
                       size="lg"
-                      variant="ghost"
-                      className="min-h-[50px] px-4 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 font-semibold"
-                      label="WhatsApp Business"
+                      variant="outline"
+                      className="min-h-[50px] px-6 text-base bg-white border-[#4FA9D9]/60 text-[#1E5FAF] hover:bg-[#F0F8FC] font-semibold"
+                      label="Chat on WhatsApp"
                     />
                   </div>
 
                   {/* Quick Renew / Claim Assistance pill */}
-                  <div className="mb-6">
+                  <div className="mb-7">
                     <a
                       href={getWhatsAppUrl("Hi! I need assistance with a policy renewal or insurance claim.")}
                       target="_blank"
@@ -137,29 +135,46 @@ export default function HomePage() {
                     </a>
                   </div>
 
-                  {/* Compact Trust Bar */}
-                  <div className="grid grid-cols-3 gap-4 max-w-lg pt-5 border-t border-slate-200/80">
+                  {/* Compact Trust Stats */}
+                  <div className="grid grid-cols-3 gap-4 rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs">
                     <div>
-                      <div className="text-xl md:text-2xl font-extrabold text-primary">{SITE_CONFIG.stats.families}</div>
-                      <div className="text-xs text-muted-foreground font-medium">Families Guided</div>
+                      <div className="text-xl md:text-2xl font-extrabold text-[#1E5FAF]">{SITE_CONFIG.stats.families}</div>
+                      <div className="text-[11px] text-slate-500 font-medium">Families Guided</div>
                     </div>
-                    <div>
-                      <div className="text-xl md:text-2xl font-extrabold text-slate-900">{SITE_CONFIG.stats.partners}</div>
-                      <div className="text-xs text-muted-foreground font-medium">Insurance & AMC Partners</div>
+                    <div className="border-x border-slate-200/80 px-3">
+                      <div className="text-xl md:text-2xl font-extrabold text-[#123E78]">{SITE_CONFIG.stats.partners}</div>
+                      <div className="text-[11px] text-slate-500 font-medium">Top Partners</div>
                     </div>
-                    <div>
-                      <div className="text-xl md:text-2xl font-extrabold text-emerald-700 flex items-center gap-1">
+                    <div className="pl-1">
+                      <div className="text-xl md:text-2xl font-extrabold text-[#F57C00] flex items-center gap-1">
                         {SITE_CONFIG.stats.rating}
-                        <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                        <Star className="w-4 h-4 fill-[#FFB347] text-[#F57C00]" />
                       </div>
-                      <div className="text-xs text-muted-foreground font-medium">Client Satisfaction</div>
+                      <div className="text-[11px] text-slate-500 font-medium">Client Rating</div>
+                    </div>
+                  </div>
+
+                  {/* Advisor Quick Intro Card to balance column height cleanly */}
+                  <div className="mt-5 flex items-center gap-3.5 rounded-2xl bg-gradient-to-r from-[#123E78] to-[#1E5FAF] p-4 text-white shadow-md">
+                    <img
+                      src="/images/advisor_profile.png"
+                      alt={SITE_CONFIG.advisorName}
+                      className="h-12 w-12 rounded-full object-cover object-top border-2 border-[#FFB347] bg-white shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold leading-tight">
+                        {SITE_CONFIG.advisorName} • <span className="text-[#FFB347]">{SITE_CONFIG.stats.experience} Exp.</span>
+                      </p>
+                      <p className="text-xs text-sky-100/90 mt-0.5 truncate">
+                        Free 1-on-1 comparison • Zero spam • {SITE_CONFIG.partnerAffiliation} Associate
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Right: Appointment Form */}
-                <div className="lg:col-span-5">
-                  <LeadCaptureForm />
+                <div className="lg:col-span-6">
+                  <LeadCaptureForm compact />
                 </div>
               </div>
             </div>
@@ -262,31 +277,44 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Mission 2047 Awareness Section */}
-        <section className="py-14 md:py-20 bg-gradient-to-b from-blue-50/40 to-background">
+        {/* Mission 2047 Awareness Section (Compact Branded Card) */}
+        <section className="py-12 md:py-16 bg-[#F0F8FC]/60 border-y border-[#4FA9D9]/20">
           <div className="container mx-auto px-4">
-            <div className="max-w-6xl mx-auto">
-              <div className="grid lg:grid-cols-12 gap-8 items-center mb-10">
-                <div className="lg:col-span-6">
-                  <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4">
-                    <Landmark className="w-4 h-4" />
-                    Public Awareness • Government Initiative
+            <div className="max-w-6xl mx-auto rounded-3xl border border-[#4FA9D9]/30 bg-white p-6 md:p-8 shadow-sm">
+              <div className="grid lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="inline-flex items-center gap-2 bg-[#E8F4FC] text-[#1E5FAF] px-3.5 py-1 rounded-full text-xs font-semibold">
+                    <Landmark className="w-3.5 h-3.5" />
+                    Public Awareness • Mission 2047
                   </div>
-                  <h2 className="text-3xl md:text-4xl font-bold mb-3">
-                    Mission 2047: Insurance for All Indians
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-[#123E78]">
+                    Insurance for All Indians by 2047
                   </h2>
-                  <p className="text-muted-foreground text-base leading-relaxed mb-5">
-                    India&apos;s IRDAI-led mission aims to ensure every household has affordable life, health, and property protection through the Bima Trinity.
+                  <p className="text-slate-600 text-sm md:text-base leading-relaxed">
+                    India&apos;s IRDAI-led mission expands affordable life, health, and property protection through the Bima Trinity:
                   </p>
-                  <Button variant="outline" asChild className="bg-white">
+                  <div className="grid sm:grid-cols-3 gap-3 pt-1">
+                    {[
+                      { icon: Shield, title: "Bima Sugam", desc: "Unified digital platform" },
+                      { icon: IndianRupee, title: "Bima Vistar", desc: "Affordable bundled cover" },
+                      { icon: HandHeart, title: "Bima Vahaks", desc: "Grassroots outreach" },
+                    ].map((card) => (
+                      <div key={card.title} className="rounded-xl border border-slate-200 bg-[#F8FBFE] p-3">
+                        <card.icon className="w-4 h-4 text-[#F57C00] mb-1.5" />
+                        <p className="font-bold text-xs text-[#123E78]">{card.title}</p>
+                        <p className="text-[11px] text-slate-500 mt-0.5">{card.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <Button variant="outline" size="sm" asChild className="bg-white border-[#4FA9D9]/50 text-[#1E5FAF] hover:bg-[#F0F8FC]">
                     <Link href="/blog/mission-2047-insurance-for-all">
                       Learn how this helps you <ArrowRight className="w-4 h-4 ml-1.5" />
                     </Link>
                   </Button>
                 </div>
-                <div className="lg:col-span-6">
+                <div className="lg:col-span-5">
                   <Link href="/blog/mission-2047-insurance-for-all" className="block group">
-                    <div className="overflow-hidden rounded-2xl shadow-lg border">
+                    <div className="overflow-hidden rounded-2xl shadow-md border border-slate-200">
                       <img
                         src="/images/mission2047insurance-20forall.png"
                         alt="Mission 2047 - Insurance for All"
@@ -295,41 +323,6 @@ export default function HomePage() {
                     </div>
                   </Link>
                 </div>
-              </div>
-
-              <div className="grid md:grid-cols-3 gap-5">
-                {[
-                  {
-                    icon: Shield,
-                    color: "bg-blue-100 text-blue-600",
-                    title: "Bima Sugam",
-                    desc: "One digital platform for buying, servicing, and filing claims across insurers.",
-                  },
-                  {
-                    icon: IndianRupee,
-                    color: "bg-emerald-100 text-emerald-600",
-                    title: "Bima Vistar",
-                    desc: "Affordable bundled life, health, and property protection for every Indian.",
-                  },
-                  {
-                    icon: HandHeart,
-                    color: "bg-purple-100 text-purple-600",
-                    title: "Bima Vahaks",
-                    desc: "Grassroots facilitators expanding insurance access across India.",
-                  },
-                ].map((card) => (
-                  <Card key={card.title} className="border-blue-100 bg-background">
-                    <CardContent className="p-5 flex items-start gap-4">
-                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${card.color}`}>
-                        <card.icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-base mb-1">{card.title}</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">{card.desc}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
               </div>
             </div>
           </div>
@@ -342,15 +335,15 @@ export default function HomePage() {
         <SocialConnectStrip />
 
         {/* Featured Blog Guides */}
-        <section className="py-16 md:py-20 bg-background">
+        <section className="py-14 md:py-18 bg-white">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="flex items-end justify-between mb-10 gap-4">
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-bold mb-2">Guides, Comparisons & Buying Tips</h2>
+                  <h2 className="text-3xl md:text-4xl font-extrabold text-[#123E78] mb-2">Guides, Comparisons &amp; Buying Tips</h2>
                   <p className="text-muted-foreground">Simple, jargon-free articles to help you make smarter money decisions.</p>
                 </div>
-                <Button variant="outline" asChild className="hidden md:flex bg-transparent shrink-0">
+                <Button variant="outline" asChild className="hidden md:flex bg-transparent border-[#4FA9D9]/50 text-[#1E5FAF] hover:bg-[#F0F8FC] shrink-0">
                   <Link href="/blog">View All Articles</Link>
                 </Button>
               </div>
@@ -394,11 +387,13 @@ export default function HomePage() {
         </section>
 
         {/* Testimonials */}
-        <section className="py-16 md:py-20 bg-muted/30 border-t">
+        <section className="py-14 md:py-18 bg-[#F0F8FC]/60 border-t">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-3">Trusted by {SITE_CONFIG.stats.families} Families</h2>
+              <div className="text-center mb-10">
+                <h2 className="text-3xl md:text-4xl font-extrabold text-[#123E78] mb-3">
+                  Trusted by <span className="text-[#F57C00]">{SITE_CONFIG.stats.families}</span> Families
+                </h2>
                 <p className="text-base md:text-lg text-muted-foreground">
                   Real experiences from clients who protected their families and organized their investments with us.
                 </p>
@@ -537,21 +532,25 @@ export default function HomePage() {
                 </AccordionItem>
               </Accordion>
 
-              <div className="mt-12 text-center p-8 bg-primary/5 rounded-2xl border border-primary/20">
-                <h3 className="text-xl font-bold mb-2">Still Have Questions?</h3>
-                <p className="text-muted-foreground mb-6">
+              <div className="mt-12 text-center p-8 bg-gradient-to-br from-[#F0F8FC] to-[#FFF7EC] rounded-2xl border border-[#4FA9D9]/30">
+                <h3 className="text-xl font-bold text-[#123E78] mb-2">Still Have Questions?</h3>
+                <p className="text-slate-600 mb-6">
                   Talk directly to an advisor on WhatsApp Business or schedule a callback at your convenience.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <ScheduleCallButton size="lg" label="Book Free Appointment" />
-                  <WhatsAppButton size="lg" variant="outline" className="bg-white" label="Chat on WhatsApp" />
+                  <ScheduleCallButton
+                    size="lg"
+                    label="Book Free Appointment"
+                    className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold"
+                  />
+                  <WhatsAppButton size="lg" variant="outline" className="bg-white border-[#4FA9D9]/50 text-[#1E5FAF] hover:bg-[#F0F8FC]" label="Chat on WhatsApp" />
                 </div>
-                <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
+                <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs text-slate-600">
                   <span className="inline-flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Zero Spam
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1E5FAF]" /> Zero Spam
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Honest Comparison
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#F57C00]" /> Honest Comparison
                   </span>
                 </div>
               </div>

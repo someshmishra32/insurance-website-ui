@@ -8,7 +8,8 @@ import { ExpertAdviceButton } from "@/components/expert-advice-button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Clock, Calendar, User, Facebook, Twitter, Linkedin, Link as LinkIcon, CheckCircle2, Share2, ArrowLeft } from "lucide-react"
+import { BlogShareButton } from "@/components/blog-share-button"
+import { Clock, Calendar, User, Facebook, Twitter, Linkedin, Link as LinkIcon, CheckCircle2, ArrowLeft } from "lucide-react"
 
 export async function generateStaticParams() {
     return blogPosts.map((post) => ({
@@ -113,16 +114,13 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                                     <User className="w-5 h-5 text-primary" />
                                 </div>
                                 <div>
-                                    <p className="font-medium text-sm">Life Cover Now Expert Team</p>
+                                    <p className="font-medium text-sm">Life Cover Now Advisory Team</p>
                                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                                        <span>Insurance Analysis</span>
+                                        <span>{post.category}</span>
                                     </div>
                                 </div>
                             </div>
-                            <Button variant="ghost" size="sm" className="gap-2">
-                                <Share2 className="w-4 h-4" />
-                                <span className="hidden sm:inline">Share</span>
-                            </Button>
+                            <BlogShareButton title={post.title} text={post.excerpt} />
                         </div>
                     </div>
                 </div>
@@ -164,6 +162,32 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                                             </li>
                                         ))}
                                     </ul>
+                                </div>
+                            )}
+
+                            {/* Rich Long-Form Article Sections */}
+                            {post.sections && post.sections.length > 0 && (
+                                <div className="space-y-8 my-8">
+                                    {post.sections.map((section, sIdx) => (
+                                        <section key={sIdx} className="space-y-3">
+                                            <h2 className="text-2xl font-bold text-[#123E78]">{section.heading}</h2>
+                                            {section.body.map((para, pIdx) => (
+                                                <p key={pIdx} className="text-slate-700 leading-relaxed">
+                                                    {para}
+                                                </p>
+                                            ))}
+                                            {section.bullets && section.bullets.length > 0 && (
+                                                <ul className="space-y-2 pt-1">
+                                                    {section.bullets.map((b, bIdx) => (
+                                                        <li key={bIdx} className="flex items-start gap-2.5 text-slate-700">
+                                                            <CheckCircle2 className="w-4 h-4 text-[#F57C00] shrink-0 mt-1" />
+                                                            <span>{b}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            )}
+                                        </section>
+                                    ))}
                                 </div>
                             )}
 

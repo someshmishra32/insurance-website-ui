@@ -26,10 +26,10 @@ export function AppointmentCtaBanner() {
   ]
 
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white relative overflow-hidden">
-      {/* Subtle glow shapes */}
-      <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sky-500/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl" />
+    <section className="py-16 md:py-22 bg-gradient-to-br from-[#0F3566] via-[#1E5FAF] to-[#3288C9] text-white relative overflow-hidden">
+      {/* Subtle brand glow shapes */}
+      <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#FFB347]/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#4FA9D9]/25 blur-3xl" />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-6xl mx-auto">
@@ -70,7 +70,7 @@ export function AppointmentCtaBanner() {
             <ScheduleCallButton
               size="lg"
               variant="secondary"
-              className="min-h-[52px] px-8 text-base font-bold text-slate-900 bg-white hover:bg-blue-50 shadow-xl w-full sm:w-auto"
+              className="min-h-[52px] px-8 text-base font-bold text-white bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] shadow-xl w-full sm:w-auto"
               label="Book Free Appointment Now"
             />
             <WhatsAppButton

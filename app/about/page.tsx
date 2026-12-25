@@ -1,8 +1,15 @@
+import type { Metadata } from "next"
 import { Card, CardContent } from "@/components/ui/card"
 import { Award, Shield, Users, TrendingUp, CheckCircle2 } from "lucide-react"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { LeadCaptureForm } from "@/components/lead-capture-form"
 import { ScheduleCallButton } from "@/components/schedule-call-button"
+
+export const metadata: Metadata = {
+  title: "About Us & Advisory Team",
+  description:
+    "Meet Somesh Mishra and the Life Cover Now advisory team (associated with Bajaj Capital). Trusted by 1,000+ families for Life, Term, Health, Motor & Wealth Management.",
+}
 
 export default function AboutPage() {
   return (

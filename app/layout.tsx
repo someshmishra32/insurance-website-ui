@@ -61,9 +61,31 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.domain,
+    logo: `${SITE_CONFIG.domain}/logo.png`,
+    description:
+      "Insurance & Wealth Management advisory offering Life, Term, Health & Motor insurance plus SIP, Mutual Funds, PMS, SWP & Bonds.",
+    telephone: SITE_CONFIG.phoneDisplay,
+    email: SITE_CONFIG.email,
+    areaServed: "IN",
+    sameAs: [SITE_CONFIG.instagramUrl, SITE_CONFIG.facebookUrl],
+    parentOrganization: {
+      "@type": "Organization",
+      name: SITE_CONFIG.partnerAffiliation,
+    },
+  }
+
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} font-sans antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <AnalyticsTracker />
         <a
           href="#main-content"

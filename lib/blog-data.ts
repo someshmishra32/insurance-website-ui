@@ -1,3 +1,9 @@
+export interface BlogSection {
+    heading: string
+    body: string[]
+    bullets?: string[]
+}
+
 export interface BlogPost {
     title: string
     excerpt: string
@@ -7,7 +13,8 @@ export interface BlogPost {
     audience: string
     takeaways: string[]
     slug: string
-    content?: string // Added for future full content
+    content?: string
+    sections?: BlogSection[]
     image?: string
 }
 
@@ -250,6 +257,38 @@ export const blogPosts: BlogPost[] = [
         ],
         slug: "sip-vs-fd-where-to-invest",
         image: "/images/life_insurance_calculator.png",
+        sections: [
+            {
+                heading: "How Fixed Deposits (FD) Really Work After Tax",
+                body: [
+                    "Bank FDs feel safe because the interest rate is visible upfront. However, FD interest is taxed every year at your income tax slab rate — so someone in the 30% slab earning 7% pre-tax actually earns roughly 4.9% post-tax.",
+                    "When household and education inflation runs at 6–8% a year, money kept in long-term FDs quietly loses purchasing power even though the account balance looks larger."
+                ],
+                bullets: [
+                    "Best used for emergency funds (6 months of expenses).",
+                    "Ideal for short-term goals under 3 years (car, travel, wedding deposit).",
+                    "High capital safety with predictable maturity dates."
+                ]
+            },
+            {
+                heading: "Why SIPs Win for 7–15+ Year Goals",
+                body: [
+                    "A Systematic Investment Plan (SIP) invests a fixed sum every month into diversified mutual funds. When markets fall, the same SIP buys more units; when markets rise, those units compound strongly.",
+                    "Over 10 to 15 years, disciplined equity SIPs historically outpace inflation and benefit from favorable long-term capital gains taxation compared to annual slab tax on FDs."
+                ],
+                bullets: [
+                    "Start small and use a 10% annual Step-Up SIP as salary grows.",
+                    "Ideal for child higher education, home down payment, and retirement corpus.",
+                    "Never judge an equity SIP on 6–12 month short-term fluctuations."
+                ]
+            },
+            {
+                heading: "The Smart Hybrid Strategy",
+                body: [
+                    "It doesn't have to be FD vs SIP — smart families use BOTH. Ring-fence short-term money in FDs, liquid funds, or AAA bonds, and deploy long-term surplus into goal-mapped SIPs."
+                ]
+            }
+        ],
     },
     {
         title: "SWP for Monthly Retirement Income: Smarter Than FD Interest?",
@@ -266,6 +305,32 @@ export const blogPosts: BlogPost[] = [
         ],
         slug: "swp-for-monthly-retirement-income",
         image: "/images/personalized-advice-illustration.png",
+        sections: [
+            {
+                heading: "What Is a Systematic Withdrawal Plan (SWP)?",
+                body: [
+                    "An SWP is the mirror image of a SIP. Instead of putting money in every month, you invest a lump-sum retirement corpus into a suitable hybrid or debt mutual fund and automatically withdraw a fixed monthly amount to your bank account.",
+                    "Crucially, the rest of your corpus stays invested and continues compounding — helping your money last 20–25+ years even as living expenses rise."
+                ]
+            },
+            {
+                heading: "Why SWP Can Be More Tax-Smart Than FD Interest",
+                body: [
+                    "With an FD, 100% of the interest earned every year is taxable at your slab rate. With an SWP, each monthly payout consists partly of your own original principal (not taxed) and partly of capital gains — so only the gain portion on the redeemed units attracts tax."
+                ],
+                bullets: [
+                    "Works smoothly alongside pension or rental income.",
+                    "Flexible: pause, raise, or reduce monthly payouts anytime.",
+                    "Always keep 1–2 years of withdrawals in a liquid/FD bucket to avoid selling in market dips."
+                ]
+            },
+            {
+                heading: "Golden Rule: Safe Withdrawal Rate",
+                body: [
+                    "Try to keep annual withdrawals around 5–7% of your starting corpus (for example, ₹25,000–₹35,000/month on a ₹60 Lakh corpus) so market volatility doesn't erode your nest egg prematurely. Use our live SWP Calculator on the home page to model your exact numbers."
+                ]
+            }
+        ],
     },
     {
         title: "PMS in India (₹50 Lakh+): Eligibility, Fees & How It Works",
@@ -282,6 +347,26 @@ export const blogPosts: BlogPost[] = [
         ],
         slug: "pms-eligibility-and-guide-india",
         image: "/images/comparison_hero.png",
+        sections: [
+            {
+                heading: "How PMS Differs From Mutual Funds",
+                body: [
+                    "In a mutual fund, your money is pooled with millions of investors and you hold fund units. In a SEBI-regulated Portfolio Management Service (PMS), the fund manager builds a focused portfolio of stocks directly inside YOUR personal demat account.",
+                    "PMS strategies are usually higher conviction (15–25 stocks) and designed for investors who already hold a strong core mutual fund portfolio."
+                ]
+            },
+            {
+                heading: "Eligibility, Transparency & Fee Checks",
+                body: [
+                    "SEBI requires a minimum ticket size of ₹50 Lakh for PMS mandates. Before choosing any PMS provider, always evaluate performance across full market cycles (not just the last 12 months), maximum drawdown history, and exact fee structures."
+                ],
+                bullets: [
+                    "Fixed fee model vs profit-sharing (performance fee with high-watermark).",
+                    "Compare post-fee, post-tax returns against benchmark indices like Nifty 500.",
+                    "Check liquidity terms and exit load timelines before committing."
+                ]
+            }
+        ],
     },
     {
         title: "Motor Insurance Zero-Dep, Engine Protect & NCB Mistakes Explained",
@@ -298,6 +383,32 @@ export const blogPosts: BlogPost[] = [
         ],
         slug: "motor-insurance-zero-dep-addons-guide",
         image: "/images/claims_process_flow.png",
+        sections: [
+            {
+                heading: "Third-Party vs Comprehensive vs Zero-Dep",
+                body: [
+                    "Third-party insurance is legally mandatory, yet it covers ZERO damage to your own vehicle. Comprehensive cover protects your car/bike against accidents, theft, fire, and floods — while Zero-Depreciation removes depreciation deductions on plastic, rubber, fiber, and glass parts during repairs."
+                ]
+            },
+            {
+                heading: "Add-Ons That Save Big Money at Claim Time",
+                body: [
+                    "Many owners trim add-ons just to save ₹1,500 at renewal, then pay ₹40,000+ out of pocket after an accident or monsoon flood."
+                ],
+                bullets: [
+                    "Engine & Gearbox Protect — vital in waterlogged cities.",
+                    "Return to Invoice (RTI) — pays full on-road invoice value in total loss or theft.",
+                    "EV Battery & Charger Cover — must-have for electric cars & scooters.",
+                    "Consumables Cover — pays for oil, nuts, bolts, and coolants excluded in standard claims."
+                ]
+            },
+            {
+                heading: "Protect Your IDV & No Claim Bonus (NCB)",
+                body: [
+                    "Never drop IDV arbitrarily low just for a cheaper renewal — IDV caps your payout in total loss or theft. And always transfer your earned NCB (up to 50%) when selling an old car and buying a new one!"
+                ]
+            }
+        ],
     },
 ]
 

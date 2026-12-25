@@ -4,14 +4,19 @@ import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/site-config"
 
 export function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-200 pt-14 md:pt-16 pb-10 border-t border-slate-800">
+    <footer className="bg-[#0B2345] text-slate-200 pt-14 md:pt-16 pb-10 border-t border-[#1E5FAF]/30">
       <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-10 mb-10 md:mb-12">
           {/* Brand */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <img src="/logo.png" alt={`${SITE_CONFIG.name} Logo`} className="h-7 w-auto brightness-0 invert" />
-              <h3 className="font-bold text-xl text-white">{SITE_CONFIG.name}</h3>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm shrink-0">
+                <img src="/logo.png" alt={`${SITE_CONFIG.name} Logo`} className="h-full w-full object-contain" />
+              </div>
+              <h3 className="font-extrabold text-xl text-white tracking-tight">
+                Life Cover <span className="text-[#FFB347]">Now</span>
+              </h3>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               Independent Insurance & Wealth Management advisory helping {SITE_CONFIG.stats.families} Indian families protect what matters and grow long-term wealth with transparent guidance.
@@ -170,8 +175,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-800 text-center text-xs text-slate-400 space-y-3">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300">
+        <div className="pt-8 border-t border-white/10 text-center text-xs text-slate-300/80 space-y-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-200">
             <Link href="/privacy-policy" className="hover:text-[#FFB347] transition-colors">
               Privacy Policy
             </Link>
@@ -186,9 +191,10 @@ export function Footer() {
             </Link>
           </div>
           <p className="leading-relaxed max-w-4xl mx-auto">
-            <strong className="text-slate-300">Disclaimer:</strong> Associated with {SITE_CONFIG.partnerAffiliation}. Insurance is the subject matter of solicitation and subject to terms &amp; conditions. Mutual Fund investments and market-linked products (PMS, Bonds, SWP strategies) are subject to market risks; please read all scheme-related documents carefully before investing. Content on this website is for educational purposes only.
+            <strong className="text-slate-100">Disclaimer:</strong> Associated with {SITE_CONFIG.partnerAffiliation}. Insurance is the subject matter of solicitation and subject to terms &amp; conditions. Mutual Fund investments and market-linked products (PMS, Bonds, SWP strategies) are subject to market risks; please read all scheme-related documents carefully before investing. Content on this website is for educational purposes only.
           </p>
           <p>© {new Date().getFullYear()} lifecovernow.in. All rights reserved.</p>
+        </div>
         </div>
       </div>
     </footer>

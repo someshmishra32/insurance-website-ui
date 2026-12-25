@@ -50,16 +50,18 @@ export function Navigation() {
   }
 
   return (
-    <nav className="border-b bg-background/95 sticky top-0 z-50 backdrop-blur-md">
+    <nav className="border-b border-slate-200/80 bg-white/95 sticky top-0 z-50 backdrop-blur-md">
       <div className="container mx-auto px-4 py-2.5 md:py-3">
-        <div className="flex items-center justify-between min-h-[56px] gap-4">
+        <div className="max-w-6xl mx-auto flex items-center justify-between min-h-[56px] gap-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <img src="/logo.png" alt={`${SITE_CONFIG.name} Logo`} className="h-8 w-auto" />
-            <div className="hidden sm:flex flex-col leading-tight">
-              <span className="text-lg md:text-xl font-bold text-primary tracking-tight">{SITE_CONFIG.name}</span>
-              <span className="text-[10px] font-medium text-muted-foreground tracking-wide uppercase">
-                Insurance & Wealth
+          <Link href="/" className="flex items-center gap-2 shrink-0 group">
+            <img src="/logo.png" alt={`${SITE_CONFIG.name} Logo`} className="h-8 w-8 object-contain" />
+            <div className="flex flex-col leading-tight">
+              <span className="text-base sm:text-lg md:text-xl font-extrabold text-[#1E5FAF] tracking-tight">
+                Life Cover <span className="text-[#F57C00]">Now</span>
+              </span>
+              <span className="text-[9px] sm:text-[10px] font-semibold text-slate-500 tracking-wide uppercase">
+                Insurance &amp; Wealth
               </span>
             </div>
           </Link>
@@ -153,7 +155,11 @@ export function Navigation() {
               >
                 <Instagram className="w-4 h-4" />
               </a>
-              <ScheduleCallButton size="sm" label="Book Call" />
+              <ScheduleCallButton
+                size="sm"
+                label="Book Call"
+                className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold shadow-sm"
+              />
               <WhatsAppButton
                 size="sm"
                 variant="outline"

@@ -3,40 +3,33 @@ import { Badge } from "@/components/ui/badge"
 import { SITE_CONFIG } from "@/lib/site-config"
 
 const INSURANCE_PARTNERS = [
-  { name: "HDFC Life", abbr: "HL", color: "from-[#1E5FAF] to-[#004C8F]" },
-  { name: "ICICI Prudential", abbr: "IP", color: "from-[#B02A30] to-[#F57C00]" },
-  { name: "Axis Max Life", abbr: "ML", color: "from-[#123E78] to-[#1E5FAF]" },
-  { name: "LIC of India", abbr: "LIC", color: "from-[#0B3C74] to-[#E69F00]" },
-  { name: "TATA AIA", abbr: "TA", color: "from-[#1D4ED8] to-[#0EA5E9]" },
-  { name: "SBI Life", abbr: "SB", color: "from-[#0369A1] to-[#1E5FAF]" },
-  { name: "Star Health", abbr: "SH", color: "from-[#0284C7] to-[#1D4ED8]" },
-  { name: "Care Health", abbr: "CH", color: "from-[#0F766E] to-[#10B981]" },
-  { name: "Niva Bupa", abbr: "NB", color: "from-[#0369A1] to-[#38BDF8]" },
-  { name: "HDFC ERGO", abbr: "HE", color: "from-[#B91C1C] to-[#1E3A8A]" },
-  { name: "Bajaj Allianz", abbr: "BA", color: "from-[#1E5FAF] to-[#4FA9D9]" },
-  { name: "Aditya Birla", abbr: "AB", color: "from-[#9F1239] to-[#E11D48]" },
+  { name: "HDFC Life", logo: "/images/partners/hdfc-life.svg" },
+  { name: "ICICI Prudential", logo: "/images/partners/icici-prudential.svg" },
+  { name: "Axis Max Life", logo: "/images/partners/axis-max-life.svg" },
+  { name: "LIC of India", logo: "/images/partners/lic.svg" },
+  { name: "TATA AIA", logo: "/images/partners/tata-aia.svg" },
+  { name: "SBI Life", logo: "/images/partners/sbi-life.svg" },
+  { name: "Star Health", logo: "/images/partners/star-health.svg" },
+  { name: "Care Health", logo: "/images/partners/care-health.svg" },
+  { name: "Niva Bupa", logo: "/images/partners/niva-bupa.svg" },
+  { name: "HDFC ERGO", logo: "/images/partners/hdfc-ergo.svg" },
+  { name: "Bajaj Allianz", logo: "/images/partners/bajaj-allianz.svg" },
+  { name: "ICICI Lombard", logo: "/images/partners/icici-lombard.svg" },
 ]
 
 const WEALTH_PARTNERS = [
-  { name: "HDFC Mutual Fund", abbr: "HM" },
-  { name: "ICICI Pru AMC", abbr: "IC" },
-  { name: "SBI Mutual Fund", abbr: "SM" },
-  { name: "Nippon India MF", abbr: "NI" },
-  { name: "Kotak Mutual Fund", abbr: "KM" },
-  { name: "Mirae Asset", abbr: "MA" },
-  { name: "DSP Mutual Fund", abbr: "DS" },
-  { name: "Leading PMS & Bonds", abbr: "PB" },
+  { name: "HDFC Mutual Fund", logo: "/images/partners/hdfc-mf.svg" },
+  { name: "ICICI Pru AMC", logo: "/images/partners/icici-pru-mf.svg" },
+  { name: "SBI Mutual Fund", logo: "/images/partners/sbi-mf.svg" },
+  { name: "Nippon India MF", logo: "/images/partners/nippon-india-mf.svg" },
+  { name: "Kotak Mutual Fund", logo: "/images/partners/kotak-mf.svg" },
+  { name: "Mirae Asset", logo: "/images/partners/mirae-asset.svg" },
+  { name: "DSP Mutual Fund", logo: "/images/partners/dsp-mf.svg" },
+  { name: "Axis Mutual Fund", logo: "/images/partners/axis-mf.svg" },
 ]
 
 export function PartnerLogoWall() {
   const credentials = [
-    {
-      label: "Associated With",
-      value: SITE_CONFIG.bajajCapitalAgentCode
-        ? `${SITE_CONFIG.partnerAffiliation} • ${SITE_CONFIG.bajajCapitalAgentCode}`
-        : `${SITE_CONFIG.partnerAffiliation} Associate`,
-      icon: ShieldCheck,
-    },
     ...(SITE_CONFIG.amfiArn
       ? [{ label: "AMFI / ARN", value: SITE_CONFIG.amfiArn, icon: Award }]
       : []),
@@ -51,21 +44,40 @@ export function PartnerLogoWall() {
   ]
 
   return (
-    <section className="py-14 md:py-18 bg-white border-y border-slate-200/80">
+    <section className="py-12 md:py-16 bg-white border-y border-slate-200/80">
       <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto space-y-10">
-          {/* Verifiable Credentials Bar */}
+        <div className="max-w-6xl mx-auto space-y-8">
+          {/* Verifiable Credentials Bar with Featured Bajaj Capital Badge */}
           <div className="rounded-2xl border border-[#4FA9D9]/30 bg-gradient-to-r from-[#F0F8FC] via-white to-[#FFF7EC] p-5 md:p-6 shadow-xs">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-              <div className="flex flex-wrap items-center gap-4 md:gap-7">
+              <div className="flex flex-wrap items-center gap-4 md:gap-6">
+                <div className="flex items-center gap-3 pr-2">
+                  <img
+                    src="/images/partners/bajaj-capital.svg"
+                    alt="Bajaj Capital"
+                    className="h-12 w-auto rounded-lg shadow-xs"
+                  />
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#1E5FAF]" />
+                      Associated With
+                    </p>
+                    <p className="text-sm font-bold text-[#123E78]">
+                      {SITE_CONFIG.bajajCapitalAgentCode
+                        ? `Code: ${SITE_CONFIG.bajajCapitalAgentCode}`
+                        : "Authorized Associate"}
+                    </p>
+                  </div>
+                </div>
+
                 {credentials.map((cred) => (
-                  <div key={cred.label} className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E5FAF]/10 text-[#1E5FAF]">
-                      <cred.icon className="h-5 w-5" />
+                  <div key={cred.label} className="flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E5FAF]/10 text-[#1E5FAF]">
+                      <cred.icon className="h-4 w-4" />
                     </div>
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{cred.label}</p>
-                      <p className="text-sm font-bold text-[#123E78]">{cred.value}</p>
+                      <p className="text-xs sm:text-sm font-bold text-[#123E78]">{cred.value}</p>
                     </div>
                   </div>
                 ))}
@@ -107,58 +119,64 @@ export function PartnerLogoWall() {
             </div>
           </div>
 
-          {/* Partner Wall */}
+          {/* Partner Wall Heading */}
           <div className="text-center">
             <Badge variant="outline" className="mb-3 border-[#4FA9D9]/40 bg-[#F0F8FC] text-[#1E5FAF] font-semibold">
               Multi-Company Access • Unbiased Comparison
             </Badge>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#123E78] mb-2">
-              Compare Leading Insurers & Investment AMCs
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#123E78] mb-2">
+              Compare Leading Insurers &amp; Investment AMCs
             </h2>
             <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
-              We compare features, claim ratios, and fund suitability across India&apos;s trusted protection and wealth institutions.
+              Real feature, claim ratio, and fund comparisons across India&apos;s leading protection and wealth institutions.
             </p>
           </div>
 
           {/* Insurance Partners Grid */}
           <div className="space-y-3">
             <p className="text-[11px] font-bold uppercase tracking-widest text-[#1E5FAF] text-center">
-              Life, Term, Health & Motor Insurers
+              Life, Term, Health &amp; Motor Insurers
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
               {INSURANCE_PARTNERS.map((partner) => (
                 <div
                   key={partner.name}
-                  className="flex flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-[#F8FBFE] px-3 py-4 text-center transition-all hover:border-[#4FA9D9] hover:bg-white hover:shadow-md"
+                  className="group flex items-center justify-center rounded-xl transition-transform hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  <div
-                    className={`flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br ${partner.color} text-xs font-extrabold text-white shadow-xs`}
-                  >
-                    {partner.abbr}
-                  </div>
-                  <span className="text-xs font-bold text-slate-800 leading-tight">{partner.name}</span>
+                  <img
+                    src={partner.logo}
+                    alt={`${partner.name} logo`}
+                    loading="lazy"
+                    className="h-14 w-full object-contain"
+                  />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Wealth Partners Strip */}
-          <div className="space-y-3 pt-2">
+          {/* Wealth Partners Grid */}
+          <div className="space-y-3 pt-1">
             <p className="text-[11px] font-bold uppercase tracking-widest text-[#D96B00] text-center">
-              Mutual Funds, PMS, SWP & Fixed Income Access
+              Mutual Funds, SIP, SWP, PMS &amp; Fixed Income Access
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
               {WEALTH_PARTNERS.map((amc) => (
                 <div
                   key={amc.name}
-                  className="flex items-center justify-center rounded-xl border border-[#FFB347]/40 bg-[#FFFAF4] px-2.5 py-2.5 text-center transition-all hover:border-[#F57C00] hover:bg-white hover:shadow-sm"
+                  className="flex items-center justify-center rounded-xl transition-transform hover:-translate-y-0.5 hover:shadow-sm"
                 >
-                  <span className="text-[11px] font-bold text-slate-800 leading-tight">{amc.name}</span>
+                  <img
+                    src={amc.logo}
+                    alt={`${amc.name} logo`}
+                    loading="lazy"
+                    className="h-11 w-full object-contain"
+                  />
                 </div>
               ))}
             </div>
-            <p className="text-[10px] text-center text-muted-foreground pt-2">
-              All brand names belong to their respective owners and are shown for comparison/distribution reference only.
+            <p className="text-[10px] text-center text-muted-foreground pt-1">
+              Partner wordmarks shown for reference. Official press-kit logos can be dropped into{" "}
+              <code className="text-[10px]">public/images/partners/</code> anytime without code changes.
             </p>
           </div>
         </div>

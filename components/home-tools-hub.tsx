@@ -19,21 +19,21 @@ export function HomeToolsHub() {
       label: "Premium Calculator",
       subtitle: "Term • Health • Motor",
       icon: Calculator,
-      activeClass: "bg-slate-900 text-white border-slate-900 shadow-lg",
+      activeClass: "bg-gradient-to-r from-[#123E78] to-[#1E5FAF] text-white border-[#123E78] shadow-lg",
     },
     {
       id: "health",
       label: "Policy Health Check",
       subtitle: "Free 20-sec Score",
       icon: Activity,
-      activeClass: "bg-emerald-800 text-white border-emerald-800 shadow-lg",
+      activeClass: "bg-gradient-to-r from-[#1E5FAF] to-[#4FA9D9] text-white border-[#1E5FAF] shadow-lg",
     },
     {
       id: "wealth",
       label: "SIP & SWP Calculator",
       subtitle: "Wealth & Income",
       icon: TrendingUp,
-      activeClass: "bg-sky-800 text-white border-sky-800 shadow-lg",
+      activeClass: "bg-gradient-to-r from-[#F57C00] to-[#FF9800] text-white border-[#F57C00] shadow-lg",
     },
   ]
 
@@ -43,13 +43,13 @@ export function HomeToolsHub() {
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           <div className="text-center mb-10 md:mb-12">
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold mb-4">
-              <Sparkles className="w-4 h-4" />
-              Interactive Advisory Tools — Free & Instant
+            <div className="inline-flex items-center gap-2 bg-[#F0F8FC] border border-[#4FA9D9]/40 text-[#1E5FAF] px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold mb-4">
+              <Sparkles className="w-4 h-4 text-[#F57C00]" />
+              Interactive Advisory Tools — Free &amp; Instant
             </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-balance">
-              Calculate Your <span className="text-primary">Premium</span>, Check{" "}
-              <span className="text-emerald-700">Policy Health</span> & Plan Wealth
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 text-balance text-[#123E78]">
+              Calculate <span className="text-[#1E5FAF]">Premium</span>, Check{" "}
+              <span className="text-[#F57C00]">Policy Health</span> &amp; Plan Wealth
             </h2>
             <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               No login required. Get instant numbers, spot hidden policy gaps, and book a personalized 1-on-1 call in one click.

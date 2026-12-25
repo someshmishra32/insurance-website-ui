@@ -8,6 +8,7 @@ import { ExpertAdviceButton } from "@/components/expert-advice-button"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { ScheduleCallButton } from "@/components/schedule-call-button"
 import { PremiumCalculatorWidget } from "@/components/premium-calculator-widget"
+import { getPartnerLogoPath } from "@/lib/partner-logos"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
@@ -1054,14 +1055,22 @@ export default function CompareInsurancePage() {
                       <CardHeader className="pb-3">
                         <div className="flex items-start justify-between">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#1E5FAF] to-[#4FA9D9] text-white font-extrabold text-xs flex items-center justify-center shadow-sm shrink-0">
-                              {company.company
-                                .split(/\s+/)
-                                .slice(0, 2)
-                                .map((w) => w[0])
-                                .join("")
-                                .toUpperCase()}
-                            </div>
+                            {getPartnerLogoPath(company.company) ? (
+                              <img
+                                src={getPartnerLogoPath(company.company)!}
+                                alt={`${company.company} logo`}
+                                className="h-10 w-auto object-contain rounded-lg shrink-0"
+                              />
+                            ) : (
+                              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#1E5FAF] to-[#4FA9D9] text-white font-extrabold text-xs flex items-center justify-center shadow-sm shrink-0">
+                                {company.company
+                                  .split(/\s+/)
+                                  .slice(0, 2)
+                                  .map((w) => w[0])
+                                  .join("")
+                                  .toUpperCase()}
+                              </div>
+                            )}
                             <div>
                               <CardTitle className="text-lg">{company.company}</CardTitle>
                               <p className="text-xs text-slate-500">Est. {company.established}</p>
@@ -1238,14 +1247,22 @@ export default function CompareInsurancePage() {
                       {selectedCompanyDetails.map((company) => (
                         <th key={company.id} className="border p-4 text-center font-semibold text-sm min-w-[250px]">
                           <div className="flex flex-col items-center gap-2">
-                            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#123E78] to-[#4FA9D9] text-white font-extrabold text-sm flex items-center justify-center shadow-sm mb-1">
-                              {company.company
-                                .split(/\s+/)
-                                .slice(0, 2)
-                                .map((w) => w[0])
-                                .join("")
-                                .toUpperCase()}
-                            </div>
+                            {getPartnerLogoPath(company.company) ? (
+                              <img
+                                src={getPartnerLogoPath(company.company)!}
+                                alt={`${company.company} logo`}
+                                className="h-12 w-auto object-contain rounded-lg mb-1"
+                              />
+                            ) : (
+                              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#123E78] to-[#4FA9D9] text-white font-extrabold text-sm flex items-center justify-center shadow-sm mb-1">
+                                {company.company
+                                  .split(/\s+/)
+                                  .slice(0, 2)
+                                  .map((w) => w[0])
+                                  .join("")
+                                  .toUpperCase()}
+                              </div>
+                            )}
                             <span>{company.company}</span>
                             <Badge variant="outline" className="capitalize">
                               {activeTab} Plan
