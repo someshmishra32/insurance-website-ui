@@ -5,414 +5,329 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { WhatsAppButton } from "@/components/whatsapp-button"
 import { LeadCaptureForm } from "@/components/lead-capture-form"
 import { ScheduleCallButton } from "@/components/schedule-call-button"
-import { GlassmorphismButton } from "@/components/glassmorphism"
-import { ChevronRight, Shield, TrendingUp, Users, CheckCircle, Star, HelpCircle, IndianRupee, UserCheck, Building, FileCheck, HeartPulse, Landmark, HandHeart, UserRoundCog } from "lucide-react"
-import { ExpertAdviceButton } from "@/components/expert-advice-button"
-import { Footer } from "@/components/footer"
+import { WhatsAppButton } from "@/components/whatsapp-button"
+import { HomeToolsHub } from "@/components/home-tools-hub"
+import { SolutionsShowcase } from "@/components/solutions-showcase"
+import { AppointmentCtaBanner } from "@/components/appointment-cta-banner"
+import { SocialConnectStrip } from "@/components/social-connect-strip"
+import { SITE_CONFIG } from "@/lib/site-config"
+import {
+  ArrowRight,
+  Building,
+  Calculator,
+  CheckCircle2,
+  FileCheck,
+  HandHeart,
+  HeartPulse,
+  HelpCircle,
+  IndianRupee,
+  Landmark,
+  Shield,
+  Star,
+  UserCheck,
+} from "lucide-react"
 
 export default function HomePage() {
+  const featuredBlogs = blogPosts
+    .filter((post) =>
+      [
+        "term-vs-whole-life-insurance",
+        "top-5-things-to-check-before-buying-health-insurance",
+        "how-to-file-insurance-claims-successfully",
+      ].includes(post.slug)
+    )
+    .sort((a, b) => {
+      const order = [
+        "term-vs-whole-life-insurance",
+        "top-5-things-to-check-before-buying-health-insurance",
+        "how-to-file-insurance-claims-successfully",
+      ]
+      return order.indexOf(a.slug) - order.indexOf(b.slug)
+    })
+
   return (
     <div className="min-h-screen">
-
-      {/* Main Content */}
       <main id="main-content">
-        {/* GST Relief Banner */}
-        <div className="bg-gradient-to-r from-green-50 to-emerald-50 border-y border-green-200">
-          <div className="container mx-auto px-4 py-5 md:py-6">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3 min-h-[44px]">
-                <div className="w-12 h-12 rounded-full bg-green-600 flex items-center justify-center shrink-0">
-                  <IndianRupee className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-green-900 text-sm md:text-base">Insurance Made More Affordable (GST Update – 2025)</h3>
-                  <p className="text-xs md:text-sm text-green-700 mt-1">
-                    <span className="font-medium">0% GST</span> on Term Life Insurance, Health Insurance & Critical
-                    Illness Riders
-                  </p>
-                </div>
+        {/* Slim GST Relief Announcement Strip */}
+        <div className="bg-gradient-to-r from-emerald-50 via-green-50 to-teal-50 border-b border-emerald-200/80">
+          <div className="container mx-auto px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-center md:justify-between gap-2 text-xs md:text-sm">
+              <div className="flex items-center gap-2 text-emerald-900">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white shrink-0">
+                  <IndianRupee className="w-3.5 h-3.5" />
+                </span>
+                <span>
+                  <strong>GST Relief Update:</strong> 0% GST on eligible individual Term Life, Health Insurance & Critical Illness Riders
+                </span>
               </div>
-              <Button variant="outline" size="sm" className="shrink-0 bg-white min-h-[44px]" asChild>
-                <Link href="/blog/gst-relief-insurance-2025">Learn More →</Link>
-              </Button>
+              <Link
+                href="/blog/gst-relief-insurance-2025"
+                className="font-semibold text-emerald-800 hover:underline inline-flex items-center gap-1"
+              >
+                Read details <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Mission 2047 Hero Banner Image */}
-        <section className="bg-gradient-to-b from-blue-50/30 to-background">
-          <div className="container mx-auto px-4 py-8">
-            <Link href="/blog/mission-2047-insurance-for-all" className="block group">
-              <div className="relative overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300">
-                <img
-                  src="/images/mission2047insurance-20forall.png"
-                  alt="Mission 2047 - Insurance for All: Government of India initiative for Universal Coverage (Life, Health, Property) with Bima Trinity (Bima Sugam, Bima Vistar, Bima Vahaks) and 0% GST on Term Insurance, Health Insurance and Riders"
-                  className="w-full h-auto group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-              <p className="text-center text-sm text-muted-foreground mt-4 italic">
-                Click to learn more about India's Mission 2047 and how it makes insurance more accessible and affordable
-              </p>
-            </Link>
-          </div>
-        </section>
+        {/* Modern Hero Section */}
+        <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/60 to-emerald-50/40 pt-10 pb-14 md:pt-16 md:pb-20 border-b">
+          <div className="pointer-events-none absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-primary/5 blur-3xl" />
+          <div className="pointer-events-none absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-3xl" />
 
-        {/* Hero Section */}
-        <section className="py-16 md:py-24 lg:py-32 bg-gradient-to-b from-blue-50/50 to-background">
-          <div className="container mx-auto px-4">
+          <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-6xl mx-auto">
-              <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
-                {/* Left: Message */}
-                <div>
-                  <div className="inline-flex items-center gap-2 bg-accent/50 px-4 py-2.5 rounded-full text-xs md:text-sm font-medium mb-6 md:mb-8">
-                    <span className="w-2.5 h-2.5 bg-success rounded-full animate-pulse"></span>
-                    Independent & Unbiased Advice
+              <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                {/* Left: Messaging */}
+                <div className="lg:col-span-7">
+                  <div className="inline-flex flex-wrap items-center gap-2 bg-white/90 border border-primary/15 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-800 shadow-xs mb-5">
+                    <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                    Associated with {SITE_CONFIG.partnerAffiliation} • Honest, Unbiased Advisory
                   </div>
-                  <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 md:mb-8 text-balance leading-tight">
-                    Buy the Right Insurance with <span className="text-primary">Expert Guidance</span> — Not Sales
-                    Pressure.
+
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-5 text-balance">
+                    Protect Your Family.{" "}
+                    <span className="text-primary">Grow Your Wealth.</span>{" "}
+                    With Clarity.
                   </h1>
-                  <p className="text-base md:text-lg lg:text-xl text-muted-foreground mb-8 md:mb-10 text-pretty leading-relaxed">
-                    Compare life and health insurance plans from top insurers with clear explanations, honest comparisons,
-                    and expert support.
+
+                  <p className="text-base md:text-lg text-muted-foreground mb-6 leading-relaxed max-w-2xl">
+                    Compare <strong>Life, Term, Health & Motor Insurance</strong> alongside{" "}
+                    <strong>SIP, Mutual Funds, PMS, SWP & Bonds</strong>. Check your premium and policy health instantly — then book a free 1-on-1 appointment.
                   </p>
-                  <div className="flex flex-col sm:flex-row gap-4 md:gap-5 mb-6">
-                    <ExpertAdviceButton size="lg" className="min-h-[48px] text-base">Get Free Expert Guidance</ExpertAdviceButton>
-                    <Button size="lg" variant="outline" className="text-base bg-transparent min-h-[48px]" asChild>
-                      <Link href="/compare">Compare Insurance Plans →</Link>
+
+                  {/* Primary Action Buttons */}
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-7">
+                    <Button size="lg" className="min-h-[50px] px-6 text-base shadow-lg" asChild>
+                      <a href="#tools-hub">
+                        <Calculator className="w-4 h-4 mr-2" />
+                        Try Free Calculators
+                      </a>
                     </Button>
+                    <ScheduleCallButton
+                      size="lg"
+                      variant="outline"
+                      className="min-h-[50px] px-6 text-base bg-white border-primary/30 text-primary hover:bg-primary/5"
+                      label="Book Free Appointment"
+                    />
+                    <WhatsAppButton
+                      size="lg"
+                      variant="ghost"
+                      className="min-h-[50px] px-4 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 font-semibold"
+                      label="WhatsApp Business"
+                    />
                   </div>
-                  <p className="text-sm text-muted-foreground italic">No spam. No pressure. Honest advice.</p>
+
+                  {/* Compact Trust Bar */}
+                  <div className="grid grid-cols-3 gap-4 max-w-lg pt-5 border-t border-slate-200/80">
+                    <div>
+                      <div className="text-xl md:text-2xl font-extrabold text-primary">{SITE_CONFIG.stats.families}</div>
+                      <div className="text-xs text-muted-foreground font-medium">Families Guided</div>
+                    </div>
+                    <div>
+                      <div className="text-xl md:text-2xl font-extrabold text-slate-900">{SITE_CONFIG.stats.partners}</div>
+                      <div className="text-xs text-muted-foreground font-medium">Insurance & AMC Partners</div>
+                    </div>
+                    <div>
+                      <div className="text-xl md:text-2xl font-extrabold text-emerald-700 flex items-center gap-1">
+                        {SITE_CONFIG.stats.rating}
+                        <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      </div>
+                      <div className="text-xs text-muted-foreground font-medium">Client Satisfaction</div>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Right: Lead Capture Form - Hidden on mobile, shown on desktop */}
-                <div className="hidden lg:block space-y-8">
+                {/* Right: Appointment Form */}
+                <div className="lg:col-span-5">
                   <LeadCaptureForm />
                 </div>
               </div>
-
-              {/* Show Lead Capture Form on mobile/tablet below hero text */}
-              <div className="lg:hidden mt-10 md:mt-12">
-                <LeadCaptureForm />
-              </div>
             </div>
           </div>
         </section>
 
-        {/* Trust Indicators Section */}
-        <section className="py-12 md:py-20 border-y bg-muted/30">
+        {/* Interactive Tools Hub — Premium Calculator, Policy Health Check & SIP/SWP */}
+        <HomeToolsHub />
+
+        {/* Complete Insurance & Wealth Solutions Showcase */}
+        <SolutionsShowcase />
+
+        {/* High-Converting Appointment Booking Banner */}
+        <AppointmentCtaBanner />
+
+        {/* Why Choose Independent Advice */}
+        <section className="py-16 md:py-20 bg-muted/30 border-b">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto mb-12 text-center">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">Why Choose Independent Insurance Advice?</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                <strong>I do not sell a single company's policy.</strong> I compare plans from multiple insurers and
-                recommend what fits your needs — not commissions.
-              </p>
-            </div>
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="grid md:grid-cols-2 gap-8">
-                {[
-                  {
-                    icon: UserCheck,
-                    title: "Independent Advisor",
-                    description: "No bias towards any single insurer. Your interests come first.",
-                  },
-                  {
-                    icon: Building,
-                    title: "Multiple Insurance Companies",
-                    description: "Access to 20+ top insurers for comprehensive comparison.",
-                  },
-                  {
-                    icon: FileCheck,
-                    title: "Transparent Policy Comparison",
-                    description: "Clear breakdowns of premiums, coverage, and benefits.",
-                  },
-                  {
-                    icon: HeartPulse,
-                    title: "Claim Process Explained Clearly",
-                    description: "Understand exactly how and when to file claims successfully.",
-                  },
-                ].map((item, index) => (
-                  <div key={index} className="flex flex-col items-center text-center gap-4">
-                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                      <item.icon className="w-8 h-8 text-primary" />
+            <div className="max-w-6xl mx-auto">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                  <Badge variant="outline" className="mb-3 bg-white">
+                    Why Life Cover Now
+                  </Badge>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                    One Trusted Partner for Protection & Wealth
+                  </h2>
+                  <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">
+                    <strong>We don&apos;t push a single company&apos;s policy.</strong> Backed by {SITE_CONFIG.partnerAffiliation} access and {SITE_CONFIG.stats.experience} of industry experience, we compare options across top insurers and AMCs so your decisions fit your goals.
+                  </p>
+
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    {[
+                      {
+                        icon: UserCheck,
+                        title: "Goal-First Advisory",
+                        description: "Recommendations mapped to your family income, liabilities, and risk profile.",
+                      },
+                      {
+                        icon: Building,
+                        title: `${SITE_CONFIG.stats.partners} Leading Partners`,
+                        description: "Access top life, health, motor insurers, mutual fund AMCs, PMS & bonds.",
+                      },
+                      {
+                        icon: FileCheck,
+                        title: "Transparent Policy Audits",
+                        description: "Spot room rent caps, co-pay clauses, and hidden exclusions before buying.",
+                      },
+                      {
+                        icon: HeartPulse,
+                        title: "Dedicated Claim Support",
+                        description: "Hand-holding through documentation and cashless/reimbursement claims.",
+                      },
+                    ].map((item, idx) => (
+                      <div key={idx} className="rounded-xl bg-background border p-4 hover:shadow-md transition-shadow">
+                        <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                          <item.icon className="w-5 h-5 text-primary" />
+                        </div>
+                        <h3 className="font-semibold text-base mb-1">{item.title}</h3>
+                        <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="relative rounded-2xl overflow-hidden shadow-xl border">
+                    <img
+                      src="/images/community_trust.png"
+                      alt="Families protected with Life Cover Now"
+                      className="w-full h-auto"
+                    />
+                  </div>
+                  <div className="grid grid-cols-3 gap-3 text-center">
+                    <div className="rounded-xl bg-background border p-3">
+                      <p className="text-lg font-extrabold text-primary">{SITE_CONFIG.stats.claimSupport}</p>
+                      <p className="text-[11px] text-muted-foreground">Claim Assistance</p>
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+                    <div className="rounded-xl bg-background border p-3">
+                      <p className="text-lg font-extrabold text-emerald-700">{SITE_CONFIG.stats.experience}</p>
+                      <p className="text-[11px] text-muted-foreground">Experience</p>
+                    </div>
+                    <div className="rounded-xl bg-background border p-3">
+                      <p className="text-lg font-extrabold text-slate-900">10+</p>
+                      <p className="text-[11px] text-muted-foreground">Core Solutions</p>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Mission 2047 Awareness Section */}
+        <section className="py-14 md:py-20 bg-gradient-to-b from-blue-50/40 to-background">
+          <div className="container mx-auto px-4">
+            <div className="max-w-6xl mx-auto">
+              <div className="grid lg:grid-cols-12 gap-8 items-center mb-10">
+                <div className="lg:col-span-6">
+                  <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4">
+                    <Landmark className="w-4 h-4" />
+                    Public Awareness • Government Initiative
+                  </div>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-3">
+                    Mission 2047: Insurance for All Indians
+                  </h2>
+                  <p className="text-muted-foreground text-base leading-relaxed mb-5">
+                    India&apos;s IRDAI-led mission aims to ensure every household has affordable life, health, and property protection through the Bima Trinity.
+                  </p>
+                  <Button variant="outline" asChild className="bg-white">
+                    <Link href="/blog/mission-2047-insurance-for-all">
+                      Learn how this helps you <ArrowRight className="w-4 h-4 ml-1.5" />
+                    </Link>
+                  </Button>
+                </div>
+                <div className="lg:col-span-6">
+                  <Link href="/blog/mission-2047-insurance-for-all" className="block group">
+                    <div className="overflow-hidden rounded-2xl shadow-lg border">
+                      <img
+                        src="/images/mission2047insurance-20forall.png"
+                        alt="Mission 2047 - Insurance for All"
+                        className="w-full h-auto group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-5">
+                {[
+                  {
+                    icon: Shield,
+                    color: "bg-blue-100 text-blue-600",
+                    title: "Bima Sugam",
+                    desc: "One digital platform for buying, servicing, and filing claims across insurers.",
+                  },
+                  {
+                    icon: IndianRupee,
+                    color: "bg-emerald-100 text-emerald-600",
+                    title: "Bima Vistar",
+                    desc: "Affordable bundled life, health, and property protection for every Indian.",
+                  },
+                  {
+                    icon: HandHeart,
+                    color: "bg-purple-100 text-purple-600",
+                    title: "Bima Vahaks",
+                    desc: "Grassroots facilitators expanding insurance access across India.",
+                  },
+                ].map((card) => (
+                  <Card key={card.title} className="border-blue-100 bg-background">
+                    <CardContent className="p-5 flex items-start gap-4">
+                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${card.color}`}>
+                        <card.icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-base mb-1">{card.title}</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{card.desc}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
                 ))}
               </div>
-              <div className="relative rounded-2xl overflow-hidden shadow-xl">
-                <img
-                  src="/images/community_trust.png"
-                  alt="Community Trust and Security"
-                  className="w-full h-auto"
-                />
-              </div>
             </div>
           </div>
         </section>
 
-        {/* Mission 2047 Section */}
-        <section className="py-12 md:py-20 bg-gradient-to-b from-blue-50/30 to-background">
+        {/* Instagram & WhatsApp Business Showcase */}
+        <SocialConnectStrip />
+
+        {/* Featured Blog Guides */}
+        <section className="py-16 md:py-20 bg-background">
           <div className="container mx-auto px-4">
-            <div className="max-w-5xl mx-auto">
-              <div className="text-center mb-12">
-                <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium mb-4">
-                  <Landmark className="w-4 h-4" />
-                  Government of India Initiative
+            <div className="max-w-6xl mx-auto">
+              <div className="flex items-end justify-between mb-10 gap-4">
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-2">Guides, Comparisons & Buying Tips</h2>
+                  <p className="text-muted-foreground">Simple, jargon-free articles to help you make smarter money decisions.</p>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
-                  Mission 2047: Insurance for All Indians
-                </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                  India aims to ensure every household and enterprise has life, health, and property insurance by 2047.
-                  This IRDAI-led initiative focuses on <strong>affordability, transparency, and faster claims</strong>.
-                </p>
-              </div>
-
-              {/* Bima Trinity Cards */}
-              <div className="grid md:grid-cols-3 gap-6 mb-8">
-                <Card className="border-blue-200 bg-white dark:bg-slate-800 dark:border-slate-700">
-                  <CardContent className="p-6">
-                    <div className="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900 flex items-center justify-center mb-4">
-                      <Shield className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                    </div>
-                    <h3 className="font-semibold text-lg mb-2 text-foreground dark:text-white">Bima Sugam</h3>
-                    <p className="text-sm text-muted-foreground dark:text-slate-300 leading-relaxed">
-                      One digital platform for buying, servicing, and filing claims across all insurers
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-blue-200 bg-white dark:bg-slate-800 dark:border-slate-700">
-                  <CardContent className="p-6">
-                    <div className="w-12 h-12 rounded-lg bg-green-100 dark:bg-green-900 flex items-center justify-center mb-4">
-                      <IndianRupee className="w-6 h-6 text-green-600 dark:text-green-400" />
-                    </div>
-                    <h3 className="font-semibold text-lg mb-2 text-foreground dark:text-white">Bima Vistar</h3>
-                    <p className="text-sm text-muted-foreground dark:text-slate-300 leading-relaxed">
-                      Low-cost bundled life, health, and property coverage designed for every Indian
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-blue-200 bg-white dark:bg-slate-800 dark:border-slate-700">
-                  <CardContent className="p-6">
-                    <div className="w-12 h-12 rounded-lg bg-purple-100 dark:bg-purple-900 flex items-center justify-center mb-4">
-                      <HandHeart className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-                    </div>
-                    <h3 className="font-semibold text-lg mb-2 text-foreground dark:text-white">Bima Vahaks</h3>
-                    <p className="text-sm text-muted-foreground dark:text-slate-300 leading-relaxed">
-                      Women-led grassroots insurance facilitators bringing insurance to rural India
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="text-center">
-                <Button variant="outline" asChild className="bg-transparent">
-                  <Link href="/blog/mission-2047-insurance-for-all">
-                    Learn how this mission impacts your insurance choices →
-                  </Link>
+                <Button variant="outline" asChild className="hidden md:flex bg-transparent shrink-0">
+                  <Link href="/blog">View All Articles</Link>
                 </Button>
               </div>
-
-              {/* Compliance Disclaimer */}
-              <div className="mt-8 p-4 bg-muted/50 rounded-lg border">
-                <p className="text-xs text-muted-foreground leading-relaxed text-center">
-                  <strong>Disclaimer:</strong> This information is provided for public awareness and educational purposes
-                  only. This website does not represent the Government of India or IRDAI. Insurance products are subject
-                  to terms, conditions, and insurer guidelines.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Insurance Categories Grid */}
-        <section className="py-16 md:py-24">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12 md:mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 md:mb-6">
-                Compare Life and Health Insurance Plans from Top Insurers
-              </h2>
-              <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-                Expert guidance across all major insurance categories to protect what matters most
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
-              {[
-                {
-                  icon: Shield,
-                  title: "Term Insurance",
-                  description: "Affordable life coverage to protect your family's financial future",
-                  bgColor: "from-blue-500 to-blue-600",
-                  lightBg: "bg-blue-50",
-                  accentColor: "text-blue-600",
-                  borderColor: "border-blue-200",
-                  badgeColor: "bg-blue-100 text-blue-800",
-                  href: "/blog/term-vs-whole-life-insurance",
-                  badge: "Pure Protection",
-                },
-                {
-                  icon: HeartPulse,
-                  title: "Health Insurance",
-                  description: "Comprehensive medical coverage for hospitalization and treatments",
-                  bgColor: "from-green-500 to-emerald-600",
-                  lightBg: "bg-green-50",
-                  accentColor: "text-green-600",
-                  borderColor: "border-green-200",
-                  badgeColor: "bg-green-100 text-green-800",
-                  href: "/blog/top-5-things-to-check-before-buying-health-insurance",
-                  badge: "Medical Coverage",
-                },
-                {
-                  icon: Users,
-                  title: "Family Floater",
-                  description: "Single policy covering your entire family with shared sum insured",
-                  bgColor: "from-purple-500 to-pink-600",
-                  lightBg: "bg-purple-50",
-                  accentColor: "text-purple-600",
-                  borderColor: "border-purple-200",
-                  badgeColor: "bg-purple-100 text-purple-800",
-                  href: "/blog/family-floater-vs-individual-health-plans",
-                  badge: "Family Plan",
-                },
-                {
-                  icon: UserRoundCog,
-                  title: "Senior Citizen Insurance",
-                  description: "Specialized health plans for parents and elderly family members",
-                  bgColor: "from-orange-500 to-red-600",
-                  lightBg: "bg-orange-50",
-                  accentColor: "text-orange-600",
-                  borderColor: "border-orange-200",
-                  badgeColor: "bg-orange-100 text-orange-800",
-                  href: "/blog/best-health-insurance-plans-for-senior-citizens-in-2024",
-                  badge: "Senior Care",
-                },
-              ].map((category, index) => (
-                <Card key={index} className={`group hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 ${category.borderColor} hover:scale-105 overflow-hidden relative`}>
-                  {/* Background gradient */}
-                  <div className={`absolute inset-0 bg-gradient-to-br ${category.bgColor} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
-                  
-                  <CardContent className="p-6 md:p-7 relative z-10">
-                    {/* Badge */}
-                    <div className={`inline-block ${category.badgeColor} px-3 py-1 rounded-full text-xs font-semibold mb-4 group-hover:scale-110 transition-transform`}>
-                      {category.badge}
-                    </div>
-
-                    {/* Icon Container */}
-                    <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${category.bgColor} flex items-center justify-center mb-5 group-hover:scale-125 transition-transform duration-300 shadow-lg`}>
-                      <category.icon className="w-8 h-8 text-white" />
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="font-bold text-xl md:text-lg mb-3 group-hover:text-primary transition-colors">{category.title}</h3>
-
-                    {/* Description */}
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-5 line-clamp-3">{category.description}</p>
-
-                    {/* Button */}
-                    <Button asChild className={`w-full bg-gradient-to-r ${category.bgColor} text-white hover:shadow-lg hover:scale-105 transition-all duration-300 font-semibold py-2.5 rounded-lg min-h-[44px]`}>
-                      <Link href={category.href} className="flex items-center justify-center gap-2">
-                        Learn more
-                        <ChevronRight className="w-4 h-4" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Why Expert Advice Section */}
-        <section className="py-20 bg-muted/30">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Expert Insurance Advice Matters</h2>
-              </div>
-              <div className="grid md:grid-cols-2 gap-8">
-                <Card>
-                  <CardContent className="p-6">
-                    <h3 className="font-semibold text-xl mb-3">Avoid Common Mistakes</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Many people buy inadequate coverage or overpay for features they don't need. An independent advisor
-                      helps you avoid costly mistakes and find the right fit.
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardContent className="p-6">
-                    <h3 className="font-semibold text-xl mb-3">Save Time & Money</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Instead of researching dozens of policies, get personalized recommendations based on your specific
-                      needs, age, health, and budget.
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardContent className="p-6">
-                    <h3 className="font-semibold text-xl mb-3">Understand Fine Print</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Insurance policies have complex terms and exclusions. We explain everything in simple language so
-                      you know exactly what you're buying.
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardContent className="p-6">
-                    <h3 className="font-semibold text-xl mb-3">Claim Support</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Get guidance during claim filing when you need it most. We help ensure your claims are processed
-                      smoothly and fairly.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Latest Blog Preview */}
-        <section className="py-20">
-          <div className="container mx-auto px-4">
-            <div className="flex items-center justify-between mb-12">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-2">Insurance Guides, Comparisons & Buying Tips</h2>
-                <p className="text-muted-foreground">Expert insights to help you make informed decisions</p>
-              </div>
-              <Button variant="outline" asChild className="hidden md:flex bg-transparent">
-                <Link href="/blog">View All Articles</Link>
-              </Button>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6">
-              {/* Featured Blog Posts - Dynamically fetched from SSOT */}
-              {blogPosts
-                .filter(post => [
-                  "term-vs-whole-life-insurance",
-                  "top-5-things-to-check-before-buying-health-insurance",
-                  "how-to-file-insurance-claims-successfully"
-                ].includes(post.slug))
-                .sort((a, b) => {
-                  // Maintain specific order: Term, Health, Claims
-                  const order = [
-                    "term-vs-whole-life-insurance",
-                    "top-5-things-to-check-before-buying-health-insurance",
-                    "how-to-file-insurance-claims-successfully"
-                  ];
-                  return order.indexOf(a.slug) - order.indexOf(b.slug);
-                })
-                .map((post, index) => (
-                  <Card key={index} className="hover:shadow-lg transition-shadow overflow-hidden group">
+              <div className="grid md:grid-cols-3 gap-6">
+                {featuredBlogs.map((post, index) => (
+                  <Card key={index} className="hover:shadow-lg transition-shadow overflow-hidden group flex flex-col">
                     <div className="relative w-full h-48 overflow-hidden">
                       <Image
                         src={post.image || "/placeholder.svg"}
@@ -421,432 +336,199 @@ export default function HomePage() {
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <CardContent className="p-6">
+                    <CardContent className="p-6 flex flex-col flex-1">
                       <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                        <span className="px-2 py-1 bg-primary/10 text-primary rounded-full font-medium">
+                        <span className="px-2.5 py-1 bg-primary/10 text-primary rounded-full font-medium">
                           {post.category}
                         </span>
                         <span>•</span>
                         <span>{post.readTime}</span>
                       </div>
-                      <h3 className="font-semibold text-lg mb-3 line-clamp-2">{post.title}</h3>
-                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3 leading-relaxed">{post.excerpt}</p>
-                      <Button variant="link" className="px-0" asChild>
-                        <Link href={`/blog/${post.slug}`}>
-                          Read more →
-                        </Link>
+                      <h3 className="font-semibold text-lg mb-2 line-clamp-2">{post.title}</h3>
+                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3 leading-relaxed flex-1">
+                        {post.excerpt}
+                      </p>
+                      <Button variant="link" className="px-0 self-start" asChild>
+                        <Link href={`/blog/${post.slug}`}>Read more →</Link>
                       </Button>
                     </CardContent>
                   </Card>
                 ))}
-            </div>
-            <div className="mt-8 text-center md:hidden">
-              <Button variant="outline" asChild>
-                <Link href="/blog">View All Articles</Link>
-              </Button>
+              </div>
+              <div className="mt-8 text-center md:hidden">
+                <Button variant="outline" asChild>
+                  <Link href="/blog">View All Articles</Link>
+                </Button>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Customer Testimonials Section */}
-        <section className="py-20 bg-muted/30">
+        {/* Testimonials */}
+        <section className="py-16 md:py-20 bg-muted/30 border-t">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">What Our Customers Say</h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Real stories from real people who found the right insurance with our help
+                <h2 className="text-3xl md:text-4xl font-bold mb-3">Trusted by {SITE_CONFIG.stats.families} Families</h2>
+                <p className="text-base md:text-lg text-muted-foreground">
+                  Real experiences from clients who protected their families and organized their investments with us.
                 </p>
               </div>
 
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {/* Testimonial 1 */}
-                <Card className="relative">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      "Life Cover Now helped me choose the right term insurance plan. Their expert explained everything clearly and I got 50% more coverage at the same premium I was paying elsewhere."
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                        <span className="text-primary font-semibold">RK</span>
+                {[
+                  {
+                    initials: "RK",
+                    name: "Rahul Kumar",
+                    role: "Software Engineer, Bangalore",
+                    quote:
+                      "Life Cover Now helped me choose the right term plan. Everything was explained clearly and I got 50% more cover at the same budget.",
+                  },
+                  {
+                    initials: "PS",
+                    name: "Priya Sharma",
+                    role: "Teacher, Mumbai",
+                    quote:
+                      "The health policy audit opened my eyes to room rent caps and co-pay clauses. My family now has cleaner, stronger medical coverage.",
+                  },
+                  {
+                    initials: "RG",
+                    name: "Ramesh Gupta",
+                    role: "Retired, Delhi",
+                    quote:
+                      "From senior citizen health insurance to planning an SWP for steady monthly income, the guidance has been patient and transparent.",
+                  },
+                  {
+                    initials: "AP",
+                    name: "Anita Patel",
+                    role: "Homemaker, Ahmedabad",
+                    quote:
+                      "Their claim assistance was invaluable when my father was hospitalized. They walked us through every step smoothly.",
+                  },
+                  {
+                    initials: "VR",
+                    name: "Vikram Reddy",
+                    role: "Business Owner, Hyderabad",
+                    quote:
+                      "Comparing family floater vs individual health plans saved us ₹15,000 a year while also streamlining our monthly SIPs.",
+                  },
+                  {
+                    initials: "SN",
+                    name: "Sunita Nair",
+                    role: "Doctor, Chennai",
+                    quote:
+                      "Honest, zero-pressure advice on both critical illness riders and diversified mutual funds. Strongly recommended!",
+                  },
+                ].map((t) => (
+                  <Card key={t.name} className="bg-background">
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex items-center gap-0.5 mb-3">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                        ))}
                       </div>
-                      <div>
-                        <p className="font-semibold">Rahul Kumar</p>
-                        <p className="text-sm text-muted-foreground">Software Engineer, Bangalore</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
+                        &ldquo;{t.quote}&rdquo;
+                      </p>
+                      <div className="flex items-center gap-3 pt-3 border-t">
+                        <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
+                          <span className="text-primary text-sm font-bold">{t.initials}</span>
+                        </div>
+                        <div>
+                          <p className="font-semibold text-sm">{t.name}</p>
+                          <p className="text-xs text-muted-foreground">{t.role}</p>
+                        </div>
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Testimonial 2 */}
-                <Card className="relative">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      "The health insurance comparison was eye-opening. I didn't know about room rent limits and co-payment clauses. Now I have comprehensive coverage for my family."
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                        <span className="text-primary font-semibold">SP</span>
-                      </div>
-                      <div>
-                        <p className="font-semibold">Priya Sharma</p>
-                        <p className="text-sm text-muted-foreground">Teacher, Mumbai</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Testimonial 3 */}
-                <Card className="relative">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      "As a senior citizen, I was worried about getting health insurance. Life Cover Now found me a plan with no waiting period for pre-existing conditions. Excellent service!"
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                        <span className="text-primary font-semibold">RG</span>
-                      </div>
-                      <div>
-                        <p className="font-semibold">Ramesh Gupta</p>
-                        <p className="text-sm text-muted-foreground">Retired, Delhi</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Testimonial 4 */}
-                <Card className="relative">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      "The claim assistance was invaluable when my father was hospitalized. They guided us through the entire process and the claim was settled within 3 days."
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                        <span className="text-primary font-semibold">AP</span>
-                      </div>
-                      <div>
-                        <p className="font-semibold">Anita Patel</p>
-                        <p className="text-sm text-muted-foreground">Homemaker, Ahmedabad</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Testimonial 5 */}
-                <Card className="relative">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      "I compared family floater vs individual policies with their help. The analysis was thorough and I saved ₹15,000 annually while getting better coverage."
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                        <span className="text-primary font-semibold">VK</span>
-                      </div>
-                      <div>
-                        <p className="font-semibold">Vikram Reddy</p>
-                        <p className="text-sm text-muted-foreground">Business Owner, Hyderabad</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Testimonial 6 */}
-                <Card className="relative">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      "The critical illness rider analysis was exactly what I needed. They explained the claim statistics and helped me decide based on my family medical history."
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                        <span className="text-primary font-semibold">SN</span>
-                      </div>
-                      <div>
-                        <p className="font-semibold">Sunita Nair</p>
-                        <p className="text-sm text-muted-foreground">Doctor, Chennai</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Trust Indicators */}
-              <div className="mt-12 text-center">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                  <div>
-                    <div className="text-3xl font-bold text-primary mb-2">5000+</div>
-                    <div className="text-sm text-muted-foreground">Happy Customers</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-primary mb-2">4.9/5</div>
-                    <div className="text-sm text-muted-foreground">Average Rating</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-primary mb-2">98%</div>
-                    <div className="text-sm text-muted-foreground">Claim Success Rate</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-primary mb-2">15+</div>
-                    <div className="text-sm text-muted-foreground">Insurance Partners</div>
-                  </div>
-                </div>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* FAQ Section */}
-        <section className="py-12 md:py-20 bg-background">
+        {/* FAQ */}
+        <section className="py-16 md:py-20 bg-background">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-12">
-                <div className="flex items-center justify-center gap-2 mb-4">
-                  <HelpCircle className="w-8 h-8 text-primary" />
+              <div className="text-center mb-10">
+                <div className="inline-flex items-center gap-2 mb-3">
+                  <HelpCircle className="w-7 h-7 text-primary" />
                   <h2 className="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
                 </div>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Get answers to common questions about insurance, policies, and our services
+                <p className="text-muted-foreground">
+                  Quick answers about insurance, policy health audits, investments & booking an appointment.
                 </p>
               </div>
 
-              <Accordion type="single" collapsible className="space-y-4">
-                {/* Term Insurance Questions */}
-                <AccordionItem value="term-insurance-1" className="border rounded-lg px-4">
+              <Accordion type="single" collapsible className="space-y-3">
+                <AccordionItem value="faq-1" className="border rounded-xl px-5">
                   <AccordionTrigger className="text-left font-semibold">
                     What is the difference between term insurance and whole life insurance?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed">
-                    <p className="mb-3">
-                      Term insurance provides pure protection for a specific period (10-30 years) at low premiums.
-                      If you pass away during the term, your beneficiaries get the death benefit. Whole life insurance
-                      provides lifelong coverage with an investment component but costs 5-10 times more.
-                    </p>
-                    <p>
-                      <strong>Recommendation:</strong> For most people, term insurance is better - buy term and invest the rest separately for higher returns.
-                    </p>
+                    Term insurance provides pure protection for a fixed period (10–40 years) at low premiums. Whole life or endowment plans mix insurance with savings and cost significantly more. For most families, pairing a pure term plan with separate SIP/mutual fund investments works best.
                   </AccordionContent>
                 </AccordionItem>
 
-                <AccordionItem value="term-insurance-2" className="border rounded-lg px-4">
+                <AccordionItem value="faq-2" className="border rounded-xl px-5">
                   <AccordionTrigger className="text-left font-semibold">
-                    How much life insurance coverage do I need?
+                    What does your free Policy Health Check inspect?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed">
-                    <p className="mb-3">
-                      Calculate your coverage as: 10-15 times your annual income + all outstanding debts + children's education
-                      expenses + marriage expenses - existing savings/investments.
-                    </p>
-                    <p>
-                      <strong>Example:</strong> If you earn ₹15 lakh/year, have ₹20 lakh debt, and need ₹30 lakh for children's education,
-                      you should aim for ₹1.5-2 crore coverage.
-                    </p>
+                    We audit sum insured adequacy, room rent limits, co-pay clauses, restoration benefits, pre-existing disease waiting periods, sub-limits, and outdated policy wording — so you don&apos;t face surprises at claim time.
                   </AccordionContent>
                 </AccordionItem>
 
-                {/* Health Insurance Questions */}
-                <AccordionItem value="health-insurance-1" className="border rounded-lg px-4">
+                <AccordionItem value="faq-3" className="border rounded-xl px-5">
                   <AccordionTrigger className="text-left font-semibold">
-                    What should I check before buying health insurance?
+                    Do you help with SIP, Mutual Funds, PMS, SWP & Bonds too?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed">
-                    <div className="space-y-3">
-                      <p><strong>Key factors to check:</strong></p>
-                      <ul className="list-disc list-inside space-y-1 ml-4">
-                        <li>Waiting period for pre-existing diseases (usually 2-4 years)</li>
-                        <li>Room rent limits and sub-limits on treatments</li>
-                        <li>Co-payment clauses and deductible amounts</li>
-                        <li>Network hospitals in your area</li>
-                        <li>Claim settlement ratio of the insurer</li>
-                        <li>Exclusions and limitations</li>
-                      </ul>
-                    </div>
+                    Yes! Associated with {SITE_CONFIG.partnerAffiliation}, we assist with goal-based SIP planning, diversified Mutual Funds, PMS mandates, SWP monthly income strategies, Bonds/Fixed Income, and holistic wealth reviews alongside Life, Term, Health & Motor insurance.
                   </AccordionContent>
                 </AccordionItem>
 
-                <AccordionItem value="health-insurance-2" className="border rounded-lg px-4">
+                <AccordionItem value="faq-4" className="border rounded-xl px-5">
                   <AccordionTrigger className="text-left font-semibold">
-                    Is family floater better than individual health policies?
+                    How do I book an appointment or get a quick quote?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed">
-                    <p className="mb-3">
-                      It depends on your family structure and age differences.
-                    </p>
-                    <div className="space-y-3">
-                      <p><strong>Family floater is better when:</strong></p>
-                      <ul className="list-disc list-inside space-y-1 ml-4">
-                        <li>You're young (under 40) with young children</li>
-                        <li>Want to save on premiums (shared sum insured)</li>
-                        <li>Family members are generally healthy</li>
-                      </ul>
-                      <p><strong>Individual policies are better when:</strong></p>
-                      <ul className="list-disc list-inside space-y-1 ml-4">
-                        <li>Family members have significant age differences</li>
-                        <li>Members have pre-existing conditions</li>
-                        <li>Want personalized coverage for each member</li>
-                      </ul>
-                    </div>
+                    Use any &ldquo;Book Appointment&rdquo; button to pick your preferred time slot, send your calculator estimate directly on WhatsApp Business ({SITE_CONFIG.phoneDisplay}), or message us on Instagram ({SITE_CONFIG.instagramHandle}).
                   </AccordionContent>
                 </AccordionItem>
 
-                {/* Claims Questions */}
-                <AccordionItem value="claims-1" className="border rounded-lg px-4">
+                <AccordionItem value="faq-5" className="border rounded-xl px-5">
                   <AccordionTrigger className="text-left font-semibold">
-                    How do I file an insurance claim successfully?
+                    Is the first consultation really free?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed">
-                    <div className="space-y-3">
-                      <p><strong>Steps for successful claim:</strong></p>
-                      <ol className="list-decimal list-inside space-y-1 ml-4">
-                        <li>Inform insurer immediately after hospitalization/admission</li>
-                        <li>Fill claim form accurately and completely</li>
-                        <li>Submit all required documents (bills, reports, prescriptions)</li>
-                        <li>Keep originals and submit photocopies unless originals are required</li>
-                        <li>Follow up regularly with the insurer</li>
-                        <li>Maintain records of all communication</li>
-                      </ol>
-                      <p><strong>Common mistakes to avoid:</strong> Non-disclosure of pre-existing conditions, incomplete documentation, delayed filing.</p>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="claims-2" className="border rounded-lg px-4">
-                  <AccordionTrigger className="text-left font-semibold">
-                    Why do insurance claims get rejected?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed">
-                    <div className="space-y-3">
-                      <p><strong>Top reasons for claim rejection:</strong></p>
-                      <ul className="list-disc list-inside space-y-1 ml-4">
-                        <li>Non-disclosure of pre-existing diseases (40% of rejections)</li>
-                        <li>Lapsed policy due to non-payment of premium</li>
-                        <li>Claim filed during waiting period</li>
-                        <li>Treatment not covered under policy exclusions</li>
-                        <li>Incomplete or incorrect documentation</li>
-                        <li>Delay in claim filing beyond time limit</li>
-                        <li>Fraudulent claims or misrepresentation</li>
-                      </ul>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-
-                {/* Service Questions */}
-                <AccordionItem value="service-1" className="border rounded-lg px-4">
-                  <AccordionTrigger className="text-left font-semibold">
-                    How does Life Cover Now help me choose the right insurance?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed">
-                    <p className="mb-3">
-                      We provide unbiased, expert guidance to help you make informed decisions:
-                    </p>
-                    <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>Free consultation with insurance experts</li>
-                      <li>Comparison of 15+ insurance companies</li>
-                      <li>Personalized recommendations based on your needs</li>
-                      <li>Help with policy selection and documentation</li>
-                      <li>Claims assistance when needed</li>
-                      <li>No commission from insurers - completely independent</li>
-                    </ul>
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="service-2" className="border rounded-lg px-4">
-                  <AccordionTrigger className="text-left font-semibold">
-                    Is your service really free? How do you make money?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed">
-                    <p className="mb-3">
-                      Yes, our consultation is completely free for customers. We earn through:
-                    </p>
-                    <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>Educational content and partnerships</li>
-                      <li>Optional premium services (advanced analysis, portfolio reviews)</li>
-                      <li>Commission from insurance companies (but we remain unbiased)</li>
-                    </ul>
-                    <p>
-                      Our goal is to help you make the right decision, not sell you a specific policy.
-                    </p>
+                    Yes — your initial discovery call, calculator walkthrough, and policy health check are completely free with zero obligation.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
 
-              {/* Still have questions */}
-              <div className="mt-12 text-center p-8 bg-primary/5 rounded-lg border border-primary/20">
-                <h3 className="text-xl font-semibold mb-4">Still Have Questions?</h3>
+              <div className="mt-12 text-center p-8 bg-primary/5 rounded-2xl border border-primary/20">
+                <h3 className="text-xl font-bold mb-2">Still Have Questions?</h3>
                 <p className="text-muted-foreground mb-6">
-                  Can't find what you're looking for? Our experts are here to help.
+                  Talk directly to an advisor on WhatsApp Business or schedule a callback at your convenience.
                 </p>
-                <div className="flex gap-4 justify-center">
-                  <WhatsAppButton variant="default" />
-                  <ScheduleCallButton variant="outline" />
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <ScheduleCallButton size="lg" label="Book Free Appointment" />
+                  <WhatsAppButton size="lg" variant="outline" className="bg-white" label="Chat on WhatsApp" />
+                </div>
+                <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Zero Spam
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Honest Comparison
+                  </span>
                 </div>
               </div>
             </div>
           </div>
         </section>
-
-        {/* Final CTA Section */}
-        <section id="get-guidance" className="py-12 md:py-20 bg-primary text-primary-foreground">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-3xl md:text-5xl font-bold mb-6 text-balance">
-                Get Personalized Insurance Recommendations
-              </h2>
-              <p className="text-lg md:text-xl mb-8 opacity-90 leading-relaxed">
-                Get expert recommendations tailored to your needs. No obligation, completely free.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <WhatsAppButton variant="secondary" size="lg" />
-                <ScheduleCallButton size="lg" variant="secondary" />
-              </div>
-              <div className="lg:hidden">
-                <LeadCaptureForm />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <Footer />
       </main>
     </div>
   )

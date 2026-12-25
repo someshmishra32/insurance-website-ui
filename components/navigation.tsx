@@ -2,30 +2,42 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { WhatsAppButton } from "@/components/whatsapp-button"
-
-import { Menu, X, ChevronDown } from "lucide-react"
 import { useState } from "react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { ChevronDown, Instagram, Menu, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { WhatsAppButton } from "@/components/whatsapp-button"
+import { ScheduleCallButton } from "@/components/schedule-call-button"
+import { SITE_CONFIG } from "@/lib/site-config"
 
 export function Navigation() {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/compare", label: "Compare Plans" },
-    { href: "/learn", label: "Learn Insurance" },
-    { href: "/blog", label: "Blog" },
-    { href: "/about", label: "Get Expert Advice" },
+  const insuranceLinks = [
+    { href: "/compare?tab=term", label: "Term Insurance" },
+    { href: "/learn#term-vs-savings", label: "Life & Savings Plans" },
+    { href: "/compare?tab=health", label: "Health & Family Floater" },
+    { href: "/motor-insurance", label: "Motor Insurance (Car/Bike)" },
+    { href: "/compare", label: "Compare All Plans" },
+  ]
+
+  const investmentLinks = [
+    { href: "/investments#sip", label: "SIP Planning" },
+    { href: "/investments#mutual-funds", label: "Mutual Funds" },
+    { href: "/investments#pms", label: "PMS (Portfolio Management)" },
+    { href: "/investments#swp", label: "SWP (Monthly Income)" },
+    { href: "/investments#bonds", label: "Bonds & Fixed Income" },
+    { href: "/investments", label: "All Wealth Solutions" },
   ]
 
   const toolsLinks = [
-    { href: "/calculator", label: "Coverage Calculator" },
+    { href: "/#tools-hub", label: "Premium Calculator" },
     { href: "/policy-check", label: "Policy Health Check" },
+    { href: "/calculator", label: "Coverage, SIP & Pension Tools" },
     { href: "/ai-assistant", label: "AI Assistant" },
     { href: "/claims", label: "Claims Guide" },
+    { href: "/blog", label: "Blog & Guides" },
     { href: "/faq", label: "FAQ" },
     { href: "/testimonials", label: "Testimonials" },
     { href: "/transparency", label: "Trust & Transparency" },
@@ -34,150 +46,229 @@ export function Navigation() {
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/"
-    return pathname?.startsWith(href)
+    return pathname?.startsWith(href.split("#")[0].split("?")[0])
   }
 
   return (
-    <>
-      {/* Skip to Content Link for Accessibility */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 focus:bg-primary focus:text-white focus:px-4 focus:py-2"
-      >
-        Skip to main content
-      </a>
+    <nav className="border-b bg-background/95 sticky top-0 z-50 backdrop-blur-md">
+      <div className="container mx-auto px-4 py-2.5 md:py-3">
+        <div className="flex items-center justify-between min-h-[56px] gap-4">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+            <img src="/logo.png" alt={`${SITE_CONFIG.name} Logo`} className="h-8 w-auto" />
+            <div className="hidden sm:flex flex-col leading-tight">
+              <span className="text-lg md:text-xl font-bold text-primary tracking-tight">{SITE_CONFIG.name}</span>
+              <span className="text-[10px] font-medium text-muted-foreground tracking-wide uppercase">
+                Insurance & Wealth
+              </span>
+            </div>
+          </Link>
 
-      <nav className="border-b bg-background sticky top-0 z-50 backdrop-blur-sm bg-background/95">
-        <div className="container mx-auto px-4 py-3 md:py-4">
-          <div className="flex items-center justify-between min-h-[56px]">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 text-xl md:text-2xl font-bold text-primary shrink-0">
-              <img src="/logo.png" alt="Life Cover Now Logo" className="h-7 md:h-8 w-auto" />
-              <span className="hidden sm:inline">Life Cover Now</span>
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-5 xl:gap-6">
+            <Link
+              href="/"
+              className={`text-sm font-medium transition-colors py-2 border-b-2 ${
+                isActive("/") ? "text-primary border-primary" : "text-foreground/75 border-transparent hover:text-primary"
+              }`}
+            >
+              Home
             </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-6 md:gap-8">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`text-sm md:text-base font-medium transition-colors border-b-2 py-2 min-h-[44px] flex items-center ${isActive(link.href)
-                    ? "text-primary border-primary"
-                    : "text-foreground/60 border-transparent hover:text-primary hover:border-primary/50"
-                    }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground/75 hover:text-primary transition-colors py-2 outline-hidden cursor-pointer">
+                Insurance
+                <ChevronDown className="w-4 h-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                {insuranceLinks.map((link) => (
+                  <DropdownMenuItem key={link.href} asChild>
+                    <Link href={link.href} className="cursor-pointer min-h-[38px] flex items-center">
+                      {link.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-              <DropdownMenu>
-                <DropdownMenuTrigger className="flex items-center gap-1 text-sm md:text-base font-medium text-foreground/60 hover:text-primary transition-colors outline-hidden border-b-2 border-transparent py-2 hover:border-primary/50 min-h-[44px]">
-                  Tools
-                  <ChevronDown className="w-4 h-4" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  {toolsLinks.map((link) => (
-                    <DropdownMenuItem key={link.href} asChild>
-                      <Link href={link.href} className="cursor-pointer transition-colors hover:bg-accent min-h-[44px] flex items-center">
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                className={`flex items-center gap-1 text-sm font-medium transition-colors py-2 outline-hidden cursor-pointer ${
+                  isActive("/investments") ? "text-primary" : "text-foreground/75 hover:text-primary"
+                }`}
+              >
+                Investments
+                <ChevronDown className="w-4 h-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-60">
+                {investmentLinks.map((link, idx) => (
+                  <div key={link.href}>
+                    {idx === investmentLinks.length - 1 && <DropdownMenuSeparator />}
+                    <DropdownMenuItem asChild>
+                      <Link href={link.href} className="cursor-pointer min-h-[38px] flex items-center font-medium">
                         {link.label}
                       </Link>
                     </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+                  </div>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-
-              <WhatsAppButton />
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              className="lg:hidden p-2 md:p-3 min-h-[48px] min-w-[48px] flex items-center justify-center rounded-md hover:bg-muted transition-colors"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-
-          {/* Mobile Menu */}
-          <AnimatePresence>
-            {mobileMenuOpen && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3 }}
-                className="lg:hidden pt-4 pb-6 border-t mt-4 overflow-hidden"
-              >
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.1 }}
-                  className="flex flex-col gap-2"
-                >
-                  {navLinks.map((link, index) => (
-                    <motion.div
-                      key={link.href}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                    >
-                      <Link
-                        href={link.href}
-                        className={`text-base font-medium transition-colors py-3 px-4 rounded-md min-h-[48px] flex items-center ${isActive(link.href) ? "text-primary bg-primary/5" : "hover:text-primary hover:bg-muted"
-                          }`}
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground/75 hover:text-primary transition-colors py-2 outline-hidden cursor-pointer">
+                Tools & Guides
+                <ChevronDown className="w-4 h-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-60">
+                {toolsLinks.map((link, idx) => (
+                  <div key={link.href}>
+                    {idx === 3 && <DropdownMenuSeparator />}
+                    <DropdownMenuItem asChild>
+                      <Link href={link.href} className="cursor-pointer min-h-[38px] flex items-center">
                         {link.label}
                       </Link>
-                    </motion.div>
-                  ))}
+                    </DropdownMenuItem>
+                  </div>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-                  {/* Mobile Tools Section */}
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: navLinks.length * 0.05 }}
-                    className="border-t pt-4 mt-2"
-                  >
-                    <p className="text-xs font-semibold text-muted-foreground mb-3 px-4">TOOLS</p>
-                    {toolsLinks.map((link, index) => (
-                      <motion.div
-                        key={link.href}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: (navLinks.length + index) * 0.05 }}
-                      >
-                        <Link
-                          href={link.href}
-                          className="block py-3 px-4 text-base hover:text-primary transition-colors min-h-[48px] flex items-center rounded-md hover:bg-muted"
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          {link.label}
-                        </Link>
-                      </motion.div>
-                    ))}
-                  </motion.div>
+            <Link
+              href="/about"
+              className={`text-sm font-medium transition-colors py-2 border-b-2 ${
+                isActive("/about") ? "text-primary border-primary" : "text-foreground/75 border-transparent hover:text-primary"
+              }`}
+            >
+              About
+            </Link>
 
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: (navLinks.length + toolsLinks.length) * 0.05 }}
-                    className="pt-4 border-t mt-2 flex items-center gap-3"
-                  >
+            <div className="flex items-center gap-2.5 pl-2">
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title={`Follow ${SITE_CONFIG.instagramHandle}`}
+                className="w-9 h-9 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 text-white flex items-center justify-center hover:scale-105 transition-transform shadow-sm"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <ScheduleCallButton size="sm" label="Book Call" />
+              <WhatsAppButton
+                size="sm"
+                variant="outline"
+                className="border-emerald-300 text-emerald-800 hover:bg-emerald-50"
+                label="WhatsApp"
+              />
+            </div>
+          </div>
 
-                    <WhatsAppButton />
-                  </motion.div>
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {/* Mobile Menu Button */}
+          <button
+            className="lg:hidden p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-muted transition-colors"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
-      </nav>
-    </>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25 }}
+              className="lg:hidden pt-3 pb-5 border-t mt-3 overflow-hidden"
+            >
+              <div className="flex flex-col gap-1 max-h-[75vh] overflow-y-auto pr-1">
+                <Link
+                  href="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`py-2.5 px-3 rounded-lg text-sm font-semibold ${
+                    isActive("/") ? "bg-primary/10 text-primary" : "hover:bg-muted"
+                  }`}
+                >
+                  Home
+                </Link>
+
+                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-700 px-3 pt-3 pb-1">
+                  Insurance
+                </p>
+                {insuranceLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="py-2 px-3 rounded-lg text-sm hover:bg-muted text-foreground/85"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+
+                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 px-3 pt-3 pb-1">
+                  Investments & Wealth
+                </p>
+                {investmentLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="py-2 px-3 rounded-lg text-sm hover:bg-muted text-foreground/85"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+
+                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground px-3 pt-3 pb-1">
+                  Tools & Resources
+                </p>
+                {toolsLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="py-2 px-3 rounded-lg text-sm hover:bg-muted text-foreground/85"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+
+                <Link
+                  href="/about"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2.5 px-3 rounded-lg text-sm font-semibold hover:bg-muted mt-1"
+                >
+                  About Us
+                </Link>
+
+                <div className="pt-4 mt-2 border-t flex flex-col gap-2.5 px-1">
+                  <ScheduleCallButton size="lg" className="w-full" label="Book Free Appointment" />
+                  <WhatsAppButton
+                    size="lg"
+                    variant="outline"
+                    className="w-full border-emerald-300 text-emerald-800 hover:bg-emerald-50"
+                    label="Chat on WhatsApp Business"
+                  />
+                  <a
+                    href={SITE_CONFIG.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-pink-700 hover:underline"
+                  >
+                    <Instagram className="w-4 h-4" />
+                    Follow {SITE_CONFIG.instagramHandle}
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </nav>
   )
 }
 

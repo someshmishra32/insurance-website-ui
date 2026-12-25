@@ -3,27 +3,32 @@
 import { Button } from "@/components/ui/button"
 import { MessageCircle } from "lucide-react"
 import { trackConversionEvent } from "@/lib/analytics"
+import { getWhatsAppUrl } from "@/lib/site-config"
 
 interface WhatsAppButtonProps {
-  variant?: "default" | "outline" | "secondary"
+  variant?: "default" | "outline" | "secondary" | "ghost"
   size?: "default" | "sm" | "lg"
   className?: string
+  message?: string
+  label?: string
 }
 
-export function WhatsAppButton({ variant = "default", size = "default", className }: WhatsAppButtonProps) {
+export function WhatsAppButton({
+  variant = "default",
+  size = "default",
+  className,
+  message,
+  label = "WhatsApp Us",
+}: WhatsAppButtonProps) {
   const handleClick = () => {
-    trackConversionEvent("whatsapp_clicked", "WhatsApp button clicked")
-
-    // Replace with actual WhatsApp number
-    const phoneNumber = "917021155995"
-    const message = encodeURIComponent("Hi, I would like to know more about insurance options.")
-    window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank")
+    trackConversionEvent("whatsapp_clicked", label)
+    window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer")
   }
 
   return (
-    <Button variant={variant} size={size} onClick={handleClick} className={`gap-2 ${className || ""}`}>
-      <MessageCircle className="w-4 h-4" />
-      WhatsApp Us
+    <Button variant={variant} size={size} onClick={handleClick} className={`gap-2 cursor-pointer ${className || ""}`}>
+      <MessageCircle className="w-4 h-4 shrink-0" />
+      {label}
     </Button>
   )
 }

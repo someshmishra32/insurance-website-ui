@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ScheduleCallButton } from "@/components/schedule-call-button"
 import { EnhancedCalculator } from "@/components/enhanced-calculator"
+import { PremiumCalculatorWidget } from "@/components/premium-calculator-widget"
+import { SipSwpCalculator } from "@/components/sip-swp-calculator"
 
 export function CalculatorPageClient() {
   return (
@@ -23,10 +25,10 @@ export function CalculatorPageClient() {
                 <Calculator className="h-10 w-10 text-primary" />
               </div>
               <h1 className="mb-6 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance leading-tight">
-                Smart Insurance & <span className="text-primary">Pension Calculator</span>
+                Smart Insurance, <span className="text-primary">SIP & Wealth</span> Calculators
               </h1>
               <p className="text-xl text-muted-foreground text-pretty mb-8 leading-relaxed max-w-xl">
-                Get personalized recommendations for insurance coverage and retirement planning based on your unique financial situation and goals.
+                Estimate Term, Health & Motor premiums, calculate coverage needs, plan SIP/SWP cashflows, and map your retirement corpus — all in one place.
               </p>
               <div className="flex flex-wrap gap-4">
                 <ScheduleCallButton size="lg" />
@@ -53,13 +55,19 @@ export function CalculatorPageClient() {
       {/* Calculator Section */}
       <section className="py-12">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-4xl">
-            <Tabs id="calculator-tabs" defaultValue="insurance" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="insurance">Life Insurance</TabsTrigger>
-                <TabsTrigger value="health">Health Insurance</TabsTrigger>
-                <TabsTrigger value="enhanced">Smart Pension Calculator</TabsTrigger>
+          <div className="mx-auto max-w-5xl">
+            <Tabs id="calculator-tabs" defaultValue="premium" className="space-y-6">
+              <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 h-auto gap-1 p-1">
+                <TabsTrigger value="premium" className="py-2.5 text-xs sm:text-sm">Premium Estimator</TabsTrigger>
+                <TabsTrigger value="insurance" className="py-2.5 text-xs sm:text-sm">Life Coverage</TabsTrigger>
+                <TabsTrigger value="health" className="py-2.5 text-xs sm:text-sm">Health Coverage</TabsTrigger>
+                <TabsTrigger value="sip-swp" className="py-2.5 text-xs sm:text-sm">SIP & SWP</TabsTrigger>
+                <TabsTrigger value="enhanced" className="py-2.5 text-xs sm:text-sm">Smart Pension</TabsTrigger>
               </TabsList>
+
+              <TabsContent value="premium">
+                <PremiumCalculatorWidget />
+              </TabsContent>
 
               <TabsContent value="insurance">
                 <TermInsuranceCalculator />
@@ -67,6 +75,10 @@ export function CalculatorPageClient() {
 
               <TabsContent value="health">
                 <HealthInsuranceCalculator />
+              </TabsContent>
+
+              <TabsContent value="sip-swp">
+                <SipSwpCalculator />
               </TabsContent>
 
               <TabsContent value="enhanced">

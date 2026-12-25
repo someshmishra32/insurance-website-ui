@@ -14,10 +14,10 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
             <div className="text-left animate-in fade-in slide-in-from-left duration-700">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance leading-tight">
-                Independent Insurance Advisor for <span className="text-primary">Life & Health Insurance</span>
+                Insurance & <span className="text-primary">Wealth Advisory</span> Built on Trust
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl">
-                Helping individuals and families make informed insurance decisions with honest, unbiased advice and expert guidance. Join 500+ families who trust us for their financial security.
+                Helping individuals and families make informed decisions across Life, Term, Health & Motor Insurance, plus SIP, Mutual Funds, PMS, SWP & Bonds. Trusted by 1,000+ families across India.
               </p>
               <div className="flex flex-wrap gap-4">
                 <ScheduleCallButton size="lg" />
@@ -58,7 +58,7 @@ export default function AboutPage() {
                   </div>
                   <div className="flex-1">
                     <h2 className="text-4xl font-bold mb-2 text-primary">Somesh Mishra</h2>
-                    <p className="text-xl font-semibold mb-4">Your Independent Insurance Advisor</p>
+                    <p className="text-xl font-semibold mb-4">Insurance & Wealth Advisor • Bajaj Capital Associate</p>
                     <p className="text-muted-foreground mb-4 leading-relaxed text-lg">
                       With over 6 years of experience in the insurance industry, I help individuals and families
                       navigate the complex world of insurance. I spent 3+ years with Policybazaar and the rest of my career working with other top insurance companies in India, which allows me to provide truly unbiased advice across 20+ insurance providers.
@@ -79,7 +79,7 @@ export default function AboutPage() {
                       </div>
                       <div className="flex items-center gap-2">
                         <Users className="w-5 h-5 text-primary" />
-                        <span className="text-sm font-medium">500+ Families Advised</span>
+                        <span className="text-sm font-medium">1,000+ Families Advised</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <TrendingUp className="w-5 h-5 text-primary" />
@@ -320,19 +320,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-muted/30 py-12 border-t">
-        <div className="container mx-auto px-4">
-          <div className="pt-8 text-center text-sm text-muted-foreground space-y-2">
-            <p className="leading-relaxed">
-              <strong>Disclaimer:</strong> Insurance is subject to terms and conditions. Information provided is for
-              educational purposes only.
-            </p>
-            <p>© 2025 Life Cover Now. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }

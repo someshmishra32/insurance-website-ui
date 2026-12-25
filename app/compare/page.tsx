@@ -1,12 +1,13 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Check, Plus, X, Download, Info, Filter, TrendingUp, ChevronDown, Star, Clock, Zap, Heart, MapPin } from "lucide-react"
 import { ExpertAdviceButton } from "@/components/expert-advice-button"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { ScheduleCallButton } from "@/components/schedule-call-button"
+import { PremiumCalculatorWidget } from "@/components/premium-calculator-widget"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
@@ -720,12 +721,14 @@ export default function CompareInsurancePage() {
   const [settlementFilter, setSettlementFilter] = useState("all")
   const [showFilters, setShowFilters] = useState(false)
 
-  // Premium Calculator State
-  const [showCalculator, setShowCalculator] = useState(false)
-  const [calculatorAge, setCalculatorAge] = useState("30")
-  const [calculatorCoverage, setCalculatorCoverage] = useState("1000000")
-  const [calculatorTerm, setCalculatorTerm] = useState("30")
-  const [calculatorHealth, setCalculatorHealth] = useState("true")
+  // Read ?tab= query parameter (e.g., /compare?tab=health)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const tabParam = params.get("tab")
+    if (tabParam === "term" || tabParam === "health" || tabParam === "investment") {
+      setActiveTab(tabParam)
+    }
+  }, [])
 
   // Filter companies by type
   const filteredCompanies = useMemo(() => {
@@ -790,38 +793,6 @@ export default function CompareInsurancePage() {
     setSelectedCompanies([])
   }
 
-  // Premium Calculator Constants
-  const CALCULATOR_CONSTANTS = {
-    TERM_BASE_RATE: 0.008,
-    HEALTH_BASE_RATE: 0.005,
-  }
-
-  // Premium Calculator Logic with error handling
-  const calculateEstimatedPremium = () => {
-    try {
-      const age = parseInt(calculatorAge, 10)
-      const coverage = parseInt(calculatorCoverage, 10)
-      const term = parseInt(calculatorTerm, 10)
-
-      // Validate inputs
-      if (isNaN(age) || isNaN(coverage) || isNaN(term)) {
-        return 0
-      }
-
-      const baseRate = activeTab === "term" ? CALCULATOR_CONSTANTS.TERM_BASE_RATE : CALCULATOR_CONSTANTS.HEALTH_BASE_RATE
-      const ageFactor = age < 30 ? 0.8 : age < 40 ? 1 : age < 50 ? 1.3 : 1.8
-      const termFactor = term <= 10 ? 0.8 : term <= 20 ? 1 : 1.2
-
-      const estimatedPremium = Math.round(coverage * baseRate * ageFactor * termFactor)
-      return Math.max(0, estimatedPremium)
-    } catch (error) {
-      console.error('Premium calculation error:', error)
-      return 0
-    }
-  }
-
-  const estimatedPremium = calculateEstimatedPremium()
-
   // Generate Comparison Report as Text
   const generateComparisonReport = () => {
     const companies = selectedCompanyDetails
@@ -875,7 +846,7 @@ export default function CompareInsurancePage() {
     report += `\nDISCLAIMER:\n`
     report += `Insurance is subject to terms and conditions. This comparison is for informational purposes only.\n`
     report += `Please consult with an insurance expert before making a purchase decision.\n\n`
-    report += `© 2025 Life Cover Now. All rights reserved.\n`
+    report += `© ${new Date().getFullYear()} Life Cover Now. All rights reserved.\n`
 
     // Create and download report
     try {
@@ -942,115 +913,13 @@ export default function CompareInsurancePage() {
         <div className="container mx-auto px-4">
           {/* Premium Calculator */}
           <div className="mb-12">
-            <button
-              onClick={() => setShowCalculator(!showCalculator)}
-              className="w-full text-left"
-            >
-              <Card className={`cursor-pointer transition-all border-2 ${showCalculator ? 'border-blue-500 bg-blue-50' : 'border-slate-200'}`}>
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="text-3xl">🧮</div>
-                      <div>
-                        <CardTitle>Premium Calculator</CardTitle>
-                        <p className="text-sm text-slate-500">Estimate your insurance premium based on your profile</p>
-                      </div>
-                    </div>
-                    <ChevronDown className={`w-6 h-6 transition-transform ${showCalculator ? 'rotate-180' : ''}`} />
-                  </div>
-                </CardHeader>
-              </Card>
-            </button>
-
-            {showCalculator && (
-              <Card className="mt-4 border-2 border-blue-500 bg-gradient-to-br from-blue-50  to-indigo-50 ">
-                <CardContent className="pt-6">
-                  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                    {/* Age Input */}
-                    <div>
-                      <label className="text-sm font-semibold mb-3 block">Your Age</label>
-                      <Input
-                        type="number"
-                        min="18"
-                        max="70"
-                        value={calculatorAge}
-                        onChange={(e) => setCalculatorAge(e.target.value)}
-                        className="w-full"
-                        placeholder="30"
-                      />
-                      <p className="text-xs text-slate-500 mt-2">{calculatorAge} years old</p>
-                    </div>
-
-                    {/* Coverage Input */}
-                    <div>
-                      <label className="text-sm font-semibold mb-3 block">Coverage Amount</label>
-                      <Select value={calculatorCoverage} onValueChange={setCalculatorCoverage}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="500000">₹50 Lakh</SelectItem>
-                          <SelectItem value="1000000">₹1 Crore</SelectItem>
-                          <SelectItem value="1500000">₹1.5 Crore</SelectItem>
-                          <SelectItem value="2000000">₹2 Crore</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    {/* Term Input */}
-                    <div>
-                      <label className="text-sm font-semibold mb-3 block">Policy Term</label>
-                      <Select value={calculatorTerm} onValueChange={setCalculatorTerm}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="10">10 Years</SelectItem>
-                          <SelectItem value="20">20 Years</SelectItem>
-                          <SelectItem value="30">30 Years</SelectItem>
-                          <SelectItem value="40">40 Years</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    {/* Smoking Status */}
-                    <div>
-                      <label className="text-sm font-semibold mb-3 block">Health Status</label>
-                      <Select value={calculatorHealth} onValueChange={setCalculatorHealth}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="true">Non-Smoker (Good Health)</SelectItem>
-                          <SelectItem value="false">Smoker / Pre-existing</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-
-                  {/* Result */}
-                  <div className="bg-background  p-6 rounded-lg border-2 border-blue-200 ">
-                    <div className="grid md:grid-cols-3 gap-6">
-                      <div className="text-center">
-                        <p className="text-sm text-slate-600 mb-2">Estimated Annual Premium</p>
-                        <p className="text-4xl font-bold text-blue-600">₹{estimatedPremium.toLocaleString()}</p>
-                      </div>
-                      <div className="text-center border-l">
-                        <p className="text-sm text-slate-600 mb-2">Monthly Cost</p>
-                        <p className="text-3xl font-bold text-green-600">₹{Math.round(estimatedPremium / 12).toLocaleString()}</p>
-                      </div>
-                      <div className="text-center border-l">
-                        <p className="text-sm text-slate-600 mb-2">Total Premium ({calculatorTerm} years)</p>
-                        <p className="text-3xl font-bold text-indigo-600">₹{(estimatedPremium * parseInt(calculatorTerm, 10)).toLocaleString()}</p>
-                      </div>
-                    </div>
-                    <p className="text-xs text-slate-500 mt-4 italic">
-                      ⓘ This is an estimated premium. Actual premium may vary based on medical examination and underwriting.
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
+            <PremiumCalculatorWidget
+              key={activeTab}
+              defaultTab={activeTab === "health" ? "health" : "term"}
+              showCompareLink={false}
+              title="Interactive Premium Calculator"
+              description="Estimate Term, Health, or Motor premiums before comparing plans below."
+            />
           </div>
 
           {/* Tabs */}
@@ -1424,7 +1293,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-orange-50 border p-4 font-semibold text-sm">🏥 Terminal Illness</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm">
-                              {company.plans[0].detailedFeatures?.terminalIllness || "Included"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.terminalIllness || "Included"}
                             </td>
                           ))}
                         </tr>
@@ -1432,7 +1301,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-background border p-4 font-semibold text-sm">✍️ Waiver of Premium</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm">
-                              {company.plans[0].detailedFeatures?.waiverOfPremium || "Available"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.waiverOfPremium || "Available"}
                             </td>
                           ))}
                         </tr>
@@ -1440,7 +1309,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-indigo-50 border p-4 font-semibold text-sm">🎭 Key Riders</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm">
-                              {company.plans[0].detailedFeatures?.riders || "Accidental/CI"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.riders || "Accidental/CI"}
                             </td>
                           ))}
                         </tr>
@@ -1448,7 +1317,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-background border p-4 font-semibold text-sm">✨ Special Benefit</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm font-semibold text-indigo-600">
-                              {company.plans[0].detailedFeatures?.specialFeature || "N/A"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.specialFeature || "N/A"}
                             </td>
                           ))}
                         </tr>
@@ -1462,7 +1331,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-emerald-50 border p-4 font-semibold text-sm">📈 No Claim Bonus</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm">
-                              {company.plans[0].detailedFeatures?.ncb || "50% per year"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.ncb || "50% per year"}
                             </td>
                           ))}
                         </tr>
@@ -1470,7 +1339,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-background border p-4 font-semibold text-sm">🔄 Restoration</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm">
-                              {company.plans[0].detailedFeatures?.restoration || "100% Restore"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.restoration || "100% Restore"}
                             </td>
                           ))}
                         </tr>
@@ -1478,7 +1347,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-amber-50 border p-4 font-semibold text-sm">🏨 Room Rent Limit</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm">
-                              {company.plans[0].detailedFeatures?.roomRent || "No Limit"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.roomRent || "No Limit"}
                             </td>
                           ))}
                         </tr>
@@ -1486,7 +1355,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-background border p-4 font-semibold text-sm">📦 Consumables</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm font-semibold text-amber-600">
-                              {company.plans[0].detailedFeatures?.consumables || "Optional"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.consumables || "Optional"}
                             </td>
                           ))}
                         </tr>
@@ -1500,7 +1369,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-orange-50 border p-4 font-semibold text-sm">📈 Fund Performance</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm font-bold text-orange-600">
-                              {company.plans[0].detailedFeatures?.fundPerformance || "13-15% CAGR"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.fundPerformance || "13-15% CAGR"}
                             </td>
                           ))}
                         </tr>
@@ -1508,7 +1377,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-background border p-4 font-semibold text-sm">🚀 Wealth Boosters</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm">
-                              {company.plans[0].detailedFeatures?.wealthBoosters || "Added units"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.wealthBoosters || "Added units"}
                             </td>
                           ))}
                         </tr>
@@ -1516,7 +1385,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-blue-50 border p-4 font-semibold text-sm">⚰️ Mortality Return</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm">
-                              {company.plans[0].detailedFeatures?.mortalityReturn || "Yes (Maturity)"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.mortalityReturn || "Yes (Maturity)"}
                             </td>
                           ))}
                         </tr>
@@ -1524,7 +1393,7 @@ export default function CompareInsurancePage() {
                           <td className="sticky left-0 bg-background border p-4 font-semibold text-sm">🎁 Loyalty Additions</td>
                           {selectedCompanyDetails.map((company) => (
                             <td key={company.id} className="border p-4 text-center text-sm font-semibold text-blue-600">
-                              {company.plans[0].detailedFeatures?.loyaltyAdditions || "Periodic additions"}
+                              {(company.plans[0].detailedFeatures as Record<string, string | undefined>)?.loyaltyAdditions || "Periodic additions"}
                             </td>
                           ))}
                         </tr>
@@ -1870,8 +1739,7 @@ export default function CompareInsurancePage() {
               <p>
                 <strong>Disclaimer:</strong> Insurance is subject to terms and conditions. Information provided is for educational purposes only.
               </p>
-              <p>Please consult with an insurance expert before making a purchase decision.</p>
-              <p>© 2025 Life Cover Now. All rights reserved.</p>
+              <p>Associated with Bajaj Capital. Please consult with an advisor before making a purchase decision.</p>
             </div>
           </div>
         </div>

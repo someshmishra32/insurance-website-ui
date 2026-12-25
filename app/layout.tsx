@@ -5,22 +5,54 @@ import { Analytics } from "@vercel/analytics/next"
 import { AnalyticsTracker } from "@/components/analytics-tracker"
 import { FloatingWhatsApp } from "@/components/floating-whatsapp"
 import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
+import { SITE_CONFIG } from "@/lib/site-config"
 import { RootLayoutClient } from "./layout-client"
 
 import "./globals.css"
 
-
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
 export const metadata: Metadata = {
-  title: "Life Cover Now | Independent Insurance Advisor for Life & Health in India",
+  metadataBase: new URL(SITE_CONFIG.domain),
+  title: {
+    default: "Life Cover Now | Insurance & Wealth Management Advisory in India",
+    template: "%s | Life Cover Now",
+  },
   description:
-    "Empowering your family's future with transparent insurance. Get independent advice and compare life, term, and health insurance across multiple insurers in India.",
+    "Compare Life, Term, Health & Motor insurance and plan SIP, Mutual Funds, PMS, SWP & Bonds. Use free Premium & Policy Health Check calculators and book a consultation.",
   keywords:
-    "insurance advisor India, independent insurance expert, term insurance comparison, health insurance plans, family floater insurance, insurance consultant, best insurance advisor, ULIP plans, investment insurance",
+    "insurance advisor India, term insurance calculator, policy health check, health insurance, motor insurance, SIP planning, mutual funds, PMS, SWP, bonds, wealth management, Bajaj Capital associate",
   generator: "v0.app",
   icons: {
     icon: "/icon.svg?v=2",
+  },
+  alternates: {
+    canonical: SITE_CONFIG.domain,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_CONFIG.domain,
+    siteName: SITE_CONFIG.name,
+    title: "Life Cover Now | Insurance & Wealth Management Advisory",
+    description:
+      "Calculate Term, Health & Motor premiums, check your Policy Health Score, and explore SIP, Mutual Funds, PMS, SWP & Bonds. Trusted by 1,000+ families.",
+    images: [
+      {
+        url: "/images/community_trust.png",
+        width: 1200,
+        height: 630,
+        alt: "Life Cover Now — Insurance & Wealth Management Advisory",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Life Cover Now | Insurance & Wealth Management Advisory",
+    description:
+      "Free Premium & Policy Health Check calculators + Life, Term, Health, Motor Insurance, SIP, Mutual Funds, PMS, SWP & Bonds.",
+    images: ["/images/community_trust.png"],
   },
 }
 
@@ -30,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} font-sans antialiased`}>
         <AnalyticsTracker />
         <a
@@ -41,6 +73,7 @@ export default function RootLayout({
         </a>
         <Navigation />
         <RootLayoutClient>{children}</RootLayoutClient>
+        <Footer />
         <FloatingWhatsApp />
         <Analytics />
       </body>

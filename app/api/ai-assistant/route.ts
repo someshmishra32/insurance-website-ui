@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
 
     // Sanitize and limit history to last 10 messages
     const sanitizedHistory: ChatMessage[] = history
-      .map((msg) => ({
+      .map((msg): ChatMessage => ({
         role: msg.role === "assistant" ? "assistant" : "user",
         content: String(msg.content).substring(0, 2000),
       }))

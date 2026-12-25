@@ -153,7 +153,7 @@ function getRevalidationTags(model: string, entry: WebhookEntry): string[] {
 async function revalidateCacheTags(tags: string[]): Promise<void> {
   for (const tag of tags) {
     try {
-      revalidateTag(tag);
+      revalidateTag(tag, 'max');
       log.info(`Revalidated tag: ${tag}`);
     } catch (error) {
       log.error(`Failed to revalidate tag ${tag}`, error);

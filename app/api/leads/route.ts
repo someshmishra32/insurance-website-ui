@@ -101,7 +101,7 @@ export async function POST(request: NextRequest) {
         utm_source: utm?.source || null,
         utm_medium: utm?.medium || null,
         utm_campaign: utm?.campaign || null,
-        ip_address: request.ip || request.headers.get('x-forwarded-for') || null,
+        ip_address: request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for') || null,
         user_agent: request.headers.get('user-agent') || null,
       })
       .select()

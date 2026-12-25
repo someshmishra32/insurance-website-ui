@@ -16,12 +16,12 @@ export default function TestimonialsPage() {
   const stats = [
     {
       icon: Users,
-      number: "5000+",
+      number: "1,000+",
       label: "Happy Customers",
     },
     {
       icon: Star,
-      number: "4.8/5",
+      number: "4.9/5",
       label: "Average Rating",
     },
     {

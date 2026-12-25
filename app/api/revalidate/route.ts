@@ -90,7 +90,7 @@ async function revalidateTags(tags: string[]): Promise<{ count: number; failed: 
 
   for (const tag of tags) {
     try {
-      revalidateTag(tag);
+      revalidateTag(tag, 'max');
       log.info(`Revalidated tag: ${tag}`);
     } catch (error) {
       log.error(`Failed to revalidate tag ${tag}`, error);
@@ -182,8 +182,8 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     // Perform revalidation
-    let pathsResult = { count: 0, failed: [] };
-    let tagsResult = { count: 0, failed: [] };
+    let pathsResult: { count: number; failed: string[] } = { count: 0, failed: [] };
+    let tagsResult: { count: number; failed: string[] } = { count: 0, failed: [] };
 
     if (paths.length > 0) {
       pathsResult = await revalidatePaths(paths);

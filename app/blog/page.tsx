@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { LeadCaptureForm } from "@/components/lead-capture-form"
 import { ExpertAdviceButton } from "@/components/expert-advice-button"
-import { Footer } from "@/components/footer"
 import { Landmark, Shield, Search, X } from "lucide-react"
 import { useState } from "react"
 
@@ -345,8 +344,6 @@ export default function BlogPage() {
           </div>
         </div>
       </section>
-
-      <Footer />
     </div >
   )
 }

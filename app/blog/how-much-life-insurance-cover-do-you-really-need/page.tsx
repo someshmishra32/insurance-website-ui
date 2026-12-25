@@ -355,15 +355,6 @@ export default function HowMuchLifeInsuranceBlogPost() {
                     <ArticleNavigation currentSlug="how-much-life-insurance-cover-do-you-really-need" articles={articles} />
                 </div>
             </section>
-
-            {/* Footer */}
-            <footer className="bg-muted/30 py-12 border-t">
-                <div className="container mx-auto px-4">
-                    <div className="pt-8 text-center text-sm text-muted-foreground">
-                        <p>© 2025 Life Cover Now. All rights reserved.</p>
-                    </div>
-                </div>
-            </footer>
         </div>
     )
 }
