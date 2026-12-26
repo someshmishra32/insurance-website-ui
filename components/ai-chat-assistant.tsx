@@ -16,16 +16,14 @@ export const AIChatAssistant = forwardRef<AIChatAssistantHandle>(function AIChat
     {
       id: "1",
       role: "assistant",
-      content: `Hello! I'm your Insurance AI Assistant. I can help you with:
+      content: `Hello! I'm your **Life Cover Now Insurance & Wealth AI Assistant**. I can help you with:
 
-• Insurance product recommendations
-• Policy coverage explanations
-• Cost estimates and comparisons
-• Claims process guidance
-• Policy feature Q&A
-• General insurance advice
+• **Protection:** Term, Life, Guaranteed Returns, Health, Senior Citizen & Motor Insurance
+• **Wealth & Income:** SIP, Mutual Funds, PMS (₹50L+), SWP Monthly Income, Bonds & Corporate FDs
+• **By Age:** What to buy in your 20s, 30s, 40s, Self-Employed, 50s & Retirement (60+)
+• **Appointments:** Face-to-Face in Mumbai, Thane, Palghar, Navi Mumbai & Pune — or Online/Phone across India
 
-What would you like to know about insurance today?`,
+Ask anything below or tap one of the quick question tabs!`,
       timestamp: new Date(),
     },
   ])
@@ -115,16 +113,14 @@ What would you like to know about insurance today?`,
       {
         id: "1",
         role: "assistant",
-        content: `Hello! I'm your Insurance AI Assistant. I can help you with:
+        content: `Hello! I'm your **Life Cover Now Insurance & Wealth AI Assistant**. I can help you with:
 
-• Insurance product recommendations
-• Policy coverage explanations
-• Cost estimates and comparisons
-• Claims process guidance
-• Policy feature Q&A
-• General insurance advice
+• **Protection:** Term, Life, Guaranteed Returns, Health, Senior Citizen & Motor Insurance
+• **Wealth & Income:** SIP, Mutual Funds, PMS (₹50L+), SWP Monthly Income, Bonds & Corporate FDs
+• **By Age:** What to buy in your 20s, 30s, 40s, Self-Employed, 50s & Retirement (60+)
+• **Appointments:** Face-to-Face in Mumbai, Thane, Palghar, Navi Mumbai & Pune — or Online/Phone across India
 
-What would you like to know about insurance today?`,
+Ask anything below or tap one of the quick question tabs!`,
         timestamp: new Date(),
       },
     ])

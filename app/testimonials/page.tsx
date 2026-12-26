@@ -37,10 +37,10 @@ export default function TestimonialsPage() {
   ]
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gradient-to-b from-[#F0F8FC] via-white to-[#FFF7EC]/40">
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-primary/5 to-background py-16 md:py-24 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#0B2A55] via-[#174F97] to-[#2B82C5] text-white py-14 md:py-20 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <img
             src="/images/testimonials_grid.png"
@@ -50,35 +50,36 @@ export default function TestimonialsPage() {
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="flex justify-center gap-1 mb-6">
+            <div className="flex justify-center gap-1 mb-5">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400" />
+                <Star key={i} className="w-7 h-7 fill-[#FFB347] text-[#FFB347]" />
               ))}
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-balance">
-              Trusted by Thousands of Indians
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-balance">
+              Trusted by <span className="text-[#FFB347]">1,000+ Families</span> Across India
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground">
-              See why people choose Life Cover Now for their most important life and health insurance decisions
+            <p className="text-base md:text-lg text-sky-100/90 leading-relaxed">
+              See why families choose Life Cover Now for honest Term, Health, Motor, SIP &amp; Wealth decisions.
             </p>
           </div>
         </div>
+        <div className="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#F57C00] via-[#FFB347] to-[#4FA9D9]" />
       </section>
 
       {/* Stats Section */}
-      <section className="py-12 md:py-16 bg-muted/50">
+      <section className="py-10 md:py-14 bg-[#F0F8FC] border-b border-[#4FA9D9]/25">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 max-w-6xl mx-auto">
             {stats.map((stat, index) => (
-              <Card key={index} className="text-center">
+              <Card key={index} className="text-center border-[#4FA9D9]/30 bg-white shadow-xs">
                 <CardContent className="p-6">
                   <div className="flex justify-center mb-3">
-                    <div className="p-3 bg-primary/10 rounded-lg">
-                      <stat.icon className="w-6 h-6 text-primary" />
+                    <div className="p-3 bg-[#E8F4FC] rounded-xl">
+                      <stat.icon className="w-6 h-6 text-[#1E5FAF]" />
                     </div>
                   </div>
-                  <p className="text-2xl md:text-3xl font-bold text-primary mb-2">{stat.number}</p>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  <p className="text-2xl md:text-3xl font-extrabold text-[#123E78] mb-1">{stat.number}</p>
+                  <p className="text-xs sm:text-sm font-medium text-slate-600">{stat.label}</p>
                 </CardContent>
               </Card>
             ))}
@@ -100,16 +101,16 @@ export default function TestimonialsPage() {
       </section>
 
       {/* Why Choose Life Cover Now */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-16 bg-[#F0F8FC] border-y border-[#4FA9D9]/25">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-12 text-center">Why People Choose Life Cover Now</h2>
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#123E78] mb-10 text-center">Why Families Choose Life Cover Now</h2>
 
             <div className="grid md:grid-cols-2 gap-8">
               <div className="space-y-4">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-md bg-primary text-white">
+                    <div className="flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-br from-[#123E78] to-[#1E5FAF] text-white shadow-xs">
                       <span className="text-xl font-bold">✓</span>
                     </div>
                   </div>
@@ -123,7 +124,7 @@ export default function TestimonialsPage() {
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-md bg-primary text-white">
+                    <div className="flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-br from-[#123E78] to-[#1E5FAF] text-white shadow-xs">
                       <span className="text-xl font-bold">✓</span>
                     </div>
                   </div>
@@ -137,7 +138,7 @@ export default function TestimonialsPage() {
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-md bg-primary text-white">
+                    <div className="flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-br from-[#123E78] to-[#1E5FAF] text-white shadow-xs">
                       <span className="text-xl font-bold">✓</span>
                     </div>
                   </div>
@@ -153,7 +154,7 @@ export default function TestimonialsPage() {
               <div className="space-y-4">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-md bg-primary text-white">
+                    <div className="flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-br from-[#123E78] to-[#1E5FAF] text-white shadow-xs">
                       <span className="text-xl font-bold">✓</span>
                     </div>
                   </div>
@@ -167,7 +168,7 @@ export default function TestimonialsPage() {
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-md bg-primary text-white">
+                    <div className="flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-br from-[#123E78] to-[#1E5FAF] text-white shadow-xs">
                       <span className="text-xl font-bold">✓</span>
                     </div>
                   </div>
@@ -181,7 +182,7 @@ export default function TestimonialsPage() {
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-md bg-primary text-white">
+                    <div className="flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-br from-[#123E78] to-[#1E5FAF] text-white shadow-xs">
                       <span className="text-xl font-bold">✓</span>
                     </div>
                   </div>
@@ -201,16 +202,16 @@ export default function TestimonialsPage() {
       {/* CTA Section */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto bg-gradient-to-r from-primary to-blue-700 text-white rounded-2xl p-8 text-center">
-            <h2 className="text-3xl font-bold mb-4">Join Thousands of Happy Customers</h2>
-            <p className="text-lg mb-8 opacity-90">
-              Get expert guidance to find the perfect insurance coverage for your needs
+          <div className="max-w-4xl mx-auto bg-gradient-to-br from-[#0B2A55] via-[#174F97] to-[#2B82C5] text-white rounded-3xl p-8 sm:p-10 text-center shadow-xl border-2 border-[#4FA9D9]/30">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">Join 1,000+ Happy Families</h2>
+            <p className="text-base sm:text-lg mb-7 text-sky-100/90 max-w-xl mx-auto">
+              Book a free Call or Face-to-Face review in Mumbai, Thane, Palghar, Navi Mumbai, or Pune — Online across India.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <ExpertAdviceButton size="lg" variant="secondary">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <ExpertAdviceButton size="lg" className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold">
                 Get Free Consultation
               </ExpertAdviceButton>
-              <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
+              <Button asChild size="lg" variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20 hover:text-white">
                 <Link href="/compare">Compare Plans</Link>
               </Button>
             </div>

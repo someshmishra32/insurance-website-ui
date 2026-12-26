@@ -21,6 +21,7 @@ import {
   Layers,
   Lock,
   Mail,
+  MapPin,
   MessageCircle,
   MessageSquareText,
   Phone,
@@ -28,6 +29,7 @@ import {
   Sparkles,
   TrendingUp,
   User,
+  Video,
   Wallet,
   X,
 } from "lucide-react"
@@ -153,13 +155,24 @@ export function LeadCaptureForm({
   const workingDays = useMemo(() => getUpcomingWorkingDays(6), [])
   const [selectedDay, setSelectedDay] = useState<string>(() => workingDays[0]?.dateStr || "")
   const [selectedTime, setSelectedTime] = useState<string>("")
+  const [meetingMode, setMeetingMode] = useState<"in_person" | "video" | "phone">("phone")
+  const [selectedCity, setSelectedCity] = useState<string>("Mumbai")
+  const [customCity, setCustomCity] = useState<string>("")
 
-  // Pre-select service from ?topic= query param (e.g. /book?topic=bonds)
+  // Pre-select services from ?topic= or ?topics= query params (e.g. /book?topics=term_life,health,sip)
   useEffect(() => {
     if (defaultInterest || typeof window === "undefined") return
-    const topic = new URLSearchParams(window.location.search).get("topic")
-    if (topic && LEAD_INTEREST_OPTIONS.some((o) => o.value === topic)) {
-      setSelectedServices([topic])
+    const params = new URLSearchParams(window.location.search)
+    const topicsParam = params.get("topics")
+    const topicParam = params.get("topic")
+    const raw = topicsParam
+      ? topicsParam.split(",").map((t) => t.trim())
+      : topicParam
+        ? [topicParam.trim()]
+        : []
+    const valid = raw.filter((t) => LEAD_INTEREST_OPTIONS.some((o) => o.value === t))
+    if (valid.length > 0) {
+      setSelectedServices(Array.from(new Set(valid)))
     }
   }, [defaultInterest])
 
@@ -263,10 +276,18 @@ export function LeadCaptureForm({
     return Object.keys(errors).length === 0
   }
 
+  const meetingSummary =
+    meetingMode === "in_person"
+      ? `Face-to-Face Meeting (${selectedCity})`
+      : meetingMode === "video"
+        ? `Online Video Call${customCity.trim() ? ` (${customCity.trim()})` : " (All India)"}`
+        : `Telephonic Call${customCity.trim() ? ` (${customCity.trim()})` : " (All India)"}`
+
   const buildWhatsAppSummary = () => {
     const parts = [
       `Hi! I'd like to book a consultation via lifecovernow.in.`,
       `• Services: ${summaryServicesText}`,
+      `• Mode: ${meetingSummary}`,
       formData.name ? `• Name: ${formData.name}` : "",
       formData.phone ? `• Phone: +91 ${formData.phone.replace(/^\+?91\s?/, "")}` : "",
       formData.email ? `• Email: ${formData.email}` : "",
@@ -286,6 +307,13 @@ export function LeadCaptureForm({
 
     try {
       const servicesToSend = selectedServices.length > 0 ? selectedServices : ["not_sure"]
+      const combinedNotes = [
+        `Mode: ${meetingSummary}`,
+        formData.specificNeeds.trim(),
+      ]
+        .filter(Boolean)
+        .join(" | ")
+
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -296,7 +324,7 @@ export function LeadCaptureForm({
           insuranceType: servicesToSend.join(", "),
           insuranceTypes: servicesToSend,
           preferredDateTime: formData.preferredDateTime,
-          specificNeeds: formData.specificNeeds,
+          specificNeeds: combinedNotes,
           sourcePage: pathname,
           utm: getUTMParams(),
         }),
@@ -919,6 +947,75 @@ export function LeadCaptureForm({
 
                     {fieldErrors.preferredDateTime && (
                       <p className="text-[11px] font-medium text-red-600">{fieldErrors.preferredDateTime}</p>
+                    )}
+                  </div>
+
+                  {/* Meeting Mode & City Coverage */}
+                  <div className="space-y-2.5 sm:col-span-2 rounded-xl border border-[#FFB347]/45 bg-[#FFFAF4] p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Label className="text-xs font-bold uppercase tracking-wide text-slate-700 flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-[#F57C00]" />
+                        Meeting Mode &amp; City
+                      </Label>
+                      <span className="text-[10px] font-semibold text-[#C2410C]">
+                        In-Person in MMR &amp; Pune • Online All India
+                      </span>
+                    </div>
+
+                    <div className="grid sm:grid-cols-3 gap-2">
+                      {[
+                        { id: "in_person" as const, label: "Face-to-Face", icon: MapPin },
+                        { id: "video" as const, label: "Online Video", icon: Video },
+                        { id: "phone" as const, label: "Phone Call", icon: Phone },
+                      ].map((mode) => {
+                        const active = meetingMode === mode.id
+                        const Icon = mode.icon
+                        return (
+                          <button
+                            key={mode.id}
+                            type="button"
+                            onClick={() => setMeetingMode(mode.id)}
+                            className={`flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                              active
+                                ? "border-[#1E5FAF] bg-[#1E5FAF] text-white shadow-xs"
+                                : "border-slate-200 bg-white text-slate-700 hover:border-[#4FA9D9]"
+                            }`}
+                          >
+                            <Icon className="h-3.5 w-3.5" />
+                            {mode.label}
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    {meetingMode === "in_person" ? (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {SITE_CONFIG.inPersonCities.map((city) => {
+                          const active = selectedCity === city
+                          return (
+                            <button
+                              key={city}
+                              type="button"
+                              onClick={() => setSelectedCity(city)}
+                              className={`rounded-full border px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
+                                active
+                                  ? "border-[#F57C00] bg-[#F57C00] text-white"
+                                  : "border-slate-200 bg-white text-slate-700 hover:border-[#FFB347]"
+                              }`}
+                            >
+                              {city}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    ) : (
+                      <Input
+                        placeholder="Your City (Optional — Available across India)"
+                        value={customCity}
+                        onChange={(e) => setCustomCity(e.target.value)}
+                        disabled={isSubmitting}
+                        className="h-9 bg-white border-slate-200 text-xs rounded-lg"
+                      />
                     )}
                   </div>
                 </div>

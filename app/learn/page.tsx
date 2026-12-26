@@ -19,10 +19,10 @@ export default function LearnInsurancePage() {
       icon: Shield,
       title: "Term Plan vs Saving Plan",
       shortDesc: "Understand the fundamental difference between pure protection and investment-linked insurance",
-      bgColor: "from-indigo-500 to-indigo-600",
-      accentColor: "text-indigo-600",
-      borderColor: "border-indigo-200",
-      badgeColor: "bg-indigo-100 text-indigo-800",
+      bgColor: "from-[#123E78] to-[#1E5FAF]",
+      accentColor: "text-[#1E5FAF]",
+      borderColor: "border-[#4FA9D9]/40",
+      badgeColor: "bg-[#E8F4FC] text-[#1E5FAF]",
       badge: "Life Insurance",
     },
     {
@@ -30,10 +30,10 @@ export default function LearnInsurancePage() {
       icon: Heart,
       title: "Health Insurance Explained",
       shortDesc: "Complete guide to medical coverage, family floater, critical illness and more",
-      bgColor: "from-teal-500 to-teal-600",
-      accentColor: "text-teal-600",
-      borderColor: "border-teal-200",
-      badgeColor: "bg-teal-100 text-teal-800",
+      bgColor: "from-[#1E5FAF] to-[#4FA9D9]",
+      accentColor: "text-[#1E5FAF]",
+      borderColor: "border-[#4FA9D9]/40",
+      badgeColor: "bg-[#E8F4FC] text-[#123E78]",
       badge: "Medical Coverage",
     },
     {
@@ -41,10 +41,10 @@ export default function LearnInsurancePage() {
       icon: Users,
       title: "KeyMan Insurance",
       shortDesc: "Protect your business from financial loss due to key employee death or disability",
-      bgColor: "from-rose-500 to-rose-600",
-      accentColor: "text-rose-600",
-      borderColor: "border-rose-200",
-      badgeColor: "bg-rose-100 text-rose-800",
+      bgColor: "from-[#F57C00] to-[#FFB347]",
+      accentColor: "text-[#C2410C]",
+      borderColor: "border-[#FFB347]/50",
+      badgeColor: "bg-[#FFF7EC] text-[#C2410C]",
       badge: "Business Protection",
     },
     {
@@ -52,55 +52,60 @@ export default function LearnInsurancePage() {
       icon: Building2,
       title: "Corporate Insurance",
       shortDesc: "Group health, life, and liability insurance solutions for businesses",
-      bgColor: "from-amber-500 to-amber-600",
-      accentColor: "text-amber-600",
-      borderColor: "border-amber-200",
-      badgeColor: "bg-amber-100 text-amber-800",
+      bgColor: "from-[#123E78] to-[#3288C9]",
+      accentColor: "text-[#123E78]",
+      borderColor: "border-[#4FA9D9]/40",
+      badgeColor: "bg-[#E8F4FC] text-[#1E5FAF]",
       badge: "Enterprise Plans",
     },
   ]
 
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gradient-to-b from-[#F0F8FC] via-white to-[#FFF7EC]/40">
 
       {/* Hero Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-blue-50/50 dark:from-slate-900/50 to-background overflow-hidden\">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
-            <div className="text-left animate-in fade-in slide-in-from-left duration-700">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance leading-tight">
-                Insurance Made Simple: <span className="text-primary">Learn What You Actually Need</span>
+      <section className="relative bg-gradient-to-br from-[#0B2A55] via-[#174F97] to-[#2B82C5] text-white py-14 md:py-20 overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+            <div className="flex-1 min-w-0 max-w-2xl text-left">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white mb-5">
+                <Shield className="h-4 w-4 text-[#FFB347]" />
+                Plain-English Insurance Guides
+              </div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-5 text-balance leading-tight">
+                Insurance Made Simple: <span className="text-[#FFB347]">Learn What You Actually Need</span>
               </h1>
-              <p className="text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl">
-                No jargon, no sales pitch. Just honest explanations to help you understand different types of insurance
-                and make informed decisions.
+              <p className="text-base md:text-lg text-sky-100/90 leading-relaxed mb-7 max-w-xl">
+                No jargon, no sales pitch. Honest explanations covering Term, Health, KeyMan &amp; Corporate protection so your family decides with clarity.
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3">
                 <WhatsAppButton size="lg" />
-                <ExpertAdviceButton size="lg" variant="outline" />
+                <ExpertAdviceButton
+                  size="lg"
+                  variant="outline"
+                  className="bg-white/10 border-white/30 text-white hover:bg-white/20 hover:text-white"
+                />
               </div>
             </div>
-            <div className="relative animate-in fade-in slide-in-from-right duration-1000">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-background dark:border-slate-800 bg-background dark:bg-slate-800 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div className="w-full lg:w-[440px] shrink-0">
+              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 bg-white/10">
                 <img
                   src="/images/insurance _made_simple.png"
                   alt="Insurance Made Simple Illustration"
                   className="w-full h-auto"
                 />
               </div>
-              {/* Subtle decorative elements */}
-              <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
-              <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-blue-100 rounded-full blur-3xl -z-10" />
             </div>
           </div>
         </div>
+        <div className="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#F57C00] via-[#FFB347] to-[#4FA9D9]" />
       </section>
 
       {/* Quick Navigation Cards */}
-      <section className="py-16 md:py-24">
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7 mb-16">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
             {insuranceTypes.map((type, index) => {
               const Icon = type.icon
               return (
@@ -385,19 +390,19 @@ export default function LearnInsurancePage() {
             </Card>
 
             {/* Expert Recommendation */}
-            <Card className="bg-primary text-primary-foreground">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-3">Expert Recommendation</h3>
-                <p className="mb-4 leading-relaxed opacity-90">
-                  For 90% of people, <strong>Term Insurance + Separate Investments</strong> (mutual funds, PPF, FD) is
-                  far better than savings plans. You get maximum protection + better returns.
+            <Card className="bg-gradient-to-br from-[#0B2A55] via-[#174F97] to-[#2B82C5] text-white border-0 shadow-lg">
+              <CardContent className="p-6 sm:p-8">
+                <h3 className="text-xl font-extrabold mb-3 text-[#FFB347]">Expert Recommendation</h3>
+                <p className="mb-4 leading-relaxed text-sky-100/95">
+                  For 90% of people, <strong>Term Insurance + Separate Investments</strong> (Mutual Funds, SIP, PPF, Bonds) is
+                  far better than savings plans. You get maximum protection + stronger long-term wealth.
                 </p>
-                <p className="text-sm opacity-75 leading-relaxed">
-                  Example: Buy ₹1 crore term for ₹10,000/year + invest remaining ₹40,000 in mutual funds (8-12% returns)
+                <p className="text-sm text-sky-100/80 leading-relaxed">
+                  Example: Buy ₹1 crore term for ₹10,000/year + invest remaining ₹40,000 in SIP/mutual funds
                   instead of paying ₹50,000/year for a ₹15 lakh endowment plan.
                 </p>
-                <div className="mt-4">
-                  <ExpertAdviceButton variant="secondary" size="lg">
+                <div className="mt-5">
+                  <ExpertAdviceButton size="lg" className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold">
                     Get Personalized Recommendation
                   </ExpertAdviceButton>
                 </div>
@@ -540,23 +545,23 @@ export default function LearnInsurancePage() {
               </div>
             </div>
 
-            <Card className="bg-primary text-primary-foreground">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-3">How Much Health Coverage Do You Need?</h3>
-                <div className="space-y-3 text-sm opacity-90 leading-relaxed">
+            <Card className="bg-gradient-to-br from-[#0B2A55] via-[#174F97] to-[#2B82C5] text-white border-0 shadow-lg">
+              <CardContent className="p-6 sm:p-8">
+                <h3 className="text-xl font-extrabold mb-3 text-[#FFB347]">How Much Health Coverage Do You Need?</h3>
+                <div className="space-y-3 text-sm text-sky-100/95 leading-relaxed">
                   <p>
                     <strong>Minimum:</strong> ₹5 lakhs per person (₹10L family floater for 4 members)
                   </p>
                   <p>
-                    <strong>Recommended:</strong> ₹10-15 lakhs per person in metro cities
+                    <strong>Recommended:</strong> ₹10–15 lakhs per person in metro cities
                   </p>
                   <p>
-                    <strong>Super Top-Up:</strong> Buy base policy of ₹5L + super top-up of ₹20L for comprehensive
+                    <strong>Super Top-Up:</strong> Buy base policy of ₹5L + super top-up of ₹20L–₹50L for comprehensive
                     coverage at lower premium
                   </p>
                 </div>
-                <div className="mt-4">
-                  <ExpertAdviceButton variant="secondary" size="lg">
+                <div className="mt-5">
+                  <ExpertAdviceButton size="lg" className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold">
                     Calculate Your Health Insurance Needs
                   </ExpertAdviceButton>
                 </div>
@@ -868,15 +873,15 @@ export default function LearnInsurancePage() {
               </Card>
             </div>
 
-            <Card className="bg-primary text-primary-foreground">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-3">Need Corporate Insurance for Your Business?</h3>
-                <p className="mb-4 leading-relaxed opacity-90">
+            <Card className="bg-gradient-to-br from-[#0B2A55] via-[#174F97] to-[#2B82C5] text-white border-0 shadow-lg">
+              <CardContent className="p-6 sm:p-8">
+                <h3 className="text-xl font-extrabold mb-3 text-[#FFB347]">Need Corporate Insurance for Your Business?</h3>
+                <p className="mb-5 leading-relaxed text-sky-100/95">
                   We help businesses of all sizes design comprehensive insurance programs tailored to their industry,
                   team size, and budget. Get expert guidance on compliance, coverage, and cost optimization.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <ExpertAdviceButton variant="secondary" size="lg">
+                  <ExpertAdviceButton size="lg" className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold">
                     Get Corporate Insurance Quote
                   </ExpertAdviceButton>
                   <WhatsAppButton variant="secondary" size="lg" />

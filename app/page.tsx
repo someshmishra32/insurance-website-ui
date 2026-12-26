@@ -154,19 +154,17 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Advisor Quick Intro Card to balance column height cleanly */}
+                  {/* Advisory Desk Intro Card (Brand-First + Cities Coverage) */}
                   <div className="mt-5 flex items-center gap-3.5 rounded-2xl bg-gradient-to-r from-[#123E78] to-[#1E5FAF] p-4 text-white shadow-md">
-                    <img
-                      src="/images/advisor_profile.png"
-                      alt={SITE_CONFIG.advisorName}
-                      className="h-12 w-12 rounded-full object-cover object-top border-2 border-[#FFB347] bg-white shrink-0"
-                    />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-xs">
+                      <img src="/logo.png" alt="Life Cover Now" className="h-full w-full object-contain" />
+                    </div>
                     <div className="min-w-0">
                       <p className="text-sm font-bold leading-tight">
-                        {SITE_CONFIG.advisorName} • <span className="text-[#FFB347]">{SITE_CONFIG.stats.experience} Exp.</span>
+                        {SITE_CONFIG.advisoryDeskName} • <span className="text-[#FFB347]">{SITE_CONFIG.stats.experience} Exp.</span>
                       </p>
                       <p className="text-xs text-sky-100/90 mt-0.5 truncate">
-                        Free 1-on-1 comparison • Zero spam • {SITE_CONFIG.partnerAffiliation} Associate
+                        Face-to-Face: Mumbai, Thane, Palghar, Navi Mumbai &amp; Pune • Online All India
                       </p>
                     </div>
                   </div>
@@ -189,6 +187,41 @@ export default function HomePage() {
 
         {/* Complete Insurance & Wealth Solutions Showcase */}
         <SolutionsShowcase />
+
+        {/* Interactive Life-Stage Teaser Banner */}
+        <section className="py-12 md:py-16 bg-gradient-to-r from-[#123E78] via-[#1E5FAF] to-[#3288C9] text-white">
+          <div className="container mx-auto px-4">
+            <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2.5 max-w-2xl">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-[#FFB347] border border-white/20">
+                  Interactive Financial Timeline
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">
+                  See Every Product You Need at <span className="text-[#FFB347]">Every Age</span>
+                </h2>
+                <p className="text-sm md:text-base text-sky-100/90 leading-relaxed">
+                  From early <strong>Term &amp; Health</strong> in your 20s and <strong>Guaranteed Returns</strong> for parents, to <strong>Self-Employed big-corpus investing</strong> and <strong>SWP monthly income</strong> at retirement.
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-bold">
+                  {["20s Early Career", "30s Family", "40s Parents", "Self-Employed", "50s Transition", "60+ SWP Income"].map((tag) => (
+                    <span key={tag} className="rounded-full bg-white/10 border border-white/20 px-3 py-1">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <Button
+                size="lg"
+                asChild
+                className="self-start lg:self-auto min-h-[52px] px-7 bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold shadow-xl shrink-0"
+              >
+                <Link href="/life-stages">
+                  Explore Roadmap by Age <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
 
         {/* Anonymized Client Case Studies */}
         <CaseStudiesSection />

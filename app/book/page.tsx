@@ -101,19 +101,34 @@ export default function BookAppointmentPage() {
                   ))}
                 </div>
 
-                {/* Advisor Strip */}
+                {/* Advisory Desk Strip */}
                 <div className="flex items-center gap-3.5 rounded-2xl bg-white/10 p-4 border border-white/15">
-                  <img
-                    src="/images/advisor_profile.png"
-                    alt={SITE_CONFIG.advisorName}
-                    className="h-12 w-12 rounded-full object-cover border-2 border-[#FFB347] bg-white shrink-0"
-                  />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 border-2 border-[#FFB347]">
+                    <img src="/logo.png" alt={SITE_CONFIG.name} className="h-full w-full object-contain" />
+                  </div>
                   <div>
-                    <p className="font-bold text-sm">{SITE_CONFIG.advisorName}</p>
+                    <p className="font-bold text-sm">{SITE_CONFIG.advisoryDeskName}</p>
                     <p className="text-xs text-sky-100/85">
                       {SITE_CONFIG.partnerAffiliation} Associate • {SITE_CONFIG.stats.experience} Exp.
                     </p>
                   </div>
+                </div>
+
+                {/* Meeting Cities Strip */}
+                <div className="rounded-2xl bg-white/10 p-4 border border-white/15 space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FFB347]">
+                    Face-to-Face Meetings Available In
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {SITE_CONFIG.inPersonCities.map((c) => (
+                      <span key={c} className="rounded-full bg-white/15 border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold">
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="text-[11px] text-sky-100/85 pt-0.5">
+                    + Online Video Call &amp; Phone Call across <strong>All Cities in India</strong>
+                  </p>
                 </div>
 
                 {/* Direct Contact */}

@@ -30,6 +30,11 @@ export function Footer() {
             {SITE_CONFIG.officeAddress && (
               <p className="text-xs text-slate-400">{SITE_CONFIG.officeAddress}</p>
             )}
+            <p className="text-xs text-sky-200/90 leading-relaxed">
+              <strong className="text-[#FFB347]">Face-to-Face:</strong> {SITE_CONFIG.inPersonCities.join(", ")}
+              <br />
+              <strong className="text-[#4FA9D9]">Online &amp; Phone:</strong> All Cities Across India
+            </p>
             <div className="flex items-center gap-3 pt-1">
               <a
                 href={SITE_CONFIG.instagramUrl}
@@ -159,6 +164,15 @@ export function Footer() {
               >
                 Renew / Claim Assistance
               </a>
+              <Link href="/life-stages" className="block hover:text-white transition-colors font-medium text-[#4FA9D9]">
+                Plan by Age (Life Stages)
+              </Link>
+              <Link href="/ai-assistant" className="block hover:text-white transition-colors">
+                AI Assistant
+              </Link>
+              <Link href="/faq" className="block hover:text-white transition-colors">
+                FAQ Hub
+              </Link>
               <Link href="/links" className="block hover:text-white transition-colors">
                 Quick Bio Links
               </Link>

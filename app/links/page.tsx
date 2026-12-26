@@ -31,6 +31,20 @@ export default function BioLinksPage() {
       highlight: true,
     },
     {
+      title: "Financial Roadmap by Age",
+      subtitle: "20s, 30s, 40s, Self-Employed & 60+ Retirement",
+      href: "/life-stages",
+      external: false,
+      icon: ShieldCheck,
+    },
+    {
+      title: "Ask AI Assistant (24/7)",
+      subtitle: "Instant Insurance & Wealth answers",
+      href: "/ai-assistant",
+      external: false,
+      icon: Calculator,
+    },
+    {
       title: "Free Premium Calculator",
       subtitle: "Term Life • Health • Motor estimate",
       href: "/#tools-hub",

@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from "@/components/ui/card"
 import { Star } from "lucide-react"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 
 interface Testimonial {
   name: string
@@ -103,14 +103,15 @@ export function TestimonialSlider({ maxCount = 3 }: TestimonialSliderProps) {
                   <p className="text-muted-foreground mb-6 leading-relaxed">{testimonial.content}</p>
 
                   {/* User Info */}
-                  <div className="flex items-center gap-3 pt-4 border-t">
+                  <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
                     <Avatar className="h-10 w-10">
-                      <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${testimonial.name}`} />
-                      <AvatarFallback>{testimonial.image}</AvatarFallback>
+                      <AvatarFallback className="bg-gradient-to-br from-[#1E5FAF] to-[#4FA9D9] text-white font-bold text-xs">
+                        {testimonial.image}
+                      </AvatarFallback>
                     </Avatar>
                     <div>
-                      <p className="font-semibold text-sm">{testimonial.name}</p>
-                      <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+                      <p className="font-semibold text-sm text-[#123E78]">{testimonial.name}</p>
+                      <p className="text-xs text-slate-500">{testimonial.role}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -129,32 +130,35 @@ export function AllTestimonials() {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
           {testimonials.map((testimonial, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card key={index} className="border-[#4FA9D9]/25 bg-white hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
-                {/* Rating */}
-                <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                  ))}
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  {/* Rating */}
+                  <div className="flex gap-1">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-[#FFB347] text-[#F57C00]" />
+                    ))}
+                  </div>
+
+                  {/* Category Badge */}
+                  <span className="text-[11px] font-bold text-[#1E5FAF] bg-[#E8F4FC] px-2.5 py-0.5 rounded-full">
+                    {testimonial.category}
+                  </span>
                 </div>
 
-                {/* Category Badge */}
-                <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded-full">
-                  {testimonial.category}
-                </span>
-
                 {/* Testimonial Text */}
-                <p className="text-muted-foreground my-4 leading-relaxed">{testimonial.content}</p>
+                <p className="text-slate-700 my-4 leading-relaxed text-sm sm:text-[15px]">&ldquo;{testimonial.content}&rdquo;</p>
 
                 {/* User Info */}
-                <div className="flex items-center gap-3 pt-4 border-t">
+                <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
                   <Avatar className="h-10 w-10">
-                    <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${testimonial.name}`} />
-                    <AvatarFallback>{testimonial.image}</AvatarFallback>
+                    <AvatarFallback className="bg-gradient-to-br from-[#123E78] to-[#1E5FAF] text-white font-bold text-xs">
+                      {testimonial.image}
+                    </AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-semibold text-sm">{testimonial.name}</p>
-                    <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+                    <p className="font-bold text-sm text-[#123E78]">{testimonial.name}</p>
+                    <p className="text-xs text-slate-500">{testimonial.role}</p>
                   </div>
                 </div>
               </CardContent>

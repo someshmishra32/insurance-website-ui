@@ -1,278 +1,426 @@
 "use client"
 
+import { useMemo, useState } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import {
+  ArrowRight,
+  Briefcase,
+  Car,
+  Compass,
+  FileText,
+  Heart,
+  HelpCircle,
+  Landmark,
+  MapPin,
+  Search,
+  Shield,
+  Sparkles,
+  TrendingUp,
+  Wallet,
+} from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { ExpertAdviceButton } from "@/components/expert-advice-button"
-import { HelpCircle, MessageSquare, Shield, Heart, DollarSign, FileText } from "lucide-react"
+import { ScheduleCallButton } from "@/components/schedule-call-button"
+import { WhatsAppButton } from "@/components/whatsapp-button"
+import { SITE_CONFIG } from "@/lib/site-config"
+
+interface FAQCategory {
+  id: string
+  category: string
+  icon: typeof Shield
+  faqs: { question: string; answer: string }[]
+}
+
+const FAQ_CATEGORIES: FAQCategory[] = [
+  {
+    id: "life",
+    category: "Term, Life & Guaranteed",
+    icon: Shield,
+    faqs: [
+      {
+        question: "What is the difference between term insurance and whole life / endowment plans?",
+        answer:
+          "Term insurance provides pure life protection for 10–40 years at very low premiums. Whole life or endowment plans mix protection with low-yield savings and cost 8–15× more. Most families benefit most from a pure Term Plan paired with separate SIPs or Mutual Funds.",
+      },
+      {
+        question: "How much Term Life Insurance coverage do I need?",
+        answer:
+          "Aim for 12–15× your annual income plus outstanding loans (home/business/car) and major future family goals like children's education.",
+      },
+      {
+        question: "When do Guaranteed Returns plans make sense?",
+        answer:
+          "Guaranteed return plans work best as a safe, non-market-linked pillar for fixed goals or parents' income security — once your pure Term and Health protection are already in place.",
+      },
+      {
+        question: "Are Term Insurance premiums and payouts tax-exempt?",
+        answer:
+          "Under the Old Tax Regime, premiums qualify under Section 80C (up to ₹1.5L/year). Under the New Tax Regime, 80C deductions don't apply. Death benefit payouts are generally tax-free for nominees under Section 10(10D).",
+      },
+    ],
+  },
+  {
+    id: "health",
+    category: "Health & Senior Citizen",
+    icon: Heart,
+    faqs: [
+      {
+        question: "What is the ideal Health Insurance sum insured today?",
+        answer:
+          "Individuals should consider at least ₹5L–₹10L, while families in metro cities like Mumbai, Thane, Navi Mumbai, or Pune should aim for ₹10L–₹15L+ (or add a ₹25L–₹50L Super Top-Up). Always keep senior citizen parents on a separate policy.",
+      },
+      {
+        question: "What is a room rent cap and why is it dangerous?",
+        answer:
+          "If your plan caps daily room rent (e.g. 1% of sum insured) and you pick a slightly costlier room, insurers cut EVERY associated hospital bill — doctor fees, surgery, diagnostics — proportionally. Always prefer plans with zero room rent limit.",
+      },
+      {
+        question: "What is a co-pay clause and PED waiting period?",
+        answer:
+          "Co-pay means you pay a fixed percentage (10–20%) of every claim out of pocket. Pre-Existing Disease (PED) waiting period (usually 2–4 years) is how long existing illnesses must wait before being covered. Always disclose health history honestly.",
+      },
+      {
+        question: "Why should parents have a separate Senior Citizen Health plan?",
+        answer:
+          "Adding senior parents into a young family floater drives up the entire policy premium (priced by eldest member's age) and risks exhausting the shared cover in one hospitalization.",
+      },
+    ],
+  },
+  {
+    id: "claims",
+    category: "Claims, Audits & Renewals",
+    icon: FileText,
+    faqs: [
+      {
+        question: "What does your free Policy Health Check inspect?",
+        answer:
+          "We audit sum insured adequacy, room rent caps, co-pay clauses, restoration benefits, waiting periods, sub-limits, consumables exclusions, and outdated policy wording — so you don't get surprises during a claim.",
+      },
+      {
+        question: "How long do cashless and reimbursement claims take?",
+        answer:
+          "Cashless pre-authorizations at network hospitals usually take a few hours to 24–48 hours. Reimbursement claims typically settle in 7–15 working days after complete document submission.",
+      },
+      {
+        question: "What are the top reasons insurance claims get rejected?",
+        answer:
+          "Non-disclosure of pre-existing conditions, lapsed policies, treatment during waiting periods, policy exclusions, delayed intimation, and incomplete paperwork.",
+      },
+      {
+        question: "Can I get help with renewing an existing policy or filing a claim?",
+        answer:
+          "Yes! Tap 'Renew / Claim Assistance' on our website or message us on WhatsApp Business (+91 70211 55995) to get direct human guidance.",
+      },
+    ],
+  },
+  {
+    id: "motor",
+    category: "Motor Insurance",
+    icon: Car,
+    faqs: [
+      {
+        question: "Is Third-Party motor insurance enough for my car or bike?",
+        answer:
+          "No. Third-party insurance is legally mandatory, yet it covers ZERO damage to your own vehicle. Comprehensive or Zero-Depreciation cover protects your own car, EV, or two-wheeler against accidents, theft, fire, and floods.",
+      },
+      {
+        question: "Which add-ons matter most for Indian roads & EVs?",
+        answer:
+          "Zero-Depreciation (vehicles 0–5 yrs old), Engine & Gearbox Protect (monsoon waterlogging), Return to Invoice (total loss/theft), Consumables Cover, and EV Battery & Charger Protection.",
+      },
+      {
+        question: "What happens if I let my motor policy lapse or ignore NCB?",
+        answer:
+          "Letting a policy lapse beyond 90 days causes you to lose your accumulated No Claim Bonus (up to 50% discount) and requires vehicle inspection. Also remember to transfer your NCB when upgrading to a new car!",
+      },
+    ],
+  },
+  {
+    id: "sip-mf",
+    category: "SIP & Mutual Funds",
+    icon: TrendingUp,
+    faqs: [
+      {
+        question: "SIP vs FD: which is better for long-term wealth?",
+        answer:
+          "FDs protect capital for emergency funds and 1–3 year goals (interest taxed at your slab). Equity SIPs help beat inflation over 7–15+ year goals through rupee-cost averaging and compounding. Smart families use both in the right bucket.",
+      },
+      {
+        question: "How much monthly SIP do I need to start?",
+        answer:
+          "You can start SIPs from ₹500–₹5,000/month and use a 10% annual Step-Up SIP as your income grows. Consistency and time horizon matter far more than trying to time the market.",
+      },
+      {
+        question: "Are mutual fund returns guaranteed?",
+        answer:
+          "No. Mutual funds are market-linked investments subject to market risks. Always read scheme-related documents carefully and align funds to your risk profile and holding period.",
+      },
+    ],
+  },
+  {
+    id: "swp-retirement",
+    category: "SWP, Retirement & Self-Emp",
+    icon: Wallet,
+    faqs: [
+      {
+        question: "How does SWP generate monthly retirement income?",
+        answer:
+          "With a Systematic Withdrawal Plan (SWP), you invest your retirement corpus into suitable hybrid/debt funds and automatically draw a fixed monthly amount while the remaining corpus stays invested to counter inflation.",
+      },
+      {
+        question: "Why is SWP often more tax-efficient than FD interest?",
+        answer:
+          "FD interest is 100% taxable at your slab rate every year. In SWP, each payout contains both your principal (not taxed) and capital gain (only the gain portion on redeemed units is taxed).",
+      },
+      {
+        question: "How should Self-Employed / Business Owners build a big corpus?",
+        answer:
+          "Since you have no employer PF, gratuity, or corporate mediclaim, pair high-cover Term (check MWP Act), personal Family Health + CI, Keyman/Group cover, and automated SIP + lump-sum top-ups during strong revenue months.",
+      },
+    ],
+  },
+  {
+    id: "pms-bonds",
+    category: "PMS, Bonds & FDs",
+    icon: Landmark,
+    faqs: [
+      {
+        question: "What is PMS and what is the minimum investment in India?",
+        answer:
+          "Portfolio Management Services (PMS) are SEBI-regulated, high-conviction equity portfolios held directly in your own demat account. The mandatory minimum investment is ₹50 Lakh.",
+      },
+      {
+        question: "When should I add Bonds, NCDs, or Corporate FDs?",
+        answer:
+          "Bonds, Government Securities, NCDs, and Corporate FDs stabilize portfolio volatility and deliver predictable interest payouts — ideal for conservative investors, retirees, and 2–5 year goals.",
+      },
+      {
+        question: "What is the difference between ELSS Mutual Funds and NPS?",
+        answer:
+          "ELSS offers market-linked tax saving (shortest 3-year lock-in under Old Regime 80C) with flexible redemption after 3 years. NPS focuses strictly on low-cost long-term retirement lock-in.",
+      },
+    ],
+  },
+  {
+    id: "life-stages",
+    category: "By Age / Life Stage",
+    icon: Compass,
+    faqs: [
+      {
+        question: "What should I buy in my 20s vs 30s vs 40s vs 60+?",
+        answer:
+          "20s: Lock pure Term, personal Health, Emergency Fund & Starter SIP. 30s: Upgrade Term for loans, Family Floater, Child SIP, Guaranteed Returns & Zero-Dep Motor. 40s: Separate Parents' Health & Guaranteed Income + accelerate Wealth. 50s/60+: De-risk into Bonds/Annuity & draw monthly SWP income. See the full visual guide on /life-stages!",
+      },
+    ],
+  },
+  {
+    id: "booking-cities",
+    category: "Meetings & Cities",
+    icon: MapPin,
+    faqs: [
+      {
+        question: "Which cities offer Face-to-Face (In-Person) meetings?",
+        answer:
+          "We offer Face-to-Face consultations in Mumbai, Thane, Palghar, Navi Mumbai, and Pune.",
+      },
+      {
+        question: "I live in another city in India — can I still book?",
+        answer:
+          "Yes! We provide Online Video Calls (Google Meet / Zoom) and Telephonic Calls across ALL cities in India during Mon–Sat business hours.",
+      },
+      {
+        question: "Is the first consultation really free? Are you affiliated with Bajaj Capital?",
+        answer:
+          "Yes — your initial discovery call, calculator walkthrough, and policy health check are 100% free with zero obligation. Life Cover Now operates in association with Bajaj Capital.",
+      },
+    ],
+  },
+]
 
 export default function FAQPage() {
-  const faqCategories = [
-    {
-      category: "Life Insurance",
-      icon: Shield,
-      faqs: [
-        {
-          question: "What's the difference between term and whole life insurance?",
-          answer:
-            "Term insurance is pure protection for a fixed period (10-40 years) with low premiums and no cash value. Whole life insurance provides lifetime coverage with a savings/investment component but costs 10-20x more. Most families benefit more from term insurance due to affordability and flexibility.",
+  const [search, setSearch] = useState("")
+  const [selectedCategory, setSelectedCategory] = useState("all")
+
+  const filteredCategories = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    return FAQ_CATEGORIES.filter((cat) => selectedCategory === "all" || cat.id === selectedCategory)
+      .map((cat) => ({
+        ...cat,
+        faqs: q
+          ? cat.faqs.filter(
+              (f) => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q)
+            )
+          : cat.faqs,
+      }))
+      .filter((cat) => cat.faqs.length > 0)
+  }, [search, selectedCategory])
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ_CATEGORIES.flatMap((c) =>
+      c.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.answer,
         },
-        {
-          question: "How much life insurance coverage do I need?",
-          answer:
-            "A good rule of thumb is 10-15 times your annual income. For example, if you earn ₹10 Lakhs per year, you should have ₹1-1.5 Crore coverage. Add additional coverage for outstanding debts, children's education, and spouse's retirement needs.",
-        },
-        {
-          question: "Can I get life insurance if I have a pre-existing health condition?",
-          answer:
-            "Yes, but premiums will be higher and may require medical underwriting. Be honest in your application - non-disclosure can lead to claim rejection. Some insurers specialize in health-impaired applicants.",
-        },
-        {
-          question: "Is life insurance taxable?",
-          answer:
-            "Death benefits from life insurance are tax-free for beneficiaries under Section 10(10D) of the Income Tax Act. Premiums are tax-deductible under Section 80C up to ₹1.5 Lakhs per year.",
-        },
-      ],
-    },
-    {
-      category: "Health Insurance",
-      icon: Heart,
-      faqs: [
-        {
-          question: "What should be the ideal sum insured for a health insurance policy?",
-          answer:
-            "Minimum ₹5 Lakhs for individuals, ₹10-15 Lakhs for families of 4. If above 45 years or having health issues, opt for ₹20-25 Lakhs. Consider that average hospitalization costs are ₹5-15 Lakhs in metro cities.",
-        },
-        {
-          question: "What is a room rent cap and how does it affect my claim?",
-          answer:
-            "Room rent cap is the maximum daily hospital room cost covered. If you choose a room exceeding this limit, the insurer reduces your entire claim reimbursement proportionally. It's best to choose unlimited or 3-5% of sum insured as room rent cap.",
-        },
-        {
-          question: "What is a pre-existing disease (PED) waiting period?",
-          answer:
-            "It's the waiting period before claims related to existing health conditions are covered. Most policies have 2-4 years PED waiting. Some plans offer reduced waiting periods (30-45 days) for senior citizens. Always disclose existing conditions during application.",
-        },
-        {
-          question: "Can I claim health insurance for routine check-ups?",
-          answer:
-            "No, routine wellness checks aren't covered. However, many policies now include OPD coverage for outpatient treatments like doctor consultations, lab tests, and medications. Check your policy for these benefits.",
-        },
-        {
-          question: "How long can I renew my health insurance?",
-          answer:
-            "Most policies offer lifetime renewability, meaning you can renew until any age as long as you pay premiums on time. However, some older plans may have renewal limits at 65 or 70 years of age.",
-        },
-      ],
-    },
-    {
-      category: "Insurance Claims",
-      icon: FileText,
-      faqs: [
-        {
-          question: "How long does the insurance claim process take?",
-          answer:
-            "For cashless claims at network hospitals, approval is typically given within 24-48 hours. For reimbursement claims, the process takes 5-15 days after document submission. Approval depends on completeness of documentation and claim validity.",
-        },
-        {
-          question: "What documents are needed to file an insurance claim?",
-          answer:
-            "For health insurance: Original bills, prescriptions, medical reports, discharge summary, lab reports, and photo ID. For life insurance: Death certificate, beneficiary ID proof, claim form. Keep originals or certified copies, not scanned versions.",
-        },
-        {
-          question: "Can my claim be rejected?",
-          answer:
-            "Yes, claims can be rejected for non-disclosure of pre-existing conditions, hospitalization at non-network hospitals without prior approval, treatment during waiting period, or incomplete documentation. Always be truthful during application and maintain proper records.",
-        },
-        {
-          question: "What should I do immediately after a medical emergency?",
-          answer:
-            "1) Contact your insurer and get approval/authorization before treatment. 2) Choose a network hospital if possible for cashless treatment. 3) Keep all medical documents and bills. 4) Inform the hospital about your insurance. 5) File claim within 30 days of discharge.",
-        },
-      ],
-    },
-    {
-      category: "Buying Insurance",
-      icon: DollarSign,
-      faqs: [
-        {
-          question: "When should I buy life insurance?",
-          answer:
-            "As early as possible. Insurance is cheaper when you're young and healthy. If you have dependents, you need it immediately. Buying at 25 is 70% cheaper than buying at 35 for the same coverage.",
-        },
-        {
-          question: "Is it better to buy online or through an agent?",
-          answer:
-            "Online policies are cheaper (20-30% lower premiums) but require more self-service. Agents provide guidance but earn commission (included in premium). Choose online if you know what you need, or use an agent/broker for personalized advice.",
-        },
-        {
-          question: "Can I buy multiple insurance policies?",
-          answer:
-            "Yes, you can own multiple policies from different insurers. This helps maximize coverage and provides flexibility. However, you must disclose all existing policies during application to avoid fraud issues.",
-        },
-        {
-          question: "What questions will the insurer ask during underwriting?",
-          answer:
-            "Income, occupation, health history, medical conditions, medications, smoking/drinking habits, family history, previous claims, and lifestyle. Be honest - any discrepancy can lead to claim rejection.",
-        },
-      ],
-    },
-    {
-      category: "Policy Management",
-      icon: Shield,
-      faqs: [
-        {
-          question: "What if I miss a premium payment?",
-          answer:
-            "Most policies have a grace period of 30 days to pay missed premiums. After 30 days, the policy lapses. You can revive a lapsed policy within 2 years, but may need medical re-examination.",
-        },
-        {
-          question: "Can I change my nominee after buying the policy?",
-          answer:
-            "Yes, you can change the nominee anytime by submitting a written request to the insurance company. The change takes effect once the insurer acknowledges it.",
-        },
-        {
-          question: "What happens if I don't use my full claim amount?",
-          answer:
-            "For health insurance, unused sum insured typically gets carried forward to the next year (annual renewal). For term insurance, there's no 'usage' - it only pays out if there's a death claim.",
-        },
-        {
-          question: "How can I check my policy status online?",
-          answer:
-            "Most insurers have online portals where you can log in with your policy number and date of birth. You can view policy documents, premium payment history, and claim status. Download copies for your records.",
-        },
-      ],
-    },
-  ]
+      }))
+    ),
+  }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gradient-to-b from-[#F0F8FC] via-white to-[#FFF7EC]/40">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-blue-50 to-background py-16 md:py-24 overflow-hidden">
+      {/* Hero + Search */}
+      <section className="py-12 md:py-16 border-b border-slate-200/80">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="max-w-4xl animate-in fade-in slide-in-from-left duration-700">
-              <div className="inline-flex items-center justify-center p-4 bg-blue-100 rounded-2xl mb-6 shadow-sm">
-                <HelpCircle className="w-10 h-10 text-blue-600" />
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance leading-tight">
-                Frequently <span className="text-blue-600">Asked Questions</span>
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-xl">
-                Clear, honest answers to common insurance questions. We help you cut through the jargon and find the right coverage for your family.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Button size="lg" className="shadow-lg shadow-blue-200" onClick={() => document.getElementById('search-help')?.scrollIntoView({ behavior: 'smooth' })}>
-                  Contact Support
-                </Button>
-                <ExpertAdviceButton size="lg" variant="outline" />
-              </div>
-            </div>
-            <div className="relative animate-in fade-in slide-in-from-right duration-1000">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-background dark:border-slate-800 bg-background dark:bg-slate-800 transform lg:-rotate-3 hover:rotate-0 transition-transform duration-500">
-                <img
-                  src="/images/faq_hero.png"
-                  alt="Frequently Asked Questions"
-                  className="w-full h-auto"
-                />
-              </div>
-              <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
-              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-100 rounded-full blur-3xl -z-10" />
-            </div>
-          </div>
-        </div>
-      </section>
+          <div className="max-w-4xl mx-auto text-center">
+            <Badge variant="outline" className="mb-4 border-[#4FA9D9]/40 bg-white text-[#1E5FAF] font-semibold">
+              <HelpCircle className="h-3.5 w-3.5 mr-1.5 inline text-[#F57C00]" />
+              Knowledge Base • 9 Categories
+            </Badge>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#123E78] tracking-tight mb-4">
+              Frequently Asked <span className="text-[#F57C00]">Questions</span>
+            </h1>
+            <p className="text-base md:text-lg text-slate-600 max-w-2xl mx-auto mb-7">
+              Straight answers on Term, Health, Motor, Guaranteed Returns, SIP, Mutual Funds, PMS, SWP, Bonds, age-wise planning, and meeting cities.
+            </p>
 
-      {/* Category Navigation */}
-      <section className="sticky top-16 z-40 bg-background/95 backdrop-blur-sm border-b">
-        <div className="container mx-auto px-4">
-          <div className="flex overflow-x-auto gap-2 py-4 -mx-4 px-4">
-            {faqCategories.map((cat) => (
-              <Link
-                key={cat.category}
-                href={`#${cat.category.toLowerCase().replace(/\s+/g, "-")}`}
-                className="px-4 py-2 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors whitespace-nowrap font-medium text-sm"
+            {/* Live Search */}
+            <div className="relative max-w-xl mx-auto">
+              <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#1E5FAF]/70" />
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search any topic: SWP, room rent, PMS, Thane, motor..."
+                className="h-12 pl-12 rounded-2xl bg-white border-[#4FA9D9]/40 shadow-sm text-sm md:text-base focus-visible:border-[#1E5FAF] focus-visible:ring-[#4FA9D9]/30"
+              />
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("all")}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                  selectedCategory === "all"
+                    ? "bg-[#123E78] text-white shadow-xs"
+                    : "bg-white border border-slate-200 text-slate-700 hover:border-[#4FA9D9]"
+                }`}
               >
-                {cat.category}
-              </Link>
-            ))}
+                All Topics
+              </button>
+              {FAQ_CATEGORIES.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                    selectedCategory === cat.id
+                      ? "bg-[#F57C00] text-white shadow-xs"
+                      : "bg-white border border-slate-200 text-slate-700 hover:border-[#FFB347]"
+                  }`}
+                >
+                  {cat.category}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ Content */}
-      <section className="py-12">
+      {/* Accordion Content */}
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-4">
-          {faqCategories.map((catData) => (
-            <div
-              key={catData.category}
-              id={catData.category.toLowerCase().replace(/\s+/g, "-")}
-              className="mb-16"
-            >
-              <div className="max-w-4xl mx-auto">
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="p-2 bg-primary/10 rounded-lg">
-                    <catData.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <h2 className="text-3xl font-bold">{catData.category}</h2>
+          <div className="max-w-4xl mx-auto space-y-10">
+            {filteredCategories.length === 0 ? (
+              <Card className="p-8 text-center border-dashed border-2">
+                <p className="font-bold text-[#123E78] mb-1">No matching FAQ found</p>
+                <p className="text-sm text-slate-600 mb-4">
+                  Try another keyword or ask our Insurance &amp; Wealth AI Assistant directly.
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Button variant="outline" onClick={() => { setSearch(""); setSelectedCategory("all") }}>
+                    Clear Search
+                  </Button>
+                  <Button asChild className="bg-[#1E5FAF] text-white">
+                    <Link href="/ai-assistant">Ask AI Assistant</Link>
+                  </Button>
                 </div>
+              </Card>
+            ) : (
+              filteredCategories.map((cat) => {
+                const Icon = cat.icon
+                return (
+                  <div key={cat.id} className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E5FAF] to-[#4FA9D9] text-white shadow-xs">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h2 className="text-xl md:text-2xl font-extrabold text-[#123E78]">{cat.category}</h2>
+                    </div>
 
-                <Card>
-                  <CardContent className="p-0">
-                    <Accordion type="single" collapsible className="w-full">
-                      {catData.faqs.map((faq, index) => (
-                        <AccordionItem key={index} value={`${catData.category}-${index}`} className="border-b last:border-b-0">
-                          <AccordionTrigger className="px-6 py-4 hover:bg-muted/50 transition-colors text-left">
-                            <span className="font-semibold text-base">{faq.question}</span>
+                    <Accordion type="single" collapsible className="space-y-2.5">
+                      {cat.faqs.map((faq, idx) => (
+                        <AccordionItem
+                          key={faq.question}
+                          value={`${cat.id}-${idx}`}
+                          className="rounded-xl border border-slate-200 bg-white px-5 shadow-2xs"
+                        >
+                          <AccordionTrigger className="text-left font-bold text-[#123E78] hover:text-[#1E5FAF] hover:no-underline py-4">
+                            {faq.question}
                           </AccordionTrigger>
-                          <AccordionContent className="px-6 py-4 bg-muted/30">
-                            <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
+                          <AccordionContent className="text-slate-600 leading-relaxed pb-4 text-sm md:text-base">
+                            {faq.answer}
                           </AccordionContent>
                         </AccordionItem>
                       ))}
                     </Accordion>
-                  </CardContent>
-                </Card>
+                  </div>
+                )
+              })
+            )}
+
+            {/* Quick Links Strip */}
+            <div className="rounded-2xl border border-[#4FA9D9]/30 bg-gradient-to-br from-[#123E78] via-[#1E5FAF] to-[#3288C9] p-7 md:p-9 text-white text-center space-y-4 shadow-xl">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FFB347]">
+                <Sparkles className="h-4 w-4" />
+                Face-to-Face: {SITE_CONFIG.inPersonCities.join(", ")} • Online All India
+              </div>
+              <h3 className="text-2xl md:text-3xl font-extrabold">Still Have Questions?</h3>
+              <p className="text-sm md:text-base text-sky-100/90 max-w-xl mx-auto">
+                Chat with our AI Assistant, explore your age-based roadmap, or book a free Face-to-Face / Online call with our advisory desk.
+              </p>
+              <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 pt-2">
+                <ScheduleCallButton
+                  size="lg"
+                  variant="secondary"
+                  label="Book Free Appointment"
+                  className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold"
+                />
+                <WhatsAppButton
+                  size="lg"
+                  variant="secondary"
+                  label="WhatsApp Business"
+                  className="bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold"
+                />
+                <Button size="lg" variant="outline" asChild className="bg-white/10 text-white border-white/30 hover:bg-white/20">
+                  <Link href="/life-stages">
+                    <Briefcase className="h-4 w-4 mr-1.5" />
+                    Plan by Age <ArrowRight className="h-4 w-4 ml-1" />
+                  </Link>
+                </Button>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Still Have Questions Section */}
-      <section id="search-help" className="bg-gradient-to-r from-primary/10 to-blue-50 py-12">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center">
-            <MessageSquare className="w-12 h-12 text-primary mx-auto mb-4" />
-            <h2 className="text-3xl font-bold mb-4">Still Have Questions?</h2>
-            <p className="text-muted-foreground mb-6 text-lg">
-              Our insurance experts are here to answer your specific questions and help you find the perfect coverage
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <ExpertAdviceButton size="lg">
-                Book Free Consultation
-              </ExpertAdviceButton>
-              <Button asChild variant="outline" size="lg">
-                <Link href="/contact">Contact Us</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Search Help Section */}
-      <section className="py-12">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4">Can't Find Your Answer?</h2>
-            <p className="text-muted-foreground mb-6">
-              Browse our comprehensive blog articles for detailed guides on insurance topics:
-            </p>
-            <Button asChild className="w-full sm:w-auto">
-              <Link href="/blog">Read Our Blog Articles</Link>
-            </Button>
           </div>
         </div>
       </section>

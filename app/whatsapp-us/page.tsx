@@ -85,6 +85,9 @@ export default function WhatsAppUsPage() {
                 <p className="text-sm text-muted-foreground">
                   Official Number: <span className="font-semibold text-foreground">{SITE_CONFIG.phoneDisplay}</span>
                 </p>
+                <p className="mt-2 text-xs text-[#1E5FAF] font-semibold">
+                  Face-to-Face: {SITE_CONFIG.inPersonCities.join(", ")} • Online &amp; Phone: All India
+                </p>
 
                 {/* Quick Topics */}
                 <div className="w-full mt-8 pt-6 border-t">

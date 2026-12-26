@@ -15,54 +15,62 @@ import { SipSwpCalculator } from "@/components/sip-swp-calculator"
 
 export function CalculatorPageClient() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-b from-[#F0F8FC] via-white to-[#FFF7EC]/40">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-primary/5 to-background py-16 md:py-24 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#0B2A55] via-[#174F97] to-[#2B82C5] text-white py-14 md:py-20 overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="max-w-3xl animate-in fade-in slide-in-from-left duration-700">
-              <div className="inline-flex items-center justify-center p-4 bg-primary/10 rounded-2xl mb-6 shadow-sm">
-                <Calculator className="h-10 w-10 text-primary" />
+          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+            <div className="flex-1 min-w-0 max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white mb-5">
+                <Calculator className="h-4 w-4 text-[#FFB347]" />
+                Free Interactive Financial Tools
               </div>
-              <h1 className="mb-6 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance leading-tight">
-                Smart Insurance, <span className="text-primary">SIP & Wealth</span> Calculators
+              <h1 className="mb-5 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-balance leading-tight">
+                Smart Insurance, <span className="text-[#FFB347]">SIP &amp; Wealth</span> Calculators
               </h1>
-              <p className="text-xl text-muted-foreground text-pretty mb-8 leading-relaxed max-w-xl">
-                Estimate Term, Health & Motor premiums, calculate coverage needs, plan SIP/SWP cashflows, and map your retirement corpus — all in one place.
+              <p className="text-base md:text-lg text-sky-100/90 text-pretty mb-7 leading-relaxed max-w-xl">
+                Estimate Term, Health &amp; Motor premiums, calculate coverage needs, plan SIP/SWP cashflows, and map your retirement corpus — all in one place.
               </p>
-              <div className="flex flex-wrap gap-4">
-                <ScheduleCallButton size="lg" />
-                <Button size="lg" variant="outline" onClick={() => document.getElementById('calculator-tabs')?.scrollIntoView({ behavior: 'smooth' })}>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold shadow-md cursor-pointer"
+                  onClick={() => document.getElementById("calculator-tabs")?.scrollIntoView({ behavior: "smooth" })}
+                >
                   Start Calculator
                 </Button>
+                <ScheduleCallButton
+                  size="lg"
+                  variant="outline"
+                  className="bg-white/10 border-white/30 text-white hover:bg-white/20 hover:text-white"
+                />
               </div>
             </div>
-            <div className="relative animate-in fade-in slide-in-from-right duration-1000">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-background dark:border-slate-800 bg-background dark:bg-slate-800 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div className="w-full lg:w-[440px] shrink-0">
+              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 bg-white/10">
                 <img
                   src="/images/life_insurance_calculator.png"
                   alt="Life Insurance Calculator"
                   className="w-full h-auto"
                 />
               </div>
-              <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
-              <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-blue-100 rounded-full blur-3xl -z-10" />
             </div>
           </div>
         </div>
+        <div className="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#F57C00] via-[#FFB347] to-[#4FA9D9]" />
       </section>
 
       {/* Calculator Section */}
-      <section className="py-12">
+      <section className="py-12 md:py-14">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-5xl">
+          <div className="mx-auto max-w-6xl">
             <Tabs id="calculator-tabs" defaultValue="premium" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 h-auto gap-1 p-1">
-                <TabsTrigger value="premium" className="py-2.5 text-xs sm:text-sm">Premium Estimator</TabsTrigger>
-                <TabsTrigger value="insurance" className="py-2.5 text-xs sm:text-sm">Life Coverage</TabsTrigger>
-                <TabsTrigger value="health" className="py-2.5 text-xs sm:text-sm">Health Coverage</TabsTrigger>
-                <TabsTrigger value="sip-swp" className="py-2.5 text-xs sm:text-sm">SIP & SWP</TabsTrigger>
-                <TabsTrigger value="enhanced" className="py-2.5 text-xs sm:text-sm">Smart Pension</TabsTrigger>
+              <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 h-auto gap-1.5 p-1.5 bg-white border border-[#4FA9D9]/30 rounded-2xl shadow-xs">
+                <TabsTrigger value="premium" className="py-2.5 text-xs sm:text-sm font-semibold rounded-xl data-[state=active]:bg-[#1E5FAF] data-[state=active]:text-white">Premium Estimator</TabsTrigger>
+                <TabsTrigger value="insurance" className="py-2.5 text-xs sm:text-sm font-semibold rounded-xl data-[state=active]:bg-[#1E5FAF] data-[state=active]:text-white">Life Coverage</TabsTrigger>
+                <TabsTrigger value="health" className="py-2.5 text-xs sm:text-sm font-semibold rounded-xl data-[state=active]:bg-[#1E5FAF] data-[state=active]:text-white">Health Coverage</TabsTrigger>
+                <TabsTrigger value="sip-swp" className="py-2.5 text-xs sm:text-sm font-semibold rounded-xl data-[state=active]:bg-[#F57C00] data-[state=active]:text-white">SIP &amp; SWP</TabsTrigger>
+                <TabsTrigger value="enhanced" className="py-2.5 text-xs sm:text-sm font-semibold rounded-xl data-[state=active]:bg-[#1E5FAF] data-[state=active]:text-white">Smart Pension</TabsTrigger>
               </TabsList>
 
               <TabsContent value="premium">
@@ -90,41 +98,47 @@ export function CalculatorPageClient() {
       </section>
 
       {/* Info Section */}
-      <section className="bg-muted/50 py-12">
+      <section className="bg-[#F0F8FC] border-t border-[#4FA9D9]/25 py-14">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-4xl">
-            <h2 className="mb-8 text-center text-2xl font-bold">Why Use Our Calculator?</h2>
+          <div className="mx-auto max-w-6xl">
+            <h2 className="mb-8 text-center text-2xl sm:text-3xl font-extrabold text-[#123E78]">Why Use Our Calculators?</h2>
             <div className="grid gap-6 md:grid-cols-3">
-              <Card>
+              <Card className="border-[#4FA9D9]/30 bg-white hover:shadow-md transition-shadow">
                 <CardHeader>
-                  <TrendingUp className="mb-2 h-8 w-8 text-primary" />
-                  <CardTitle className="text-lg">Personalized Results</CardTitle>
+                  <div className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F4FC]">
+                    <TrendingUp className="h-5 w-5 text-[#1E5FAF]" />
+                  </div>
+                  <CardTitle className="text-lg text-[#123E78]">Personalized Results</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Get coverage recommendations tailored to your income, family size, and financial obligations
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Get coverage and corpus recommendations tailored to your income, family size, and financial obligations.
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="border-[#FFB347]/40 bg-white hover:shadow-md transition-shadow">
                 <CardHeader>
-                  <Shield className="mb-2 h-8 w-8 text-primary" />
-                  <CardTitle className="text-lg">Compliance-Safe</CardTitle>
+                  <div className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF7EC]">
+                    <Shield className="h-5 w-5 text-[#F57C00]" />
+                  </div>
+                  <CardTitle className="text-lg text-[#123E78]">Compliance-Safe</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Provides a recommended range, not exact policy amounts. Always consult an expert before deciding
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Provides clear illustrative ranges, not forced sales quotes. Review options transparently before deciding.
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="border-[#4FA9D9]/30 bg-white hover:shadow-md transition-shadow">
                 <CardHeader>
-                  <Users className="mb-2 h-8 w-8 text-primary" />
-                  <CardTitle className="text-lg">Expert Guidance</CardTitle>
+                  <div className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F4FC]">
+                    <Users className="h-5 w-5 text-[#1E5FAF]" />
+                  </div>
+                  <CardTitle className="text-lg text-[#123E78]">Advisory Desk Support</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Talk to our independent advisor to refine your coverage and find the best policies
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Book a Face-to-Face review in Mumbai, Thane, Palghar, Navi Mumbai, or Pune — or Online across India.
                   </p>
                 </CardContent>
               </Card>

@@ -44,7 +44,7 @@ export const INSURANCE_KNOWLEDGE_BASE = {
     
     costRange: "₹20-50/day for ₹1 crore coverage (age 30, 20-year term)",
     
-    tax: "Premiums are not tax-deductible. Claim amount is TAX-FREE for nominees under Section 10(10D).",
+    tax: "Under the Old Tax Regime, premiums qualify for deduction under Section 80C (up to ₹1.5L/year). Under the New Tax Regime, Section 80C deductions don't apply. Death benefit payouts are generally tax-free for nominees under Section 10(10D).",
     
     commonQuestions: {
       "Is term insurance worth it?": "Yes. It's the most cost-effective way to provide financial security to your family. At ₹500-1000/month, you can get ₹1 crore coverage.",

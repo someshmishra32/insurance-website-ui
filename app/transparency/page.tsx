@@ -10,37 +10,47 @@ import { WhatsAppButton } from "@/components/whatsapp-button"
 export default function TransparencyPage() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-primary/5 to-background py-16 md:py-24 overflow-hidden">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="max-w-3xl animate-in fade-in slide-in-from-left duration-700">
-              <div className="inline-flex items-center justify-center p-4 bg-primary/10 rounded-2xl mb-6 shadow-sm">
-                <Shield className="h-10 w-10 text-primary" />
+      {/* Modern Brand Hero Section */}
+      <section className="relative bg-gradient-to-br from-[#123E78] via-[#1E5FAF] to-[#3288C9] text-white py-14 md:py-20 overflow-hidden">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#FFB347]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-16 h-80 w-80 rounded-full bg-[#4FA9D9]/25 blur-3xl" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold text-[#FFB347] border border-white/20 mb-5">
+                <Shield className="h-4 w-4" />
+                Associated with Bajaj Capital • Zero Hidden Agenda
               </div>
-              <h1 className="mb-6 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance leading-tight">
-                Our Guarantee: <span className="text-primary">100% Trust</span>
+              <h1 className="mb-5 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-balance leading-tight">
+                Our Guarantee: <span className="text-[#FFB347]">100% Trust</span> &amp; Transparency
               </h1>
-              <p className="text-xl text-muted-foreground text-pretty mb-8 leading-relaxed max-w-xl">
-                We believe in radical transparency. Learn how we earn, why we maintain strict independence, and our unwavering commitments to your financial well-being.
+              <p className="text-base md:text-lg text-sky-100/90 text-pretty mb-7 leading-relaxed max-w-xl">
+                Clear disclosures on how we compare 20+ insurers &amp; AMCs, how we earn, and why your family&apos;s goal always comes before commissions.
               </p>
-              <div className="flex flex-wrap gap-4">
-                <Button size="lg" onClick={() => document.getElementById('commitments')?.scrollIntoView({ behavior: 'smooth' })}>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  size="lg"
+                  onClick={() => document.getElementById("commitments")?.scrollIntoView({ behavior: "smooth" })}
+                  className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold shadow-lg"
+                >
                   Our Commitments
                 </Button>
-                <ScheduleCallButton size="lg" variant="outline" />
+                <ScheduleCallButton
+                  size="lg"
+                  variant="secondary"
+                  label="Book Free Call"
+                  className="bg-white/15 text-white border border-white/30 hover:bg-white/25 font-semibold"
+                />
               </div>
             </div>
-            <div className="relative animate-in fade-in slide-in-from-right duration-1000">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-background dark:border-slate-800 bg-background dark:bg-slate-800 transform lg:-rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div className="relative">
+              <div className="overflow-hidden rounded-3xl shadow-2xl border-4 border-white/20 bg-white">
                 <img
                   src="/images/trust_transparency_hero.png"
                   alt="Trust and Transparency"
                   className="w-full h-auto"
                 />
               </div>
-              <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
-              <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-blue-100 rounded-full blur-3xl -z-10" />
             </div>
           </div>
         </div>
@@ -261,7 +271,7 @@ export default function TransparencyPage() {
               <CardContent className="space-y-4">
                 <p className="text-sm leading-relaxed text-amber-900">
                   We are associated with IRDAI-licensed insurance brokers and comply with all regulatory requirements.
-                  All our recommendations are documented and complaint with IRDAI guidelines.
+                  All our recommendations are documented and compliant with IRDAI guidelines.
                 </p>
                 <div className="flex items-center gap-2 text-sm">
                   <ExternalLink className="h-4 w-4 text-amber-700" />
@@ -282,13 +292,20 @@ export default function TransparencyPage() {
       {/* CTA Section */}
       <section className="py-12">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="mb-4 text-2xl font-bold">Still Have Questions?</h2>
-            <p className="mb-6 text-muted-foreground">
-              We're happy to explain our process in detail. Schedule a no-obligation consultation.
+          <div className="mx-auto max-w-2xl text-center space-y-5">
+            <h2 className="text-2xl font-bold text-[#123E78]">Insurance &amp; Wealth Transparency</h2>
+            <p className="text-sm md:text-base text-muted-foreground">
+              Life Cover Now operates in association with <strong>Bajaj Capital</strong> across Life, Term, Health &amp; Motor insurance plus SIP, Mutual Funds, Guaranteed Returns, PMS, SWP &amp; Bonds. Face-to-Face meetings in Mumbai, Thane, Palghar, Navi Mumbai &amp; Pune — Online &amp; Phone across India.
             </p>
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-              <ScheduleCallButton defaultInterest="Transparency & Trust Questions" />
+            <div className="flex flex-wrap gap-3 justify-center text-xs font-semibold">
+              <a href="/disclaimer" className="text-[#1E5FAF] hover:underline">Regulatory Disclaimer</a>
+              <span>•</span>
+              <a href="/privacy-policy" className="text-[#1E5FAF] hover:underline">Privacy Policy (DPDP)</a>
+              <span>•</span>
+              <a href="/terms" className="text-[#1E5FAF] hover:underline">Terms &amp; Conditions</a>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:justify-center pt-2">
+              <ScheduleCallButton defaultInterest="not_sure" label="Book Free Consultation" />
               <WhatsAppButton />
             </div>
           </div>

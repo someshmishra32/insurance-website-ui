@@ -136,6 +136,17 @@ export function Navigation() {
             </DropdownMenu>
 
             <Link
+              href="/life-stages"
+              className={`text-sm font-semibold transition-colors py-2 border-b-2 ${
+                isActive("/life-stages")
+                  ? "text-[#F57C00] border-[#F57C00]"
+                  : "text-[#1E5FAF] border-transparent hover:text-[#F57C00]"
+              }`}
+            >
+              By Age
+            </Link>
+
+            <Link
               href="/about"
               className={`text-sm font-medium transition-colors py-2 border-b-2 ${
                 isActive("/about") ? "text-primary border-primary" : "text-foreground/75 border-transparent hover:text-primary"
@@ -242,6 +253,16 @@ export function Navigation() {
                     {link.label}
                   </Link>
                 ))}
+
+                <Link
+                  href="/life-stages"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`py-2.5 px-3 rounded-lg text-sm font-bold ${
+                    isActive("/life-stages") ? "bg-[#FFF7EC] text-[#F57C00]" : "text-[#F57C00] hover:bg-[#FFF7EC]"
+                  }`}
+                >
+                  Plan by Age (Life Stages)
+                </Link>
 
                 <Link
                   href="/about"

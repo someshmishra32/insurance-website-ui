@@ -1,328 +1,280 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import {
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  FileCheck2,
+  HeartPulse,
+  MapPin,
+  PhoneCall,
+  Shield,
+  TrendingUp,
+  Users,
+  Video,
+} from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
-import { Award, Shield, Users, TrendingUp, CheckCircle2 } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { LeadCaptureForm } from "@/components/lead-capture-form"
 import { ScheduleCallButton } from "@/components/schedule-call-button"
+import { SITE_CONFIG } from "@/lib/site-config"
 
 export const metadata: Metadata = {
-  title: "About Us & Advisory Team",
+  title: "About Us & Advisory Desks",
   description:
-    "Meet Somesh Mishra and the Life Cover Now advisory team (associated with Bajaj Capital). Trusted by 1,000+ families for Life, Term, Health, Motor & Wealth Management.",
+    "Meet the Life Cover Now Advisory Desk (associated with Bajaj Capital). Face-to-Face meetings in Mumbai, Thane, Palghar, Navi Mumbai & Pune, plus Online & Phone consultations across India.",
 }
+
+const SPECIALIST_DESKS = [
+  {
+    icon: Shield,
+    title: "Protection & Policy Audit Desk",
+    tag: "Insurance Shield",
+    description:
+      "Side-by-side comparison across Life, Term, Health, Senior Citizen, Motor (Car/EV/Bike), Travel, Home & Group/Keyman plans — plus deep room-rent, co-pay & waiting-period audits.",
+    points: ["20+ leading insurers compared", "Zero-bias feature breakdowns", "Free existing policy PDF audit"],
+    accent: "from-[#123E78] to-[#1E5FAF]",
+  },
+  {
+    icon: TrendingUp,
+    title: "Wealth & Income Planning Desk",
+    tag: "Growth & Cashflow",
+    description:
+      "Goal-based SIPs, Mutual Funds, Guaranteed Returns plans, Corporate FDs, Bonds, NCDs, NPS, PMS (₹50L+) & SWP monthly retirement income strategies tailored to your age & risk profile.",
+    points: ["Age-wise financial roadmaps", "Self-employed & HNI strategies", "Annual portfolio reviews"],
+    accent: "from-[#F57C00] to-[#FFB347]",
+  },
+  {
+    icon: FileCheck2,
+    title: "Claims, Renewal & Support Desk",
+    tag: "Post-Sale Care",
+    description:
+      "Support never stops after policy issuance. Get hands-on guidance for cashless approvals, reimbursement documentation, motor renewals, NCB transfers & nominee updates.",
+    points: ["Claim documentation assistance", "Timely renewal & NCB checks", "Direct WhatsApp Business desk"],
+    accent: "from-[#1E5FAF] to-[#4FA9D9]",
+  },
+]
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen">
-
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-blue-50/50 dark:from-slate-900/50 to-background overflow-hidden">
+      <section className="py-14 md:py-20 bg-gradient-to-br from-[#F0F8FC] via-white to-[#FFF7EC]/60 border-b border-slate-200/80 overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
-            <div className="text-left animate-in fade-in slide-in-from-left duration-700">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance leading-tight">
-                Insurance & <span className="text-primary">Wealth Advisory</span> Built on Trust
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div>
+              <Badge variant="outline" className="mb-4 border-[#4FA9D9]/40 bg-white text-[#1E5FAF] font-semibold">
+                {SITE_CONFIG.partnerAffiliation} Associate • Unbiased Advisory
+              </Badge>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#123E78] mb-5 leading-tight text-balance">
+                Your Dedicated <span className="text-[#F57C00]">Insurance &amp; Wealth</span> Advisory Desk
               </h1>
-              <p className="text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl">
-                Helping individuals and families make informed decisions across Life, Term, Health & Motor Insurance, plus SIP, Mutual Funds, PMS, SWP & Bonds. Trusted by 1,000+ families across India.
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-7 max-w-xl">
+                Helping <strong>{SITE_CONFIG.stats.families} families</strong> make confident decisions across Life, Term, Health &amp; Motor insurance, plus SIP, Mutual Funds, Guaranteed Returns, PMS, SWP &amp; Bonds — with zero sales pressure.
               </p>
-              <div className="flex flex-wrap gap-4">
-                <ScheduleCallButton size="lg" />
-                <WhatsAppButton size="lg" variant="outline" />
+              <div className="flex flex-wrap gap-3">
+                <ScheduleCallButton
+                  size="lg"
+                  label="Book Free Appointment"
+                  className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold"
+                />
+                <WhatsAppButton
+                  size="lg"
+                  variant="outline"
+                  className="bg-white border-[#4FA9D9]/50 text-[#1E5FAF] hover:bg-[#F0F8FC]"
+                />
               </div>
             </div>
-            <div className="relative animate-in fade-in slide-in-from-right duration-1000">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-background dark:border-slate-800 bg-background dark:bg-slate-800 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+
+            <div className="relative">
+              <div className="overflow-hidden rounded-3xl shadow-2xl border-4 border-white bg-white">
                 <img
                   src="/images/about_advisory_hero.png"
-                  alt="Professional Insurance Advisory"
+                  alt="Life Cover Now Advisory Desk"
                   className="w-full h-auto"
                 />
               </div>
-              {/* Subtle decorative elements */}
-              <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
-              <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-blue-100 rounded-full blur-3xl -z-10" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Advisor Profile Section */}
-      <section className="py-12">
+      {/* Unified Brand Advisory Desk Card (Replaces Individual Profiles) */}
+      <section className="py-14 md:py-18 bg-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <Card>
-              <CardContent className="p-8 md:p-12">
-                <div className="flex flex-col md:flex-row gap-8 items-start">
-                  <div className="shrink-0">
-                    <div className="w-full md:w-64 lg:w-72 aspect-[4/5] relative overflow-hidden rounded-2xl shadow-xl border-4 border-background dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
-                      <img
-                        src="/images/advisor_profile.png"
-                        alt="Somesh Mishra - Independent Insurance Advisor"
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="text-4xl font-bold mb-2 text-primary">Somesh Mishra</h2>
-                    <p className="text-xl font-semibold mb-4">Insurance & Wealth Advisor • Bajaj Capital Associate</p>
-                    <p className="text-muted-foreground mb-4 leading-relaxed text-lg">
-                      With over 6 years of experience in the insurance industry, I help individuals and families
-                      navigate the complex world of insurance. I spent 3+ years with Policybazaar and the rest of my career working with other top insurance companies in India, which allows me to provide truly unbiased advice across 20+ insurance providers.
+          <div className="max-w-6xl mx-auto rounded-3xl border-2 border-[#4FA9D9]/30 bg-gradient-to-br from-[#F0F8FC] via-white to-[#FFF7EC] p-7 md:p-10 shadow-sm">
+            <div className="grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-5 space-y-5">
+                <div className="rounded-2xl bg-white p-5 shadow-md border border-slate-100 inline-block">
+                  <img
+                    src="/Life Cover Now Logo Horizontal Style.png"
+                    alt="Life Cover Now"
+                    className="h-14 w-auto object-contain"
+                  />
+                </div>
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/images/partners/bajaj-capital.svg"
+                    alt="Bajaj Capital"
+                    className="h-11 w-auto rounded-lg shadow-xs"
+                  />
+                  <div className="text-xs">
+                    <p className="font-bold text-[#123E78] uppercase tracking-wider">Associated With</p>
+                    <p className="text-slate-600">
+                      {SITE_CONFIG.bajajCapitalAgentCode
+                        ? `Code: ${SITE_CONFIG.bajajCapitalAgentCode}`
+                        : "Authorized Financial Advisory Associate"}
                     </p>
-                    <p className="text-foreground font-semibold mb-4 leading-relaxed text-lg">
-                      I do not sell a single company's policy. I compare plans from multiple insurers and recommend what
-                      fits your needs — not commissions.
-                    </p>
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      My approach is simple: understand your unique needs, explain your options in clear language, and
-                      help you choose the right coverage without pushy sales tactics. Your financial security and peace
-                      of mind are my top priorities.
-                    </p>
-                    <div className="flex flex-wrap gap-4 mt-6">
-                      <div className="flex items-center gap-2">
-                        <Award className="w-5 h-5 text-primary" />
-                        <span className="text-sm font-medium">IRDA Certified</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Users className="w-5 h-5 text-primary" />
-                        <span className="text-sm font-medium">1,000+ Families Advised</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <TrendingUp className="w-5 h-5 text-primary" />
-                        <span className="text-sm font-medium">6+ Years Experience</span>
-                      </div>
-                    </div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
+              </div>
 
-      {/* Additional Advisors Section */}
-      <section className="py-12">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Advisory Team</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Expert insurance professionals dedicated to your financial security
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* Aditya Singhal */}
-              <Card>
-                <CardContent className="p-6 md:p-8">
-                  <div className="flex flex-col gap-6">
-                    <div className="w-full aspect-[4/5] relative overflow-hidden rounded-xl shadow-lg border-4 border-background dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
-                      <img
-                        src="/images/advisor_aditya.png"
-                        alt="Aditya Singhal - Insurance Advisor"
-                        className="w-full h-full object-contain"
-                      />
+              <div className="lg:col-span-7 space-y-4">
+                <h2 className="text-2xl md:text-3xl font-extrabold text-[#123E78]">
+                  Life Cover Now Advisory Desk
+                </h2>
+                <p className="text-sm md:text-base text-slate-600 leading-relaxed">
+                  <strong>We don&apos;t push a single company&apos;s plan.</strong> Our multi-specialist desk brings together transparent comparisons across 20+ leading insurers and Mutual Fund AMCs so every family receives clear, need-based recommendations — not commission-driven sales pitches.
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                  {[
+                    { icon: Users, val: SITE_CONFIG.stats.families, label: "Families Guided" },
+                    { icon: Award, val: SITE_CONFIG.stats.partners, label: "Top Partners" },
+                    { icon: TrendingUp, val: SITE_CONFIG.stats.experience, label: "Experience" },
+                    { icon: HeartPulse, val: SITE_CONFIG.stats.claimSupport, label: "Claim Support" },
+                  ].map((s) => (
+                    <div key={s.label} className="rounded-xl bg-white border border-slate-200 p-3 text-center">
+                      <s.icon className="h-4 w-4 mx-auto text-[#F57C00] mb-1" />
+                      <p className="text-lg font-extrabold text-[#123E78] leading-none">{s.val}</p>
+                      <p className="text-[11px] text-slate-500 mt-1">{s.label}</p>
                     </div>
-                    <div>
-                      <h3 className="text-2xl font-bold mb-1 text-primary">Aditya Singhal</h3>
-                      <p className="text-base font-semibold mb-3 text-muted-foreground">Insurance Advisor</p>
-                      <p className="text-muted-foreground mb-4 leading-relaxed">
-                        Specialized in health and life insurance solutions with a passion for helping families secure their financial future.
-                      </p>
-                      <div className="flex flex-wrap gap-3">
-                        <div className="flex items-center gap-2">
-                          <Award className="w-4 h-4 text-primary" />
-                          <span className="text-xs font-medium">IRDA Certified</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Users className="w-4 h-4 text-primary" />
-                          <span className="text-xs font-medium">200+ Clients Served</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Pramod Yadav */}
-              <Card>
-                <CardContent className="p-6 md:p-8">
-                  <div className="flex flex-col gap-6">
-                    <div className="w-full aspect-[4/5] relative overflow-hidden rounded-xl shadow-lg border-4 border-background dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
-                      <img
-                        src="/images/advisor_pramod.png"
-                        alt="Pramod Yadav - Insurance Advisor"
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold mb-1 text-primary">Pramod Yadav</h3>
-                      <p className="text-base font-semibold mb-3 text-muted-foreground">Insurance Advisor</p>
-                      <p className="text-muted-foreground mb-4 leading-relaxed">
-                        Dedicated to providing comprehensive insurance solutions tailored to individual and family needs with transparency and integrity.
-                      </p>
-                      <div className="flex flex-wrap gap-3">
-                        <div className="flex items-center gap-2">
-                          <Award className="w-4 h-4 text-primary" />
-                          <span className="text-xs font-medium">IRDA Certified</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Users className="w-4 h-4 text-primary" />
-                          <span className="text-xs font-medium">250+ Clients Served</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Why Independent Advisory */}
-      <section className="py-12 bg-muted/30">
+      {/* 3 Specialist Advisory Desks */}
+      <section className="py-12 md:py-16 bg-[#F8FBFE] border-y border-slate-200/70">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Expert Insurance Advice Matters</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                The independent advisory advantage – what makes us different
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-10">
+              <Badge variant="outline" className="mb-3 border-[#4FA9D9]/40 bg-white text-[#1E5FAF] font-semibold">
+                How We Serve You
+              </Badge>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-[#123E78]">
+                Three Dedicated Specialist Desks
+              </h2>
+              <p className="text-sm md:text-base text-slate-600 mt-2 max-w-2xl mx-auto">
+                Structured team support covering protection, wealth creation, and lifelong claim servicing.
               </p>
             </div>
 
+            <div className="grid md:grid-cols-3 gap-6">
+              {SPECIALIST_DESKS.map((desk) => {
+                const Icon = desk.icon
+                return (
+                  <Card key={desk.title} className="overflow-hidden border border-slate-200 bg-white hover:shadow-xl transition-all flex flex-col py-0 gap-0">
+                    <div className={`h-1.5 bg-gradient-to-r ${desk.accent}`} />
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${desk.accent} text-white shadow-md mb-4`}>
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#F57C00] mb-1">
+                        {desk.tag}
+                      </p>
+                      <h3 className="text-xl font-bold text-[#123E78] mb-2.5">{desk.title}</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed mb-5 flex-1">{desk.description}</p>
+                      <ul className="space-y-2 pt-3 border-t border-slate-100 text-xs font-medium text-slate-700">
+                        {desk.points.map((pt) => (
+                          <li key={pt} className="flex items-center gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-[#1E5FAF] shrink-0" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Regional Presence: Face-to-Face Cities & Pan-India Online */}
+      <section className="py-14 md:py-18 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 gap-6">
-              <Card>
-                <CardContent className="p-6">
-                  <Shield className="w-10 h-10 text-primary mb-4" />
-                  <h3 className="font-semibold text-xl mb-3">No Bias, Just Facts</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Unlike tied agents who can only sell their company's products, I compare policies across multiple
-                    insurers to find what truly works best for you. Your interests always come first.
+              <Card className="border-2 border-[#FFB347]/60 bg-gradient-to-br from-[#FFF7EC] to-white py-0 gap-0">
+                <CardContent className="p-7 space-y-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F57C00] text-white shadow-sm">
+                    <MapPin className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-2xl font-extrabold text-[#123E78]">Face-to-Face Meetings</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Prefer sitting down in person to review your policies, family protection, or retirement roadmap? We offer in-person consultations across:
                   </p>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {SITE_CONFIG.inPersonCities.map((city) => (
+                      <span
+                        key={city}
+                        className="rounded-full bg-white border border-[#FFB347] px-3.5 py-1.5 text-xs font-bold text-[#B85700] shadow-2xs"
+                      >
+                        {city}
+                      </span>
+                    ))}
+                  </div>
                 </CardContent>
               </Card>
 
-              <Card>
-                <CardContent className="p-6">
-                  <Users className="w-10 h-10 text-primary mb-4" />
-                  <h3 className="font-semibold text-xl mb-3">Your Advocate, Not a Salesperson</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    I represent your interests, not the insurance company's. My job is to ensure you get the right
-                    coverage at the best price, with no hidden agendas or pushy tactics.
+              <Card className="border-2 border-[#4FA9D9]/50 bg-gradient-to-br from-[#F0F8FC] to-white py-0 gap-0">
+                <CardContent className="p-7 space-y-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1E5FAF] text-white shadow-sm">
+                    <Video className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-2xl font-extrabold text-[#123E78]">Online &amp; Phone — All India</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Living outside MMR &amp; Pune? Book a convenient <strong>Google Meet / Zoom video call</strong> or direct <strong>telephonic callback</strong> from anywhere in India — complete digital policy audits &amp; paperless execution.
                   </p>
+                  <div className="flex flex-wrap gap-2 pt-1 text-xs font-semibold text-[#1E5FAF]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#4FA9D9]/50 px-3 py-1.5">
+                      <Video className="h-3.5 w-3.5" /> Video Consultation
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#4FA9D9]/50 px-3 py-1.5">
+                      <PhoneCall className="h-3.5 w-3.5" /> Direct Phone Call
+                    </span>
+                  </div>
                 </CardContent>
               </Card>
+            </div>
 
-              <Card>
-                <CardContent className="p-6">
-                  <Award className="w-10 h-10 text-primary mb-4" />
-                  <h3 className="font-semibold text-xl mb-3">100% Transparent Process</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Clear explanations of policy terms, no hidden clauses, and honest answers to all your questions.
-                    You'll understand exactly what you're buying and why it's right for you.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardContent className="p-6">
-                  <TrendingUp className="w-10 h-10 text-primary mb-4" />
-                  <h3 className="font-semibold text-xl mb-3">Lifelong Support Partnership</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Support doesn't end after purchase. I'm here for policy reviews, claim assistance, renewals, and any
-                    insurance questions throughout your journey.
-                  </p>
-                </CardContent>
-              </Card>
+            <div className="mt-8 text-center">
+              <Button asChild size="lg" variant="outline" className="border-[#4FA9D9]/50 text-[#1E5FAF] hover:bg-[#F0F8FC]">
+                <Link href="/life-stages">
+                  Explore Products Needed at Every Age <ArrowRight className="h-4 w-4 ml-1.5" />
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12">
+      {/* Bottom Booking Section */}
+      <section className="py-16 md:py-20 bg-gradient-to-br from-[#123E78] via-[#1E5FAF] to-[#3288C9] text-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h2 className="text-3xl font-bold mb-6">Our Mission & Commitment</h2>
-                <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                  We are on a mission to bring transparency and trust back to the insurance industry. Our commitment is to ensure that every family in India has access to the right financial protection through unbiased advice and expert guidance.
-                </p>
-                <Card className="bg-gradient-to-br from-blue-50 dark:from-slate-800 to-green-50 dark:to-slate-700">
-                  <CardContent className="p-8">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      {[
-                        "Personalized policy recommendations",
-                        "Side-by-side comparison of 20+ insurers",
-                        "Clear explanation of terms",
-                        "Help with documentation",
-                        "Claim filing assistance",
-                        "Annual policy review",
-                        "Honest advice – no sales pressure",
-                        "Lifelong support",
-                      ].map((item, index) => (
-                        <div key={index} className="flex items-start gap-3">
-                          <CheckCircle2 className="w-5 h-5 text-success shrink-0 mt-0.5" />
-                          <span className="text-sm leading-relaxed">{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src="/images/team_mission.png"
-                  alt="Our Team Mission"
-                  className="w-full h-auto"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Disclosure Section */}
-      <section className="py-12 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <Card className="bg-blue-50 border-primary/20">
-              <CardContent className="p-8">
-                <h3 className="font-semibold text-xl mb-3">Professional Disclosure & Transparency</h3>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  I am an independent insurance advisor associated with a licensed insurance broker registered with the
-                  Insurance Regulatory and Development Authority of India (IRDAI). This partnership allows me to offer
-                  products from multiple insurance companies while maintaining complete independence in my
-                  recommendations.
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  All advice provided is based solely on your specific needs and circumstances, with absolutely no bias
-                  toward any particular insurance provider. My compensation is fully transparent and does not influence
-                  the recommendations I provide to you.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section - Updated CTA copy */}
-      <section className="py-20 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
-              Ready to Get Honest Insurance Guidance?
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-3 text-balance">
+              Ready for Honest, Goal-Based Guidance?
             </h2>
-            <p className="text-lg mb-8 opacity-90 leading-relaxed">
-              Schedule a free consultation to discuss your insurance needs. No obligation, no pressure, just expert
-              advice you can trust.
+            <p className="text-base md:text-lg text-sky-100/90 mb-8 max-w-2xl mx-auto">
+              Choose multiple services, pick Face-to-Face (Mumbai / Thane / Palghar / Navi Mumbai / Pune) or Online Video / Phone Call anywhere in India.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              <WhatsAppButton variant="secondary" size="lg" />
-              <ScheduleCallButton size="lg" variant="secondary" />
-            </div>
             <LeadCaptureForm />
           </div>
         </div>

@@ -870,35 +870,44 @@ export default function CompareInsurancePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50  to-white ">
+    <div className="min-h-screen bg-gradient-to-b from-[#F0F8FC] via-white to-[#FFF7EC]/30">
 
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 bg-gradient-to-r from-blue-600 to-blue-800 text-white overflow-hidden">
+      {/* Modern Brand Hero Section */}
+      <section className="relative py-14 md:py-20 bg-gradient-to-br from-[#123E78] via-[#1E5FAF] to-[#3288C9] text-white overflow-hidden">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#FFB347]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-16 h-80 w-80 rounded-full bg-[#4FA9D9]/25 blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 md:gap-16 items-center">
-            <div className="max-w-3xl">
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">Smart Insurance Comparison</h1>
-              <p className="text-xl md:text-2xl opacity-90">Compare plans from India's top insurers in real-time with expert guidance</p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
-                <div className="bg-white/20 backdrop-blur p-4 rounded-lg">
-                  <p className="text-3xl font-bold">14+</p>
-                  <p className="text-sm opacity-80">Top Insurers</p>
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/20 px-4 py-1.5 text-xs font-bold text-[#FFB347] mb-5">
+                Multi-Insurer Comparison • Bajaj Capital Associate
+              </span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                Smart Insurance <span className="text-[#FFB347]">Comparison</span>
+              </h1>
+              <p className="text-base md:text-lg text-sky-100/90 leading-relaxed">
+                Compare Term, Health &amp; Investment plans side-by-side from India&apos;s top insurers — transparent claim ratios, features &amp; real guidance.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7">
+                <div className="bg-white/12 border border-white/20 backdrop-blur p-3.5 rounded-xl">
+                  <p className="text-2xl font-extrabold text-[#FFB347]">20+</p>
+                  <p className="text-[11px] text-sky-100">Top Partners</p>
                 </div>
-                <div className="bg-white/20 backdrop-blur p-4 rounded-lg">
-                  <p className="text-3xl font-bold">50K+</p>
-                  <p className="text-sm opacity-80">Hospitals</p>
+                <div className="bg-white/12 border border-white/20 backdrop-blur p-3.5 rounded-xl">
+                  <p className="text-2xl font-extrabold text-white">50K+</p>
+                  <p className="text-[11px] text-sky-100">Hospitals</p>
                 </div>
-                <div className="bg-white/20 backdrop-blur p-4 rounded-lg">
-                  <p className="text-3xl font-bold">95%+</p>
-                  <p className="text-sm opacity-80">Settlement Ratio</p>
+                <div className="bg-white/12 border border-white/20 backdrop-blur p-3.5 rounded-xl">
+                  <p className="text-2xl font-extrabold text-white">95%+</p>
+                  <p className="text-[11px] text-sky-100">CSR Focus</p>
                 </div>
-                <div className="bg-white/20 backdrop-blur p-4 rounded-lg">
-                  <p className="text-3xl font-bold">100%</p>
-                  <p className="text-sm opacity-80">Transparent</p>
+                <div className="bg-white/12 border border-white/20 backdrop-blur p-3.5 rounded-xl">
+                  <p className="text-2xl font-extrabold text-[#FFB347]">100%</p>
+                  <p className="text-[11px] text-sky-100">Unbiased</p>
                 </div>
               </div>
             </div>
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 bg-white">
               <img
                 src="/images/comparison_hero.png"
                 alt="Insurance Comparison"
@@ -911,7 +920,7 @@ export default function CompareInsurancePage() {
 
       {/* Main Content */}
       <section className="py-12 md:py-16">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 max-w-6xl">
           {/* Premium Calculator */}
           <div className="mb-12">
             <PremiumCalculatorWidget

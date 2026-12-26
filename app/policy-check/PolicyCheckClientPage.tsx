@@ -22,6 +22,7 @@ export default function PolicyCheckClientPage() {
     copay: "",
     restoration: "",
     preExisting: "",
+    addons: "",
   })
   const [showResults, setShowResults] = useState(false)
 
@@ -39,6 +40,7 @@ export default function PolicyCheckClientPage() {
       copay: "",
       restoration: "",
       preExisting: "",
+      addons: "",
     })
     setShowResults(false) // Also hide results when changing policy type
   }
@@ -172,48 +174,56 @@ export default function PolicyCheckClientPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-b from-[#F0F8FC] via-white to-[#FFF7EC]/40">
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-primary/5 to-background py-16 md:py-24 overflow-hidden">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="max-w-3xl animate-in fade-in slide-in-from-left duration-700">
-              <div className="inline-flex items-center justify-center p-4 bg-primary/10 rounded-2xl mb-6 shadow-sm">
-                <FileText className="h-10 w-10 text-primary" />
+      <section className="relative bg-gradient-to-br from-[#0B2A55] via-[#174F97] to-[#2B82C5] text-white py-14 md:py-20 overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+            <div className="flex-1 min-w-0 max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-xs sm:text-sm font-semibold text-white mb-5">
+                <FileText className="h-4 w-4 text-[#FFB347]" />
+                Free Instant Policy Audit
               </div>
-              <h1 className="mb-6 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance leading-tight">
-                Free Policy <span className="text-primary">Health Check</span>
+              <h1 className="mb-5 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-balance leading-tight">
+                Free Policy <span className="text-[#FFB347]">Health Check</span>
               </h1>
-              <p className="text-xl text-muted-foreground text-pretty mb-8 leading-relaxed max-w-xl">
-                Get a comprehensive audit of your existing insurance policies. Identify hidden gaps, red flags, and opportunities for much better coverage at lower costs.
+              <p className="text-base md:text-lg text-sky-100/90 text-pretty mb-7 leading-relaxed max-w-xl">
+                Spot hidden room-rent traps, co-pay clauses, and outdated features inside your existing insurance policies in under 60 seconds.
               </p>
-              <div className="flex flex-wrap gap-4">
-                <Button size="lg" className="shadow-lg shadow-primary/20" onClick={() => document.getElementById('audit-form')?.scrollIntoView({ behavior: 'smooth' })}>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold shadow-md cursor-pointer"
+                  onClick={() => document.getElementById("audit-form")?.scrollIntoView({ behavior: "smooth" })}
+                >
                   Perform Free Audit
                 </Button>
-                <ScheduleCallButton size="lg" variant="outline" />
+                <ScheduleCallButton
+                  size="lg"
+                  variant="outline"
+                  className="bg-white/10 border-white/30 text-white hover:bg-white/20 hover:text-white"
+                />
               </div>
             </div>
-            <div className="relative animate-in fade-in slide-in-from-right duration-1000">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-background dark:border-slate-800 bg-background dark:bg-slate-800 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div className="w-full lg:w-[440px] shrink-0">
+              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 bg-white/10">
                 <img
                   src="/images/policy_audit_hero.png"
                   alt="Policy Health Check Audit"
                   className="w-full h-auto"
                 />
               </div>
-              <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
-              <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-blue-100 rounded-full blur-3xl -z-10" />
             </div>
           </div>
         </div>
+        <div className="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#F57C00] via-[#FFB347] to-[#4FA9D9]" />
       </section>
 
       {/* Policy Audit Form */}
-      <section id="audit-form" className="py-12">
+      <section id="audit-form" className="py-12 md:py-14">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-4xl">
-            <Card>
+          <div className="mx-auto max-w-5xl">
+            <Card className="border-2 border-[#4FA9D9]/30 shadow-lg bg-white">
               <CardHeader>
                 <CardTitle>Submit Your Policy for Audit</CardTitle>
                 <CardDescription>
@@ -388,16 +398,21 @@ export default function PolicyCheckClientPage() {
 
                   {/* Add-ons */}
                   <div className="space-y-2">
-                    <Label>Add-ons / Riders (if any)</Label>
+                    <Label htmlFor="addons">Add-ons / Riders (if any)</Label>
                     <Input
+                      id="addons"
                       type="text"
                       placeholder="e.g., Critical Illness, Maternity Cover"
-                      onChange={(e) => setFormData({ ...formData, preExisting: e.target.value })}
+                      value={formData.addons}
+                      onChange={(e) => setFormData({ ...formData, addons: e.target.value })}
                     />
                   </div>
 
-                  <div className="flex gap-4">
-                    <Button type="submit" className="flex-1">
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Button
+                      type="submit"
+                      className="flex-1 bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold cursor-pointer"
+                    >
                       Get Free Audit Report
                     </Button>
                     <ScheduleCallButton />
@@ -501,41 +516,47 @@ export default function PolicyCheckClientPage() {
       </section>
 
       {/* Why Use Policy Health Check */}
-      <section className="bg-muted/50 py-12">
+      <section className="bg-[#F0F8FC] border-t border-[#4FA9D9]/25 py-14">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-4xl">
-            <h2 className="mb-8 text-center text-2xl font-bold">Why Check Your Policy Health?</h2>
+          <div className="mx-auto max-w-6xl">
+            <h2 className="mb-8 text-center text-2xl sm:text-3xl font-extrabold text-[#123E78]">Why Check Your Policy Health?</h2>
             <div className="grid gap-6 md:grid-cols-3">
-              <Card>
+              <Card className="border-[#FFB347]/40 bg-white">
                 <CardHeader>
-                  <AlertTriangle className="mb-2 h-8 w-8 text-amber-500" />
-                  <CardTitle className="text-lg">Identify Gaps</CardTitle>
+                  <div className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF7EC]">
+                    <AlertTriangle className="h-5 w-5 text-[#F57C00]" />
+                  </div>
+                  <CardTitle className="text-lg text-[#123E78]">Identify Gaps</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Many policies have hidden limitations like co-pay, room rent caps, or low sum insured
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Many policies have hidden limitations like co-pay, room rent caps, or low sum insured.
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="border-[#4FA9D9]/30 bg-white">
                 <CardHeader>
-                  <TrendingUp className="mb-2 h-8 w-8 text-primary" />
-                  <CardTitle className="text-lg">Outdated Features</CardTitle>
+                  <div className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F4FC]">
+                    <TrendingUp className="h-5 w-5 text-[#1E5FAF]" />
+                  </div>
+                  <CardTitle className="text-lg text-[#123E78]">Outdated Features</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Policies bought 5+ years ago may lack modern benefits like unlimited restoration or OPD cover
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Policies bought 5+ years ago may lack modern benefits like unlimited restoration or OPD cover.
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="border-emerald-200 bg-white">
                 <CardHeader>
-                  <CheckCircle className="mb-2 h-8 w-8 text-green-600" />
-                  <CardTitle className="text-lg">Better Coverage</CardTitle>
+                  <div className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50">
+                    <CheckCircle className="h-5 w-5 text-emerald-600" />
+                  </div>
+                  <CardTitle className="text-lg text-[#123E78]">Better Coverage</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Get recommendations for upgrades, add-ons, or replacement policies that offer better value
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Get recommendations for upgrades, add-ons, or replacement policies that offer stronger value.
                   </p>
                 </CardContent>
               </Card>

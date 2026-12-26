@@ -16,44 +16,57 @@ export default function ClaimsPage() {
   return (
     <div className="min-h-screen bg-background">
 
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-primary/5 to-background py-16 md:py-24 overflow-hidden">
+      {/* Modern Brand Hero Section */}
+      <section className="relative bg-gradient-to-br from-[#123E78] via-[#1E5FAF] to-[#3288C9] text-white py-14 md:py-20 overflow-hidden">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#FFB347]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-16 h-80 w-80 rounded-full bg-[#4FA9D9]/25 blur-3xl" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="max-w-3xl animate-in fade-in slide-in-from-left duration-700">
-              <div className="inline-flex items-center justify-center p-4 bg-primary/10 rounded-2xl mb-6 shadow-sm">
-                <FileText className="h-10 w-10 text-primary" />
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold text-[#FFB347] border border-white/20 mb-5">
+                <FileText className="h-4 w-4" />
+                Life • Health • Motor Claim Guidance
               </div>
-              <h1 className="mb-6 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance leading-tight">
-                Claims <span className="text-primary">Education Center</span>
+              <h1 className="mb-5 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-balance leading-tight">
+                Claims <span className="text-[#FFB347]">Support &amp; Guide</span> Center
               </h1>
-              <p className="text-xl text-muted-foreground text-pretty mb-8 leading-relaxed max-w-xl">
-                Comprehensive guides to filing insurance claims successfully. Know your rights, avoid common pitfalls, and ensure a smooth settlement process.
+              <p className="text-base md:text-lg text-sky-100/90 text-pretty mb-7 leading-relaxed max-w-xl">
+                Step-by-step guidance to file Life, Health &amp; Motor claims smoothly — know the exact documents, timelines, and mistakes to avoid.
               </p>
-              <div className="flex flex-wrap gap-4">
-                <ExpertAdviceButton size="lg" />
-                <WhatsAppButton size="lg" variant="outline" />
+              <div className="flex flex-wrap gap-3">
+                <ScheduleCallButton
+                  size="lg"
+                  variant="secondary"
+                  label="Book Claim Assistance"
+                  defaultInterest="policy_audit"
+                  className="bg-gradient-to-r from-[#F57C00] to-[#FF9800] hover:from-[#E06D00] hover:to-[#F57C00] text-white font-bold shadow-lg"
+                />
+                <WhatsAppButton
+                  size="lg"
+                  variant="secondary"
+                  label="WhatsApp Claim Desk"
+                  message="Hi! I need urgent help with an insurance claim."
+                  className="bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold shadow-lg"
+                />
               </div>
             </div>
-            <div className="relative animate-in fade-in slide-in-from-right duration-1000">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-background dark:border-slate-800 bg-background dark:bg-slate-800 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div className="relative">
+              <div className="overflow-hidden rounded-3xl shadow-2xl border-4 border-white/20 bg-white">
                 <img
                   src="/images/claims_support_hero.png"
-                  alt="Claims Support Hero"
+                  alt="Claims Support Center"
                   className="w-full h-auto"
                 />
               </div>
-              <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
-              <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-blue-100 rounded-full blur-3xl -z-10" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="py-12">
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-5xl space-y-12">
+          <div className="mx-auto max-w-6xl space-y-12">
             {/* Life Insurance Claims */}
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -225,13 +238,45 @@ export default function ClaimsPage() {
               </Card>
             </div>
 
+            {/* Motor Insurance Claims */}
+            <div className="mb-12">
+              <h2 className="mb-6 text-2xl font-bold text-[#123E78]">Motor Insurance Claims (Car, EV &amp; Two-Wheeler)</h2>
+              <Card className="border-2 border-[#FFB347]/50 bg-[#FFF7EC]/50">
+                <CardContent className="p-6 md:p-7 space-y-4">
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    Whether it&apos;s accidental damage, monsoon waterlogging, theft, or EV battery repair — follow these essentials for smoother payouts:
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                    {[
+                      "Intimate the insurer before moving the vehicle to a garage (or within 24 hrs).",
+                      "Click clear photos/videos of damage, number plate & accident spot immediately.",
+                      "Never try starting a flood-submerged engine (prevents hydrostatic lock rejection).",
+                      "File an FIR promptly in case of theft, third-party injury, or major accident.",
+                      "Choose a network cashless garage for faster surveyor inspection & approval.",
+                      "Check Zero-Dep, Consumables & Engine Protect eligibility before repair billing.",
+                    ].map((tip) => (
+                      <div key={tip} className="flex items-start gap-2 rounded-xl bg-white p-3 border border-[#FFB347]/30">
+                        <CheckCircle className="h-4 w-4 text-[#F57C00] shrink-0 mt-0.5" />
+                        <span>{tip}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
             {/* CTA */}
-            <Card className="border-primary/20 bg-primary/5">
-              <CardContent className="pt-6 text-center">
-                <Phone className="mx-auto mb-4 h-12 w-12 text-primary" />
-                <h3 className="mb-2 text-xl font-bold">Need Help with Claims?</h3>
-                <p className="mb-4 text-muted-foreground">Our experts can assist you throughout the claim process</p>
-                <ScheduleCallButton variant="outline" />
+            <Card className="border-[#4FA9D9]/40 bg-[#F0F8FC]">
+              <CardContent className="pt-6 text-center space-y-3">
+                <Phone className="mx-auto h-10 w-10 text-[#1E5FAF]" />
+                <h3 className="text-xl font-bold text-[#123E78]">Need Help with Life, Health or Motor Claims?</h3>
+                <p className="text-sm text-slate-600 max-w-xl mx-auto">
+                  Face-to-Face support in Mumbai, Thane, Palghar, Navi Mumbai &amp; Pune — plus direct WhatsApp &amp; phone claim guidance across India.
+                </p>
+                <div className="flex flex-wrap justify-center gap-3 pt-1">
+                  <ScheduleCallButton variant="default" label="Book Claim Assistance" />
+                  <WhatsAppButton variant="outline" className="bg-white" label="WhatsApp Claim Desk" />
+                </div>
               </CardContent>
             </Card>
           </div>

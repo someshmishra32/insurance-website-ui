@@ -8,13 +8,20 @@ export const SITE_CONFIG = {
   instagramHandle: "@lifecovernow",
   instagramUrl: "https://www.instagram.com/lifecovernow",
   facebookUrl: "https://www.facebook.com/profile.php?id=61588049144991",
-  advisorName: "Somesh Mishra",
+  advisorName: "Life Cover Now Advisory Desk",
+  advisoryDeskName: "Life Cover Now Advisory Desk",
   partnerAffiliation: "Bajaj Capital",
   // Fill in your exact verified registration details below when ready to display publicly:
   bajajCapitalAgentCode: "",
   amfiArn: "",
   irdaiPosCode: "",
-  city: "India (Online & In-Person Advisory)",
+  city: "Mumbai, Thane, Palghar, Navi Mumbai, Pune & Online Pan-India",
+  inPersonCities: ["Mumbai", "Thane", "Palghar", "Navi Mumbai", "Pune"] as const,
+  meetingModes: [
+    { id: "in_person", label: "Face-to-Face Meeting", detail: "Mumbai, Thane, Palghar, Navi Mumbai & Pune" },
+    { id: "video", label: "Online Video Call", detail: "Google Meet / Zoom — All India" },
+    { id: "phone", label: "Telephonic Call", detail: "Direct callback — All India" },
+  ] as const,
   officeAddress: "",
   googleBusinessUrl: "",
   stats: {

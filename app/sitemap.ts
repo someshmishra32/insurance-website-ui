@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/book",
     "/compare",
     "/investments",
+    "/life-stages",
     "/motor-insurance",
     "/learn",
     "/calculator",
